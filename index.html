@@ -632,6 +632,51 @@
           </article>
 
         </div>
+
+          <!-- ===== FOR COUPLES ===== -->
+          <div class="space-y-4">
+            <div class="flex flex-wrap items-center gap-3">
+              <h2 class="font-serif text-2xl sm:text-3xl font-bold text-ivory">Для двоих</h2>
+              <span class="px-3 py-1 rounded-full text-[11px] font-medium bg-rose-500/15 text-rose-200 border border-rose-400/30">💞 Игры для парочек</span>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6">
+
+              <article class="luxury-card luxury-card-hover rounded-2xl p-6 flex flex-col justify-between gap-5 relative overflow-hidden">
+                <div class="absolute -right-8 -top-8 w-36 h-36 rounded-full bg-rose-400/10 blur-2xl pointer-events-none"></div>
+                <div>
+                  <div class="text-4xl mb-3">💘</div>
+                  <h3 class="font-serif text-2xl font-bold text-ivory mb-1.5">Узнай меня</h3>
+                  <p class="text-sm text-muted leading-relaxed">10 вопросов «А или Б». Выберите своё и угадайте выбор партнёра — в конце узнаете процент совпадения и кто лучше знает другого.</p>
+                </div>
+                <button data-create-room="compat" class="gold-btn py-3 px-4 rounded-xl text-xs uppercase tracking-wider">Создать комнату</button>
+              </article>
+
+              <article class="luxury-card luxury-card-hover rounded-2xl p-6 flex flex-col justify-between gap-5 relative overflow-hidden">
+                <div class="absolute -right-8 -top-8 w-36 h-36 rounded-full bg-amber-400/10 blur-2xl pointer-events-none"></div>
+                <div>
+                  <div class="text-4xl mb-3">🕯️</div>
+                  <h3 class="font-serif text-2xl font-bold text-ivory mb-1.5">Вопросы по душам</h3>
+                  <p class="text-sm text-muted leading-relaxed">Тёплые вопросы друг для друга. Ответ партнёра открывается, когда ответите вы сами. Отличный повод поговорить по-настоящему.</p>
+                </div>
+                <button data-create-room="deep" class="gold-btn py-3 px-4 rounded-xl text-xs uppercase tracking-wider">Создать комнату</button>
+              </article>
+
+              <article class="luxury-card luxury-card-hover rounded-2xl p-6 flex flex-col justify-between gap-5 relative overflow-hidden">
+                <div class="absolute -right-8 -top-8 w-36 h-36 rounded-full bg-pink-400/10 blur-2xl pointer-events-none"></div>
+                <div>
+                  <div class="text-4xl mb-3">🎨</div>
+                  <h3 class="font-serif text-2xl font-bold text-ivory mb-1.5">Холст для двоих</h3>
+                  <p class="text-sm text-muted leading-relaxed">Общий холст в реальном времени: рисуйте, ставьте сердечки и стикеры, пишите друг другу надписи. Готовую картинку можно сохранить.</p>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  <button data-create-room="draw" class="gold-btn py-3 px-4 rounded-xl text-xs uppercase tracking-wider">Рисовать вдвоём</button>
+                  <button data-solo-game="draw" class="outline-gold-btn py-3 px-4 rounded-xl text-xs uppercase tracking-wider">Одному</button>
+                </div>
+              </article>
+
+            </div>
+          </div>
+
       </section>
 
       <!-- ================================================================= -->
@@ -834,7 +879,71 @@
       battleship: { title: 'Морской бой', short: 'Морской бой' },
       connect4: { title: 'Четыре в ряд', short: '4 в ряд' },
       tictactoe: { title: 'Крестики-нолики', short: 'Крестики-нолики' },
+      compat: { title: 'Узнай меня', short: 'Узнай меня' },
+      deep: { title: 'Вопросы по душам', short: 'По душам' },
+      draw: { title: 'Холст для двоих', short: 'Холст' },
     };
+
+    const COUPLE_GAMES = ['compat', 'deep', 'draw'];
+
+    const COMPAT_Q = [
+      ['Кино дома 🎬', 'Прогулка по ночному городу 🌃'],
+      ['Море 🌊', 'Горы ⛰️'],
+      ['Завтрак в постель 🥐', 'Ужин при свечах 🕯️'],
+      ['Кофе ☕', 'Чай 🍵'],
+      ['Жаворонок 🌅', 'Сова 🌙'],
+      ['Собака 🐶', 'Кот 🐱'],
+      ['Спонтанное путешествие 🎒', 'Поездка по плану 🗺️'],
+      ['Сладкое 🍰', 'Солёное 🍟'],
+      ['Сериал под пледом 📺', 'Настолки и игры 🎲'],
+      ['Город 🏙️', 'Домик в лесу 🌲'],
+      ['Зима ❄️', 'Лето ☀️'],
+      ['Готовить вместе 🍳', 'Заказать доставку 🛵'],
+      ['Сюрприз-подарок 🎁', 'Выбрать подарок вместе 🛍️'],
+      ['Танцевать на кухне 💃', 'Петь в машине 🎤'],
+      ['Пицца 🍕', 'Суши 🍣'],
+      ['Ранний подъём ⏰', 'Спать до обеда 😴'],
+      ['Говорить обо всём 💬', 'Молчать вместе 🤍'],
+      ['Мороженое 🍦', 'Горячий шоколад 🍫'],
+      ['Поезд 🚆', 'Самолёт ✈️'],
+      ['Свидание-квест 🔎', 'Спокойный пикник 🧺'],
+      ['Много фото на память 📸', 'Без телефона, просто в моменте ✨'],
+      ['Вечеринка с друзьями 🎉', 'Вечер вдвоём 💞'],
+      ['Выучить танец 🕺', 'Выучить язык 🌍'],
+      ['Любовное письмо ✉️', 'Голосовое сообщение 🎧'],
+    ];
+
+    const DEEP_Q = [
+      'Какой момент из нашего общего времени ты хотел(а) бы пережить заново?',
+      'Что во мне удивило тебя, когда мы только познакомились?',
+      'О какой мечте ты редко кому рассказываешь?',
+      'Как выглядит твой идеальный день вдвоём со мной?',
+      'За что ты больше всего благодарен(на) мне?',
+      'Какое наше воспоминание заставляет тебя улыбаться?',
+      'Куда бы ты уехал(а) со мной прямо завтра?',
+      'Что я делаю такого, от чего тебе становится спокойно?',
+      'Какая моя привычка кажется тебе самой милой?',
+      'Когда ты понял(а), что я тебе нравлюсь?',
+      'Какую песню ты бы назвал(а) нашей и почему?',
+      'Чему бы ты хотел(а) научиться вместе со мной?',
+      'Какое моё качество ты считаешь самым сильным?',
+      'Каким ты представляешь нас через пять лет?',
+      'Какой маленький жест заставляет тебя чувствовать себя любимым(ой)?',
+      'Что бы ты сказал(а) нам из будущего?',
+      'Что тебе хочется делать вместе чаще?',
+      'Какой подарок от меня тронул тебя сильнее всего?',
+      'Что ты любишь в наших вечерах больше всего?',
+      'Что бы ты хотел(а), чтобы я о тебе знал(а), но ты ещё не говорил(а)?',
+    ];
+
+    function pickRandomIds(total, count) {
+      const ids = Array.from({ length: total }, (_, i) => i);
+      for (let i = ids.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [ids[i], ids[j]] = [ids[j], ids[i]];
+      }
+      return ids.slice(0, count);
+    }
 
     const $ = (id) => document.getElementById(id);
 
@@ -1862,6 +1971,9 @@
        11. ROOM SYSTEM (CREATE, JOIN, SYNC)
        ===================================================================== */
     function buildInitialGameState(gameType) {
+      if (gameType === 'compat') return { round: 1, qs: pickRandomIds(COMPAT_Q.length, 10) };
+      if (gameType === 'deep') return { round: 1, qs: pickRandomIds(DEEP_Q.length, 10) };
+      if (gameType === 'draw') return { round: 1 };
       if (gameType === 'bricks') {
         return { targetHeight: 25, maxBricks: 99, winner: null };
       }
@@ -1917,6 +2029,8 @@
         guestNick: null,
         status: 'waiting',
         stateJson: JSON.stringify(initialState),
+        hostData: '{}',
+        guestData: '{}',
         hostTelemetry: JSON.stringify({ score: 0, height: 0, maxHeight: 0, bricksLeft: 99, lives: 3, status: 'playing', finished: false, curseSeq: 0, curseType: null }),
         guestTelemetry: JSON.stringify({ score: 0, height: 0, maxHeight: 0, bricksLeft: 99, lives: 3, status: 'playing', finished: false, curseSeq: 0, curseType: null }),
         createdAt: Date.now(),
@@ -2102,7 +2216,9 @@
         ? (myRole === 'host' ? (room.guestNick || 'Соперник') : (room.hostNick || 'Организатор'))
         : (gameType === 'bricks' ? (isAiDuel ? 'Тёмный Маг (ИИ)' : 'Академия (Соло)') : 'ИИ Дуэлянт');
 
-      $('arena-match-subtitle').textContent = isOnline
+      $('arena-match-subtitle').textContent = COUPLE_GAMES.includes(gameType)
+        ? (isOnline ? `Вместе с ${oppNick}` : 'Личный блокнот')
+        : isOnline
         ? `Онлайн-дуэль по очкам против ${oppNick}`
         : (gameType === 'bricks'
           ? (isAiDuel ? 'Соревнование по очкам против Тёмного Мага (ИИ)' : 'Академия Волшебников • 99 кирпичей, заклинания и задания')
@@ -2129,6 +2245,12 @@
         mountConnect4Game(mount, { isOnline, myRole, room, oppNick });
       } else if (gameType === 'tictactoe') {
         mountTicTacToeGame(mount, { isOnline, myRole, room, oppNick });
+      } else if (gameType === 'compat') {
+        mountCompatGame(mount, { isOnline, myRole, room, oppNick });
+      } else if (gameType === 'deep') {
+        mountDeepGame(mount, { isOnline, myRole, room, oppNick });
+      } else if (gameType === 'draw') {
+        mountDrawGame(mount, { isOnline, myRole, room, oppNick });
       }
     }
 
@@ -5580,6 +5702,574 @@
     /* =====================================================================
        13. BOOTSTRAP
        ===================================================================== */
+    /* =====================================================================
+       COUPLES: ШЕРИНГ ДАННЫХ ИГРОКОВ + ИГРЫ ДЛЯ ДВОИХ
+       Каждый игрок пишет только в своё поле (hostData / guestData),
+       поэтому записи не конфликтуют.
+       ===================================================================== */
+    function parseJsonSafe(s, fb) {
+      try {
+        const v = JSON.parse(s);
+        return v && typeof v === 'object' ? v : fb;
+      } catch (_) {
+        return fb;
+      }
+    }
+
+    function roomDataOf(r, role) {
+      return parseJsonSafe(role === 'host' ? r.hostData : r.guestData, {});
+    }
+
+    function writeMyData(role, obj) {
+      if (!State.activeRoomCode) return Promise.resolve();
+      const str = JSON.stringify(obj);
+      if (str.length > 900000) {
+        showToast('Холст стал слишком тяжёлым — очистите часть рисунка', 'error');
+        return Promise.resolve();
+      }
+      return DB.updateDocData('rooms', State.activeRoomCode, {
+        [role === 'host' ? 'hostData' : 'guestData']: str,
+        updatedAt: Date.now()
+      }).catch(() => {});
+    }
+
+    function couplesOnlyNotice(mount) {
+      mount.innerHTML = `
+        <div class="max-w-md mx-auto luxury-card rounded-2xl p-8 text-center space-y-3">
+          <div class="text-4xl">💞</div>
+          <h3 class="font-serif text-2xl font-bold text-ivory">Эта игра для двоих</h3>
+          <p class="text-sm text-muted">Создайте комнату на главной и отправьте код (или приглашение) своей второй половинке.</p>
+        </div>`;
+    }
+
+    /* ------------------------ GAME 5: УЗНАЙ МЕНЯ ------------------------ */
+    function mountCompatGame(mount, { isOnline, myRole, room, oppNick }) {
+      if (!isOnline) { couplesOnlyNotice(mount); return; }
+      const oppRole = myRole === 'host' ? 'guest' : 'host';
+      const norm = (d) => ({ round: d.round || 0, a: Array.isArray(d.a) ? d.a : [], g: Array.isArray(d.g) ? d.g : [] });
+      let shared = parseJsonSafe(room.stateJson, { round: 1, qs: [] });
+      let me = norm(roomDataOf(room, myRole));
+      let opp = norm(roomDataOf(room, oppRole));
+      if (me.round !== shared.round) me = { round: shared.round, a: [], g: [] };
+      let pendOwn = null;
+      let pendGuess = null;
+      let committing = false;
+      const T = () => (shared.qs || []).length;
+      const nick = () => escapeHtml(oppNick);
+
+      function commitIfReady() {
+        if (pendOwn === null || pendGuess === null || committing) return;
+        committing = true;
+        setTimeout(async () => {
+          me.a.push(pendOwn);
+          me.g.push(pendGuess);
+          pendOwn = null;
+          pendGuess = null;
+          committing = false;
+          Sound.win();
+          render();
+          await writeMyData(myRole, me);
+        }, 420);
+      }
+
+      function resultsHtml() {
+        let match = 0, myHit = 0, oppHit = 0;
+        const rows = shared.qs.map((qi, i) => {
+          const q = COMPAT_Q[qi];
+          const same = me.a[i] === opp.a[i];
+          if (same) match++;
+          if (me.g[i] === opp.a[i]) myHit++;
+          if (opp.g[i] === me.a[i]) oppHit++;
+          return `
+            <div class="bg-obsidian/70 border ${same ? 'border-emerald-400/40' : 'border-gold/15'} rounded-xl px-3.5 py-2.5 text-xs">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-muted">${i + 1}. ${escapeHtml(q[0])} · ${escapeHtml(q[1])}</span>
+                <span>${same ? '💞' : '✨'}</span>
+              </div>
+              <div class="mt-1 text-ivory">Вы: <strong class="text-gold">${escapeHtml(q[me.a[i]])}</strong> · ${nick()}: <strong class="text-goldlight">${escapeHtml(q[opp.a[i]])}</strong></div>
+            </div>`;
+        }).join('');
+        const pct = Math.round((match / Math.max(1, T())) * 100);
+        const msg = pct >= 80 ? 'Вы на одной волне 💞' : pct >= 50 ? 'Отличная пара — но есть чем удивить друг друга ✨' : 'Противоположности притягиваются 😉';
+        return `
+          <div class="luxury-card rounded-2xl p-6 text-center space-y-3 border-gold/45">
+            <div class="text-[11px] uppercase tracking-[0.2em] text-gold">Совпадение</div>
+            <div class="font-serif text-6xl font-bold gold-text-gradient">${pct}%</div>
+            <div class="text-sm text-ivory">${msg}</div>
+            <div class="grid grid-cols-2 gap-2.5 pt-2 text-xs">
+              <div class="bg-obsidian/70 border border-gold/20 rounded-xl p-3">Вы угадали<div class="font-mono text-lg font-bold text-gold">${myHit} / ${T()}</div></div>
+              <div class="bg-obsidian/70 border border-gold/20 rounded-xl p-3">${nick()} угадал(а)<div class="font-mono text-lg font-bold text-goldlight">${oppHit} / ${T()}</div></div>
+            </div>
+            <button id="compat-again" class="gold-btn px-6 py-2.5 rounded-xl text-xs uppercase tracking-wider mt-2">Новый раунд</button>
+          </div>
+          <div class="space-y-2">${rows}</div>`;
+      }
+
+      function render() {
+        const total = T();
+        const n = me.a.length;
+        const oppProg = opp.round === shared.round ? opp.a.length : 0;
+        let body = '';
+        if (n < total) {
+          const q = COMPAT_Q[shared.qs[n]];
+          const opt = (kind, i, sel) => `<button type="button" data-cq="${kind}" data-v="${i}" class="${sel ? 'gold-btn' : 'outline-gold-btn'} w-full py-4 px-3 rounded-xl text-sm font-medium">${escapeHtml(q[i])}</button>`;
+          body = `
+            <div class="luxury-card rounded-2xl p-5 space-y-5">
+              <div>
+                <div class="text-[11px] uppercase tracking-[0.18em] text-gold mb-2">Что выберешь ты?</div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">${opt('own', 0, pendOwn === 0)}${opt('own', 1, pendOwn === 1)}</div>
+              </div>
+              <div>
+                <div class="text-[11px] uppercase tracking-[0.18em] text-rose-200 mb-2">А что, по-твоему, выберет ${nick()}?</div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">${opt('guess', 0, pendGuess === 0)}${opt('guess', 1, pendGuess === 1)}</div>
+              </div>
+            </div>`;
+        } else if (oppProg >= total) {
+          body = resultsHtml();
+        } else {
+          body = `<div class="luxury-card rounded-2xl p-8 text-center space-y-2">
+            <div class="text-3xl">⏳</div>
+            <div class="text-ivory font-medium">Вы ответили на всё!</div>
+            <div class="text-xs text-muted">Ждём, пока ${nick()} закончит (${oppProg} / ${total})...</div></div>`;
+        }
+        mount.innerHTML = `
+          <div class="max-w-2xl mx-auto space-y-4">
+            <div class="luxury-card rounded-2xl p-4 space-y-2">
+              <div class="flex items-center justify-between text-xs">
+                <span class="text-ivory font-semibold">${n < total ? `Вопрос ${n + 1} из ${total}` : 'Узнай меня'}</span>
+                <span class="text-muted">${nick()}: ${oppProg} / ${total}</span>
+              </div>
+              <div class="h-1.5 rounded-full bg-obsidian overflow-hidden"><div class="h-full bg-gold transition-all" style="width:${Math.round((n / Math.max(1, total)) * 100)}%"></div></div>
+            </div>
+            ${body}
+          </div>`;
+
+        mount.querySelectorAll('[data-cq]').forEach((b) => {
+          b.onclick = () => {
+            if (committing) return;
+            Sound.click();
+            const v = Number(b.dataset.v);
+            if (b.dataset.cq === 'own') pendOwn = v; else pendGuess = v;
+            render();
+            commitIfReady();
+          };
+        });
+        const again = $('compat-again');
+        if (again) {
+          again.onclick = async () => {
+            Sound.click();
+            const next = { round: (shared.round || 1) + 1, qs: pickRandomIds(COMPAT_Q.length, 10) };
+            await DB.updateDocData('rooms', State.activeRoomCode, { stateJson: JSON.stringify(next), updatedAt: Date.now() });
+          };
+        }
+      }
+
+      State.onRoomUpdate = (r) => {
+        const ns = parseJsonSafe(r.stateJson, shared);
+        if (ns.round !== shared.round) {
+          shared = ns;
+          me = { round: shared.round, a: [], g: [] };
+          pendOwn = null;
+          pendGuess = null;
+        } else {
+          shared = ns;
+        }
+        opp = norm(roomDataOf(r, oppRole));
+        const srv = norm(roomDataOf(r, myRole));
+        if (srv.round === shared.round && srv.a.length > me.a.length) me = srv;
+        render();
+      };
+
+      render();
+      State.activeGameCleanup = () => {};
+    }
+
+    /* ------------------------ GAME 6: ВОПРОСЫ ПО ДУШАМ ------------------------ */
+    function mountDeepGame(mount, { isOnline, myRole, room, oppNick }) {
+      if (!isOnline) { couplesOnlyNotice(mount); return; }
+      const oppRole = myRole === 'host' ? 'guest' : 'host';
+      const norm = (d) => ({ round: d.round || 0, ans: Array.isArray(d.ans) ? d.ans : [] });
+      let shared = parseJsonSafe(room.stateJson, { round: 1, qs: [] });
+      let me = norm(roomDataOf(room, myRole));
+      let opp = norm(roomDataOf(room, oppRole));
+      if (me.round !== shared.round) me = { round: shared.round, ans: [] };
+      let draft = '';
+      const total = () => (shared.qs || []).length;
+      const nick = () => escapeHtml(oppNick);
+      const oppAns = (i) => (opp.round === shared.round ? opp.ans[i] : undefined);
+
+      mount.innerHTML = `
+        <div class="max-w-2xl mx-auto space-y-4">
+          <div class="luxury-card rounded-2xl p-4 flex items-center justify-between gap-3">
+            <div>
+              <h3 class="font-serif text-2xl font-bold text-ivory">Вопросы по душам</h3>
+              <p class="text-xs text-muted mt-0.5">Ответ партнёра откроется, когда ответите вы</p>
+            </div>
+            <span id="deep-progress" class="text-xs font-mono text-gold bg-obsidian/80 border border-gold/25 rounded-lg px-2.5 py-1"></span>
+          </div>
+          <div id="deep-input"></div>
+          <div id="deep-feed" class="space-y-3"></div>
+        </div>`;
+
+      function renderFeed() {
+        const n = me.ans.length;
+        const t = total();
+        $('deep-progress').textContent = `${Math.min(n + 1, t)} / ${t}`;
+        const hint = $('deep-hint');
+        if (hint) hint.textContent = oppAns(n) !== undefined ? `✓ ${oppNick} уже ответил(а) — ответьте, чтобы увидеть` : '';
+        let html = '';
+        for (let i = n - 1; i >= 0; i--) {
+          const pa = oppAns(i);
+          html += `
+            <div class="luxury-card rounded-2xl p-4 space-y-2.5">
+              <div class="text-sm font-semibold text-ivory">${i + 1}. ${escapeHtml(DEEP_Q[shared.qs[i]])}</div>
+              <div class="bg-obsidian/70 border border-gold/25 rounded-xl px-3.5 py-2.5 text-sm whitespace-pre-wrap"><span class="text-[10px] uppercase tracking-wider text-gold block mb-0.5">Вы</span>${escapeHtml(me.ans[i])}</div>
+              <div class="bg-obsidian/70 border border-rose-400/30 rounded-xl px-3.5 py-2.5 text-sm whitespace-pre-wrap">
+                <span class="text-[10px] uppercase tracking-wider text-rose-200 block mb-0.5">${nick()}</span>
+                ${pa !== undefined ? escapeHtml(pa) : '<span class="text-muted italic">ещё думает...</span>'}
+              </div>
+            </div>`;
+        }
+        $('deep-feed').innerHTML = html;
+      }
+
+      function renderInput() {
+        const n = me.ans.length;
+        const t = total();
+        const box = $('deep-input');
+        if (n >= t) {
+          box.innerHTML = `
+            <div class="luxury-card rounded-2xl p-6 text-center space-y-3 border-gold/45">
+              <div class="text-3xl">💞</div>
+              <div class="text-ivory font-semibold">Вы ответили на все вопросы!</div>
+              <button id="deep-again" class="gold-btn px-6 py-2.5 rounded-xl text-xs uppercase tracking-wider">Новый набор вопросов</button>
+            </div>`;
+          $('deep-again').onclick = async () => {
+            Sound.click();
+            const next = { round: (shared.round || 1) + 1, qs: pickRandomIds(DEEP_Q.length, 10) };
+            await DB.updateDocData('rooms', State.activeRoomCode, { stateJson: JSON.stringify(next), updatedAt: Date.now() });
+          };
+          return;
+        }
+        box.innerHTML = `
+          <div class="luxury-card rounded-2xl p-5 space-y-3 border-gold/40">
+            <div class="text-[11px] uppercase tracking-[0.18em] text-gold">Вопрос ${n + 1}</div>
+            <div class="font-serif text-2xl font-bold text-ivory leading-snug">${escapeHtml(DEEP_Q[shared.qs[n]])}</div>
+            <textarea id="deep-text" rows="3" maxlength="500" placeholder="Ваш ответ..." class="luxury-input w-full rounded-xl px-4 py-3 text-sm resize-none"></textarea>
+            <div class="flex items-center justify-between gap-3">
+              <span id="deep-hint" class="text-xs text-rose-200"></span>
+              <button id="deep-send" class="gold-btn px-5 py-2.5 rounded-xl text-xs uppercase tracking-wider shrink-0">Ответить</button>
+            </div>
+          </div>`;
+        const ta = $('deep-text');
+        ta.value = draft;
+        ta.addEventListener('input', () => { draft = ta.value; });
+        $('deep-send').onclick = async () => {
+          const text = ta.value.trim();
+          if (!text) { showToast('Напишите ответ', 'error'); return; }
+          Sound.click();
+          me.ans.push(text.slice(0, 500));
+          draft = '';
+          renderInput();
+          renderFeed();
+          await writeMyData(myRole, me);
+        };
+      }
+
+      State.onRoomUpdate = (r) => {
+        const ns = parseJsonSafe(r.stateJson, shared);
+        let needInput = false;
+        if (ns.round !== shared.round) {
+          shared = ns;
+          me = { round: shared.round, ans: [] };
+          draft = '';
+          needInput = true;
+        } else {
+          shared = ns;
+        }
+        opp = norm(roomDataOf(r, oppRole));
+        const srv = norm(roomDataOf(r, myRole));
+        if (srv.round === shared.round && srv.ans.length > me.ans.length) { me = srv; needInput = true; }
+        if (needInput) renderInput();
+        renderFeed();
+      };
+
+      renderInput();
+      renderFeed();
+      State.activeGameCleanup = () => {};
+    }
+
+    /* ------------------------ GAME 7: ХОЛСТ ДЛЯ ДВОИХ ------------------------ */
+    function mountDrawGame(mount, { isOnline, myRole, room, oppNick }) {
+      const W = 1000, H = 700, BG = '#FFF8F1';
+      const COLORS = ['#E11D48', '#F472B6', '#F97316', '#FACC15', '#22C55E', '#38BDF8', '#7C3AED', '#1F2937'];
+      const STAMPS = ['❤️', '💖', '💌', '🌹', '😘', '🥰', '✨', '⭐', '🔥', '🐱', '🦋', '🎀'];
+      const EMOJI_FONT = '"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';
+      const oppRole = myRole === 'host' ? 'guest' : 'host';
+      const norm = (d) => ({ clearTs: d.clearTs || 0, items: Array.isArray(d.items) ? d.items : [] });
+
+      let me = isOnline ? norm(roomDataOf(room, myRole)) : norm({});
+      let opp = isOnline ? norm(roomDataOf(room, oppRole)) : norm({});
+      let seenOppClear = opp.clearTs;
+      let tool = 'pen';
+      let color = COLORS[0];
+      let size = 6;
+      let stamp = STAMPS[0];
+      let cur = null;
+      let drawing = false;
+      let saveTimer = null;
+      let destroyed = false;
+
+      mount.innerHTML = `
+        <div class="max-w-4xl mx-auto space-y-3">
+          <div class="luxury-card rounded-2xl p-3 sm:p-4 space-y-3">
+            <div class="flex flex-wrap items-center gap-2">
+              ${[['pen', '✏️ Кисть'], ['eraser', '🧽 Ластик'], ['stamp', '💖 Стикер'], ['text', '🔤 Текст']]
+                .map(([id, l]) => `<button type="button" data-dr-tool="${id}" class="px-3 py-2 rounded-xl text-xs font-semibold">${l}</button>`).join('')}
+              <label class="flex items-center gap-2 ml-auto text-[11px] text-muted">Размер
+                <input id="dr-size" type="range" min="2" max="24" value="6" class="w-28 accent-yellow-500" />
+              </label>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              ${COLORS.map((c) => `<button type="button" data-dr-color="${c}" title="${c}" class="w-7 h-7 rounded-full border-2 border-white/40" style="background:${c}"></button>`).join('')}
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5">
+              ${STAMPS.map((s) => `<button type="button" data-dr-stamp="${s}" class="w-9 h-9 rounded-xl text-lg bg-obsidian/70 border border-gold/20 hover:border-gold/60">${s}</button>`).join('')}
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <input id="dr-text" type="text" maxlength="60" placeholder="Напиши что-нибудь милое и тапни по холсту (инструмент «Текст»)" class="luxury-input flex-1 min-w-[200px] rounded-xl px-3.5 py-2 text-sm" />
+              <button id="dr-undo" type="button" class="outline-gold-btn px-3 py-2 rounded-xl text-xs">↶ Отменить</button>
+              <button id="dr-clear" type="button" class="outline-gold-btn px-3 py-2 rounded-xl text-xs">🗑 Очистить</button>
+              <button id="dr-save" type="button" class="gold-btn px-3 py-2 rounded-xl text-xs">⬇ Сохранить PNG</button>
+            </div>
+          </div>
+          <div class="rounded-2xl overflow-hidden border-2 border-gold/40 shadow-2xl">
+            <canvas id="dr-canvas" width="${W}" height="${H}" class="block w-full" style="touch-action:none;cursor:crosshair;aspect-ratio:${W}/${H};background:${BG}"></canvas>
+          </div>
+          <div id="dr-info" class="text-xs text-muted text-center"></div>
+        </div>`;
+
+      const canvas = $('dr-canvas');
+      const ctx = canvas.getContext('2d');
+
+      function updateToolbar() {
+        mount.querySelectorAll('[data-dr-tool]').forEach((b) => {
+          const active = b.dataset.drTool === tool;
+          b.className = `px-3 py-2 rounded-xl text-xs font-semibold ${active ? 'gold-btn' : 'outline-gold-btn'}`;
+        });
+        mount.querySelectorAll('[data-dr-color]').forEach((b) => {
+          const active = b.dataset.drColor === color;
+          b.style.outline = active ? '3px solid #D4AF37' : 'none';
+          b.style.outlineOffset = '2px';
+        });
+        mount.querySelectorAll('[data-dr-stamp]').forEach((b) => {
+          const active = tool === 'stamp' && b.dataset.drStamp === stamp;
+          b.style.borderColor = active ? '#D4AF37' : '';
+          b.style.background = active ? 'rgba(212,175,55,0.25)' : '';
+        });
+      }
+
+      function updateInfo() {
+        const el = $('dr-info');
+        if (!el) return;
+        el.textContent = isOnline
+          ? `${oppNick} рисует вместе с вами • ваших элементов: ${me.items.length} • его/её: ${opp.items.length}`
+          : 'Личный блокнот — рисунок виден только вам. Чтобы рисовать вдвоём, создайте комнату на главной.';
+      }
+
+      function drawItem(it) {
+        if (it.t === 's') {
+          const p = it.p;
+          ctx.strokeStyle = it.c;
+          ctx.fillStyle = it.c;
+          ctx.lineWidth = it.w;
+          ctx.lineCap = 'round';
+          ctx.lineJoin = 'round';
+          if (p.length < 4) {
+            ctx.beginPath();
+            ctx.arc(p[0], p[1], it.w / 2, 0, Math.PI * 2);
+            ctx.fill();
+            return;
+          }
+          ctx.beginPath();
+          ctx.moveTo(p[0], p[1]);
+          for (let i = 2; i < p.length - 2; i += 2) {
+            ctx.quadraticCurveTo(p[i], p[i + 1], (p[i] + p[i + 2]) / 2, (p[i + 1] + p[i + 3]) / 2);
+          }
+          ctx.lineTo(p[p.length - 2], p[p.length - 1]);
+          ctx.stroke();
+        } else if (it.t === 'm') {
+          ctx.font = `${it.s}px ${EMOJI_FONT}`;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(it.ch, it.x, it.y);
+        } else if (it.t === 't') {
+          ctx.font = `700 ${it.z}px "Cormorant Garamond", Georgia, serif`;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillStyle = it.c;
+          ctx.fillText(it.s, it.x, it.y);
+        }
+      }
+
+      function drawAll() {
+        ctx.fillStyle = BG;
+        ctx.fillRect(0, 0, W, H);
+        const all = [...me.items, ...opp.items].sort((a, b) => (a.ts || 0) - (b.ts || 0));
+        all.forEach(drawItem);
+      }
+
+      function flush() {
+        if (!isOnline) return;
+        if (saveTimer) { clearTimeout(saveTimer); saveTimer = null; }
+        writeMyData(myRole, me);
+      }
+      function scheduleSave() {
+        if (!isOnline || saveTimer) return;
+        saveTimer = setTimeout(() => { saveTimer = null; writeMyData(myRole, me); }, 600);
+      }
+
+      function getPos(e) {
+        const rect = canvas.getBoundingClientRect();
+        return [
+          Math.round(((e.clientX - rect.left) / rect.width) * W),
+          Math.round(((e.clientY - rect.top) / rect.height) * H)
+        ];
+      }
+
+      canvas.addEventListener('pointerdown', (e) => {
+        if (e.isPrimary === false) return;
+        e.preventDefault();
+        const [x, y] = getPos(e);
+        if (tool === 'pen' || tool === 'eraser') {
+          try { canvas.setPointerCapture(e.pointerId); } catch (_) {}
+          cur = { t: 's', c: tool === 'eraser' ? BG : color, w: tool === 'eraser' ? size * 3 : size, p: [x, y], ts: Date.now() };
+          me.items.push(cur);
+          drawing = true;
+          drawItem(cur);
+        } else if (tool === 'stamp') {
+          me.items.push({ t: 'm', ch: stamp, x, y, s: 40 + size * 6, ts: Date.now() });
+          Sound.click();
+          drawAll();
+          flush();
+          updateInfo();
+        } else if (tool === 'text') {
+          const txt = $('dr-text').value.trim();
+          if (!txt) { showToast('Сначала впишите текст в поле выше', 'info'); return; }
+          me.items.push({ t: 't', s: txt, x, y, c: color, z: 22 + size * 2, ts: Date.now() });
+          Sound.click();
+          drawAll();
+          flush();
+          updateInfo();
+        }
+      });
+
+      canvas.addEventListener('pointermove', (e) => {
+        if (!drawing || !cur) return;
+        const [x, y] = getPos(e);
+        const p = cur.p;
+        const lx = p[p.length - 2], ly = p[p.length - 1];
+        if (Math.hypot(x - lx, y - ly) < 3) return;
+        p.push(x, y);
+        ctx.strokeStyle = cur.c;
+        ctx.lineWidth = cur.w;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(lx, ly);
+        ctx.lineTo(x, y);
+        ctx.stroke();
+        scheduleSave();
+      });
+
+      const endStroke = () => {
+        if (!drawing) return;
+        drawing = false;
+        cur = null;
+        drawAll();
+        flush();
+        updateInfo();
+      };
+      canvas.addEventListener('pointerup', endStroke);
+      canvas.addEventListener('pointercancel', endStroke);
+
+      mount.querySelectorAll('[data-dr-tool]').forEach((b) => {
+        b.onclick = () => { Sound.click(); tool = b.dataset.drTool; updateToolbar(); };
+      });
+      mount.querySelectorAll('[data-dr-color]').forEach((b) => {
+        b.onclick = () => {
+          Sound.click();
+          color = b.dataset.drColor;
+          if (tool === 'eraser' || tool === 'stamp') tool = 'pen';
+          updateToolbar();
+        };
+      });
+      mount.querySelectorAll('[data-dr-stamp]').forEach((b) => {
+        b.onclick = () => { Sound.click(); stamp = b.dataset.drStamp; tool = 'stamp'; updateToolbar(); };
+      });
+      $('dr-size').oninput = (e) => { size = Number(e.target.value); };
+      $('dr-undo').onclick = () => {
+        if (me.items.length === 0) return;
+        Sound.click();
+        me.items.pop();
+        drawAll();
+        flush();
+        updateInfo();
+      };
+      $('dr-clear').onclick = () => {
+        Sound.click();
+        me.items = [];
+        me.clearTs = Date.now();
+        if (isOnline) {
+          opp.items = [];
+          showToast('Холст очищен для обоих', 'gold');
+        }
+        drawAll();
+        flush();
+        updateInfo();
+      };
+      $('dr-save').onclick = () => {
+        Sound.click();
+        drawAll();
+        canvas.toBlob((blob) => {
+          if (!blob) return;
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = 'love-canvas.png';
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 2000);
+        }, 'image/png');
+      };
+
+      if (isOnline) {
+        State.onRoomUpdate = (r) => {
+          if (destroyed) return;
+          opp = norm(roomDataOf(r, oppRole));
+          if (opp.clearTs > seenOppClear) {
+            seenOppClear = opp.clearTs;
+            me.items = [];
+            cur = null;
+            drawing = false;
+            flush();
+            showToast(`${oppNick} очистил(а) холст`, 'info');
+          }
+          drawAll();
+          updateInfo();
+        };
+      }
+
+      updateToolbar();
+      drawAll();
+      updateInfo();
+
+      State.activeGameCleanup = () => {
+        destroyed = true;
+        if (saveTimer) clearTimeout(saveTimer);
+      };
+    }
+
     window.addEventListener('load', () => {
       initBackend();
     });
