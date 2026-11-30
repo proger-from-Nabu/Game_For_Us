@@ -499,12 +499,12 @@
               </div>
               <h3 class="font-serif text-2xl font-bold text-ivory mb-1.5">99 Bricks: Wizard Academy</h3>
               <p class="text-sm text-muted leading-relaxed">
-                Сказочный физический тетрис про академию волшебников! Стройте башню из 99 блоков с полушаговым управлением, кастуйте Плющ, Молнию, Камень-гигант и насылайте ледяные проклятия сопернику.
+                Сказочный физический тетрис про академию волшебников! Стройте башню из 99 блоков, заряжайте слоты посоха заклинаниями, прокачивайте сердца и ману, побеждайте боссов Академии и собирайте трофеи.
               </p>
               <div class="flex flex-wrap gap-2 mt-4 text-[11px] text-muted">
-                <span class="px-2.5 py-1 rounded-lg bg-obsidian/70 border border-gold/15">99 кирпичей • 3 ♥</span>
-                <span class="px-2.5 py-1 rounded-lg bg-obsidian/70 border border-gold/15">4 заклинания</span>
-                <span class="px-2.5 py-1 rounded-lg bg-obsidian/70 border border-gold/15">Онлайн / ИИ / Соло</span>
+                <span class="px-2.5 py-1 rounded-lg bg-obsidian/70 border border-gold/15">99 кирпичей • 3–6 ♥</span>
+                <span class="px-2.5 py-1 rounded-lg bg-obsidian/70 border border-gold/15">6 заклинаний • 8 посохов</span>
+                <span class="px-2.5 py-1 rounded-lg bg-obsidian/70 border border-gold/15">5 боссов • Онлайн / Соло</span>
               </div>
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-2 border-t border-gold/10">
@@ -516,6 +516,9 @@
               </button>
               <button data-solo-game="bricks" class="outline-gold-btn py-2.5 px-3 rounded-xl text-[11px] uppercase tracking-wider">
                 Академия (99)
+              </button>
+              <button data-open-academy class="outline-gold-btn sm:col-span-3 py-2.5 px-3 rounded-xl text-[11px] uppercase tracking-wider">
+                🛍 Магазин и прокачка Академии
               </button>
             </div>
           </article>
@@ -632,6 +635,47 @@
           </article>
 
         </div>
+
+          <!-- ===== KNOWLEDGE & LIFE ===== -->
+          <div class="space-y-4">
+            <div class="flex flex-wrap items-center gap-3">
+              <h2 class="font-serif text-2xl sm:text-3xl font-bold text-ivory">Знания и жизнь</h2>
+              <span class="px-3 py-1 rounded-full text-[11px] font-medium bg-sky-500/15 text-sky-200 border border-sky-400/30">🧠 Учимся, тренируемся, лайфхачим</span>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6">
+
+              <article class="luxury-card luxury-card-hover rounded-2xl p-6 flex flex-col justify-between gap-5 relative overflow-hidden">
+                <div class="absolute -right-8 -top-8 w-36 h-36 rounded-full bg-amber-400/10 blur-2xl pointer-events-none"></div>
+                <div>
+                  <div class="text-4xl mb-3">💰</div>
+                  <h3 class="font-serif text-2xl font-bold text-ivory mb-1.5">Кто хочет стать миллионером?</h3>
+                  <p class="text-sm text-muted leading-relaxed">15 вопросов нарастающей сложности: наука, история, быт, здоровье, технологии. Несгораемые суммы, 50:50, помощь зала, звонок другу и замена вопроса.</p>
+                </div>
+                <button data-solo-game="millionaire" class="gold-btn py-3 px-4 rounded-xl text-xs uppercase tracking-wider">Играть</button>
+              </article>
+
+              <article class="luxury-card luxury-card-hover rounded-2xl p-6 flex flex-col justify-between gap-5 relative overflow-hidden">
+                <div class="absolute -right-8 -top-8 w-36 h-36 rounded-full bg-emerald-400/10 blur-2xl pointer-events-none"></div>
+                <div>
+                  <div class="text-4xl mb-3">🏋️</div>
+                  <h3 class="font-serif text-2xl font-bold text-ivory mb-1.5">Тренер в зале</h3>
+                  <p class="text-sm text-muted leading-relaxed">План тренировок под вашу цель и оборудование, техника упражнений, таймер отдыха, журнал, советы по прогрессии и восстановлению.</p>
+                </div>
+                <button data-solo-game="gym" class="gold-btn py-3 px-4 rounded-xl text-xs uppercase tracking-wider">Открыть</button>
+              </article>
+
+              <article class="luxury-card luxury-card-hover rounded-2xl p-6 flex flex-col justify-between gap-5 relative overflow-hidden">
+                <div class="absolute -right-8 -top-8 w-36 h-36 rounded-full bg-sky-400/10 blur-2xl pointer-events-none"></div>
+                <div>
+                  <div class="text-4xl mb-3">💡</div>
+                  <h3 class="font-serif text-2xl font-bold text-ivory mb-1.5">Факты и лайфхаки</h3>
+                  <p class="text-sm text-muted leading-relaxed">Более 100 полезных советов: дом, кухня, здоровье, продуктивность, безопасность, техника, деньги и любопытные факты. Поиск и избранное.</p>
+                </div>
+                <button data-solo-game="facts" class="gold-btn py-3 px-4 rounded-xl text-xs uppercase tracking-wider">Читать</button>
+              </article>
+
+            </div>
+          </div>
 
           <!-- ===== FOR COUPLES ===== -->
           <div class="space-y-4">
@@ -868,7 +912,8 @@
       deleteDoc,
       collection,
       onSnapshot,
-      getDocs
+      getDocs,
+      runTransaction
     } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
     /* =====================================================================
@@ -882,6 +927,9 @@
       compat: { title: 'Узнай меня', short: 'Узнай меня' },
       deep: { title: 'Вопросы по душам', short: 'По душам' },
       draw: { title: 'Холст для двоих', short: 'Холст' },
+      millionaire: { title: 'Кто хочет стать миллионером?', short: 'Миллионер', solo: true },
+      gym: { title: 'Тренер в зале', short: 'Тренер', solo: true },
+      facts: { title: 'Факты и лайфхаки', short: 'Факты', solo: true },
     };
 
     const COUPLE_GAMES = ['compat', 'deep', 'draw'];
@@ -963,6 +1011,35 @@
         out += chars[Math.floor(Math.random() * chars.length)];
       }
       return out;
+    }
+
+    function pluralFriends(n) {
+      const m10 = n % 10, m100 = n % 100;
+      if (m10 === 1 && m100 !== 11) return `${n} друг`;
+      if (m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14)) return `${n} друга`;
+      return `${n} друзей`;
+    }
+
+    // Одна пара игроков = один документ заявки, независимо от того, кто отправил первым.
+    function friendRequestId(uidA, uidB) {
+      return 'fr_' + [uidA, uidB].sort().join('_');
+    }
+
+    function defaultTelemetry() {
+      return JSON.stringify({ score: 0, height: 0, maxHeight: 0, bricksLeft: 99, lives: 3, status: 'playing', finished: false, curseSeq: 0, curseType: null });
+    }
+
+    async function makeUniqueFriendCode() {
+      let taken = new Set();
+      try {
+        const all = await DB.getAll('users');
+        taken = new Set(all.map((u) => String(u.friendCode || '').toUpperCase()));
+      } catch (_) {}
+      for (let i = 0; i < 30; i++) {
+        const c = `#${generateCode(4)}`;
+        if (!taken.has(c)) return c;
+      }
+      return `#${generateCode(5)}`;
     }
 
     function copyTextToClipboard(text, label = 'Скопировано') {
@@ -1061,12 +1138,16 @@
       }, 3400);
     }
 
-    function openModal(htmlContent) {
+    function openModal(htmlContent, opts = {}) {
+      $('modal-box').classList.toggle('max-w-md', !opts.wide);
+      $('modal-box').classList.toggle('max-w-2xl', !!opts.wide);
       $('modal-box').innerHTML = htmlContent;
       $('modal-backdrop').classList.remove('hidden');
     }
     function closeModal() {
       $('modal-backdrop').classList.add('hidden');
+      $('modal-box').classList.add('max-w-md');
+      $('modal-box').classList.remove('max-w-2xl');
       $('modal-box').innerHTML = '';
     }
     $('modal-backdrop').addEventListener('click', (e) => {
@@ -1171,6 +1252,31 @@
         }
         if (!fbAuth.currentUser) return;
         await deleteDoc(this.docPath(colName, docId));
+      },
+      // Атомарное «прочитать-изменить-записать» (в Firestore — транзакция, в локальном режиме — синхронно).
+      // fn(current|null) => { write?: patch, result?: any }
+      async transact(colName, docId, fn) {
+        if (useMockDb) {
+          const cur = MockStore.collections[colName]?.[docId] || null;
+          const out = fn(cur ? { ...cur } : null) || {};
+          if (out.write) {
+            if (!MockStore.collections[colName]) MockStore.collections[colName] = {};
+            MockStore.collections[colName][docId] = { ...(cur || {}), ...out.write };
+            MockStore.notify(colName, docId);
+          }
+          return out.result;
+        }
+        if (!fbAuth.currentUser) return null;
+        const ref = this.docPath(colName, docId);
+        return runTransaction(fbDb, async (tx) => {
+          const snap = await tx.get(ref);
+          const cur = snap.exists() ? snap.data() : null;
+          const out = fn(cur) || {};
+          if (out.write) {
+            if (cur) tx.update(ref, out.write); else tx.set(ref, out.write);
+          }
+          return out.result;
+        });
       },
       async getAll(colName) {
         if (useMockDb) {
@@ -1277,6 +1383,9 @@
       roomUnsub: null,
       activeGameCleanup: null,
       lastShownInviteId: null,
+      dismissedInvites: new Set(),
+      joining: false,
+      creating: false,
     };
 
     function clearUserListeners() {
@@ -1392,31 +1501,31 @@
             uid,
             nickname: derivedNick,
             email: email || '',
-            friendCode: byEmail?.friendCode || `#${generateCode(4)}`,
+            friendCode: byEmail?.friendCode || await makeUniqueFriendCode(),
             updatedAt: Date.now()
           };
           await DB.setDocData('users', uid, profile);
         } else if (!profile) {
-          const cleanNick = (nickname || '').trim() || `Гость_${generateCode(3)}`;
+          const cleanNick = ((nickname || '').trim() || `Гость_${generateCode(3)}`).slice(0, 20);
           profile = {
             uid,
             nickname: cleanNick,
             email: email || '',
-            friendCode: `#${generateCode(4)}`,
+            friendCode: await makeUniqueFriendCode(),
             updatedAt: Date.now()
           };
           await DB.setDocData('users', uid, profile);
         } else {
           // Update nickname if explicitly entered on registration
           const updatedNick = (mode === 'register' && nickname && nickname.trim())
-            ? nickname.trim()
+            ? nickname.trim().slice(0, 20)
             : profile.nickname;
           profile = {
             ...profile,
             uid,
             nickname: updatedNick,
             email: email || profile.email || '',
-            friendCode: profile.friendCode || `#${generateCode(4)}`,
+            friendCode: profile.friendCode || await makeUniqueFriendCode(),
             updatedAt: Date.now()
           };
           await DB.setDocData('users', uid, profile);
@@ -1688,7 +1797,7 @@
       `).join('');
 
       // Friends List
-      $('friends-count').textContent = `${friends.length} ${friends.length === 1 ? 'друг' : (friends.length >= 2 && friends.length <= 4 ? 'друга' : 'друзей')}`;
+      $('friends-count').textContent = pluralFriends(friends.length);
       if (friends.length === 0) {
         $('friends-list').innerHTML = `<div class="text-sm text-muted text-center py-8">У вас пока нет друзей в списке. Найдите игрока по коду или никнейму слева.</div>`;
       } else {
@@ -1708,9 +1817,12 @@
                 </div>
               </div>
             </div>
-            <button data-invite-friend="${escapeHtml(f.uid)}" data-invite-nick="${escapeHtml(f.nickname)}" class="gold-btn px-4 py-2 rounded-xl text-xs uppercase tracking-wider">
-              Пригласить в игру
-            </button>
+            <div class="flex items-center gap-2">
+              <button data-invite-friend="${escapeHtml(f.uid)}" data-invite-nick="${escapeHtml(f.nickname)}" class="gold-btn px-4 py-2 rounded-xl text-xs uppercase tracking-wider">
+                Пригласить в игру
+              </button>
+              <button data-remove-friend="${escapeHtml(f.uid)}" data-remove-nick="${escapeHtml(f.nickname)}" title="Удалить из друзей" class="outline-gold-btn w-9 h-9 rounded-xl text-sm leading-none">&times;</button>
+            </div>
           </div>
         `).join('');
       }
@@ -1720,32 +1832,36 @@
       $('outgoing-requests-list').innerHTML = outgoing.map((req) => `
         <div class="flex items-center justify-between bg-obsidian/50 border border-gold/15 rounded-xl px-3.5 py-2.5 text-xs">
           <span><strong class="text-ivory">${escapeHtml(req.toNick)}</strong> <span class="text-gold font-mono ml-1">${escapeHtml(req.toCode)}</span></span>
-          <span class="text-muted">Ожидает ответа</span>
+          <span class="flex items-center gap-2"><span class="text-muted">Ожидает ответа</span><button data-cancel-req="${escapeHtml(req.id)}" class="outline-gold-btn px-2.5 py-1 rounded-lg text-[11px]">Отменить</button></span>
         </div>
       `).join('');
+      runFriendSearch();
     }
 
     $('btn-copy-my-code').addEventListener('click', () => {
       if (State.user) copyTextToClipboard(State.user.friendCode, 'Ваш код друга');
     });
 
-    $('friend-search-form').addEventListener('submit', (e) => {
-      e.preventDefault();
-      Sound.click();
-      const raw = $('friend-search-input').value.trim();
+    function runFriendSearch() {
       const box = $('friend-search-results');
-      if (!raw) {
-        box.innerHTML = '';
-        return;
-      }
+      if (!State.user || !box) return;
+      const raw = $('friend-search-input').value.trim();
+      if (!raw) { box.innerHTML = ''; return; }
       const q = raw.toLowerCase();
+      const isCodeQuery = q.startsWith('#');
       const qNoHash = q.replace(/^#/, '');
+      const me = State.user.uid;
 
       const matches = State.allUsers.filter((u) => {
-        if (!u.uid || u.uid === State.user.uid) return false;
-        const codeMatch = (u.friendCode || '').toLowerCase().replace(/^#/, '') === qNoHash;
-        const nickMatch = (u.nickname || '').toLowerCase().includes(q);
-        return codeMatch || nickMatch;
+        if (!u.uid || u.uid === me) return false;
+        const code = String(u.friendCode || '').toLowerCase().replace(/^#/, '');
+        const nick = String(u.nickname || '').toLowerCase();
+        if (isCodeQuery) return code === qNoHash;
+        return code === qNoHash || nick.includes(q);
+      }).sort((a, b) => {
+        const ax = String(a.nickname || '').toLowerCase() === q ? 0 : 1;
+        const bx = String(b.nickname || '').toLowerCase() === q ? 0 : 1;
+        return ax - bx;
       }).slice(0, 6);
 
       if (matches.length === 0) {
@@ -1754,78 +1870,164 @@
       }
 
       const existingFriends = new Set(getConfirmedFriends().map((f) => f.uid));
-      const pendingSet = new Set(
-        State.friendRequests
-          .filter((r) => r.status === 'pending' && (r.fromUid === State.user.uid || r.toUid === State.user.uid))
-          .map((r) => (r.fromUid === State.user.uid ? r.toUid : r.fromUid))
-      );
+      const sentTo = new Set();
+      const incomingFrom = new Map();
+      State.friendRequests.forEach((r) => {
+        if (r.status !== 'pending') return;
+        if (r.fromUid === me) sentTo.add(r.toUid);
+        else if (r.toUid === me) incomingFrom.set(r.fromUid, r.id);
+      });
 
       box.innerHTML = matches.map((u) => {
-        const isFriend = existingFriends.has(u.uid);
-        const isPending = pendingSet.has(u.uid);
+        let action;
+        if (existingFriends.has(u.uid)) {
+          action = `<span class="text-[11px] text-emerald-300 px-2.5 py-1 rounded-lg bg-emerald-950/50 border border-emerald-500/30">В друзьях</span>`;
+        } else if (sentTo.has(u.uid)) {
+          action = `<span class="text-[11px] text-muted px-2.5 py-1 rounded-lg bg-slatecard2">Заявка отправлена</span>`;
+        } else if (incomingFrom.has(u.uid)) {
+          action = `<button data-accept-req="${escapeHtml(incomingFrom.get(u.uid))}" class="gold-btn px-3 py-1.5 rounded-lg text-xs shrink-0">Принять заявку</button>`;
+        } else {
+          action = `<button data-send-friend="${escapeHtml(u.uid)}" class="outline-gold-btn px-3 py-1.5 rounded-lg text-xs shrink-0">Добавить</button>`;
+        }
         return `
           <div class="flex items-center justify-between gap-2 bg-obsidian/80 border border-gold/20 rounded-xl p-3">
             <div class="min-w-0">
               <div class="text-sm font-medium text-ivory truncate">${escapeHtml(u.nickname)}</div>
               <div class="text-[11px] font-mono text-gold">${escapeHtml(u.friendCode)}</div>
             </div>
-            ${isFriend
-              ? `<span class="text-[11px] text-emerald-300 px-2.5 py-1 rounded-lg bg-emerald-950/50 border border-emerald-500/30">В друзьях</span>`
-              : isPending
-              ? `<span class="text-[11px] text-muted px-2.5 py-1 rounded-lg bg-slatecard2">Заявка отправлена</span>`
-              : `<button data-send-friend="${escapeHtml(u.uid)}" class="outline-gold-btn px-3 py-1.5 rounded-lg text-xs shrink-0">Добавить</button>`
-            }
-          </div>
-        `;
+            ${action}
+          </div>`;
       }).join('');
+    }
+
+    $('friend-search-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      Sound.click();
+      runFriendSearch();
     });
+    $('friend-search-input').addEventListener('input', runFriendSearch);
+
+    async function sendFriendRequest(targetUid) {
+      const me = State.user;
+      const target = State.allUsers.find((u) => u.uid === targetUid);
+      if (!target || target.uid === me.uid) return;
+
+      // Уже есть связь (в том числе со старыми заявками прежнего формата)?
+      const rel = State.friendRequests.find((r) =>
+        (r.status === 'pending' || r.status === 'accepted') &&
+        ((r.fromUid === me.uid && r.toUid === target.uid) || (r.fromUid === target.uid && r.toUid === me.uid)));
+      if (rel) {
+        if (rel.status === 'accepted') { showToast(`${target.nickname} уже в друзьях`, 'info'); return; }
+        if (rel.fromUid === me.uid) { showToast('Заявка уже отправлена', 'info'); return; }
+        await respondToFriendRequest(rel.id, 'accepted');
+        return;
+      }
+
+      const reopenable = ['declined', 'removed', 'cancelled'];
+      const res = await DB.transact('friendRequests', friendRequestId(me.uid, target.uid), (cur) => {
+        if (!cur || reopenable.includes(cur.status)) {
+          return {
+            write: {
+              fromUid: me.uid, fromNick: me.nickname, fromCode: me.friendCode,
+              toUid: target.uid, toNick: target.nickname, toCode: target.friendCode,
+              status: 'pending', createdAt: Date.now()
+            },
+            result: 'sent'
+          };
+        }
+        if (cur.status === 'accepted') return { result: 'friends' };
+        if (cur.fromUid === me.uid) return { result: 'already' };
+        // Встречная заявка (оба нажали «Добавить» одновременно) — сразу дружим.
+        return { write: { status: 'accepted', respondedAt: Date.now() }, result: 'accepted' };
+      });
+
+      if (res === 'sent') showToast(`Заявка отправлена игроку ${target.nickname}`, 'gold');
+      else if (res === 'accepted') showToast(`Вы с ${target.nickname} теперь друзья!`, 'success');
+      else if (res === 'friends') showToast(`${target.nickname} уже в друзьях`, 'info');
+      else if (res === 'already') showToast('Заявка уже отправлена', 'info');
+      $('friend-search-input').value = '';
+      $('friend-search-results').innerHTML = '';
+    }
+
+    async function respondToFriendRequest(reqId, status) {
+      const me = State.user.uid;
+      const ok = await DB.transact('friendRequests', reqId, (cur) => {
+        if (!cur || cur.status !== 'pending' || cur.toUid !== me) return { result: false };
+        return { write: { status, respondedAt: Date.now() }, result: true };
+      });
+      if (!ok) showToast('Эта заявка уже недействительна', 'info');
+      else if (status === 'accepted') showToast('Заявка принята! Теперь вы друзья.', 'success');
+      else showToast('Заявка отклонена', 'info');
+    }
+
+    async function cancelFriendRequest(reqId) {
+      const me = State.user.uid;
+      const ok = await DB.transact('friendRequests', reqId, (cur) => {
+        if (!cur || cur.status !== 'pending' || cur.fromUid !== me) return { result: false };
+        return { write: { status: 'cancelled', respondedAt: Date.now() }, result: true };
+      });
+      showToast(ok ? 'Заявка отменена' : 'Заявка уже недействительна', 'info');
+    }
+
+    async function removeFriend(friendUid, nick) {
+      if (!window.confirm(`Удалить ${nick} из друзей?`)) return;
+      const me = State.user.uid;
+      const rels = State.friendRequests.filter((r) =>
+        r.status === 'accepted' && ((r.fromUid === me && r.toUid === friendUid) || (r.fromUid === friendUid && r.toUid === me)));
+      for (const r of rels) {
+        await DB.transact('friendRequests', r.id, (cur) =>
+          (cur && cur.status === 'accepted') ? { write: { status: 'removed', respondedAt: Date.now() }, result: true } : { result: false });
+      }
+      showToast(`${nick} удалён из друзей`, 'info');
+    }
 
     // Event delegation for friend buttons
     document.addEventListener('click', async (e) => {
-      const sendBtn = e.target.closest('[data-send-friend]');
-      if (sendBtn && State.user) {
-        Sound.click();
-        const targetUid = sendBtn.dataset.sendFriend;
-        const target = State.allUsers.find((u) => u.uid === targetUid);
-        if (!target) return;
-        const reqId = `${State.user.uid}_${target.uid}_${Date.now()}`;
-        await DB.setDocData('friendRequests', reqId, {
-          fromUid: State.user.uid,
-          fromNick: State.user.nickname,
-          fromCode: State.user.friendCode,
-          toUid: target.uid,
-          toNick: target.nickname,
-          toCode: target.friendCode,
-          status: 'pending',
-          createdAt: Date.now()
-        });
-        showToast(`Заявка отправлена игроку ${target.nickname}`, 'gold');
-        $('friend-search-results').innerHTML = '';
-        $('friend-search-input').value = '';
-        return;
-      }
-
-      const accBtn = e.target.closest('[data-accept-req]');
-      if (accBtn) {
-        Sound.click();
-        await DB.updateDocData('friendRequests', accBtn.dataset.acceptReq, { status: 'accepted' });
-        showToast('Заявка принята! Теперь вы друзья.', 'success');
-        return;
-      }
-
-      const decBtn = e.target.closest('[data-decline-req]');
-      if (decBtn) {
-        Sound.click();
-        await DB.updateDocData('friendRequests', decBtn.dataset.declineReq, { status: 'declined' });
-        showToast('Заявка отклонена', 'info');
-        return;
-      }
-
-      const invFriendBtn = e.target.closest('[data-invite-friend]');
-      if (invFriendBtn) {
-        Sound.click();
-        openInviteGamePickerModal(invFriendBtn.dataset.inviteFriend, invFriendBtn.dataset.inviteNick);
-        return;
+      if (!State.user) return;
+      try {
+        const sendBtn = e.target.closest('[data-send-friend]');
+        if (sendBtn) {
+          Sound.click();
+          sendBtn.disabled = true;
+          await sendFriendRequest(sendBtn.dataset.sendFriend);
+          return;
+        }
+        const accBtn = e.target.closest('[data-accept-req]');
+        if (accBtn) {
+          Sound.click();
+          accBtn.disabled = true;
+          await respondToFriendRequest(accBtn.dataset.acceptReq, 'accepted');
+          return;
+        }
+        const decBtn = e.target.closest('[data-decline-req]');
+        if (decBtn) {
+          Sound.click();
+          decBtn.disabled = true;
+          await respondToFriendRequest(decBtn.dataset.declineReq, 'declined');
+          return;
+        }
+        const cancelBtn = e.target.closest('[data-cancel-req]');
+        if (cancelBtn) {
+          Sound.click();
+          cancelBtn.disabled = true;
+          await cancelFriendRequest(cancelBtn.dataset.cancelReq);
+          return;
+        }
+        const rmBtn = e.target.closest('[data-remove-friend]');
+        if (rmBtn) {
+          Sound.click();
+          await removeFriend(rmBtn.dataset.removeFriend, rmBtn.dataset.removeNick || 'Игрок');
+          return;
+        }
+        const invFriendBtn = e.target.closest('[data-invite-friend]');
+        if (invFriendBtn) {
+          Sound.click();
+          openInviteGamePickerModal(invFriendBtn.dataset.inviteFriend, invFriendBtn.dataset.inviteNick);
+          return;
+        }
+      } catch (err) {
+        console.error(err);
+        showToast('Не удалось выполнить действие. Проверьте соединение.', 'error');
       }
     });
 
@@ -1840,7 +2042,7 @@
             <button id="m-inv-close" class="text-muted hover:text-ivory text-xl">&times;</button>
           </div>
           <div class="grid grid-cols-1 gap-2.5">
-            ${Object.entries(GAME_META).map(([key, info]) => `
+            ${Object.entries(GAME_META).filter(([, info]) => !info.solo).map(([key, info]) => `
               <button data-pick-invite-game="${key}" class="outline-gold-btn w-full text-left px-4 py-3.5 rounded-xl flex items-center justify-between hover:bg-gold/15">
                 <span class="font-medium text-sm text-ivory">${escapeHtml(info.title)}</span>
                 <span class="text-xs text-gold uppercase tracking-wider">Вызвать →</span>
@@ -1864,19 +2066,23 @@
     }
 
     async function sendGameInvite(toUid, toNick, gameType, roomCode) {
-      if (!State.user) return;
-      const invId = `inv_${Date.now()}_${generateCode(3)}`;
-      await DB.setDocData('invites', invId, {
-        fromUid: State.user.uid,
-        fromNick: State.user.nickname,
-        toUid,
-        toNick,
-        gameType,
-        roomCode,
-        status: 'pending',
-        createdAt: Date.now()
+      if (!State.user || !toUid || toUid === State.user.uid) return;
+      const invId = `inv_${roomCode}_${toUid}`;
+      const res = await DB.transact('invites', invId, (cur) => {
+        if (cur && cur.status === 'pending' && Date.now() - (cur.createdAt || 0) < 30 * 60 * 1000) {
+          return { result: 'dup' };
+        }
+        return {
+          write: {
+            fromUid: State.user.uid, fromNick: State.user.nickname,
+            toUid, toNick, gameType, roomCode,
+            status: 'pending', createdAt: Date.now()
+          },
+          result: 'sent'
+        };
       });
-      showToast(`Приглашение в «${GAME_META[gameType].title}» отправлено игроку ${toNick}`, 'gold');
+      if (res === 'dup') showToast(`${toNick} уже приглашён(а) в эту комнату`, 'info');
+      else showToast(`Приглашение в «${GAME_META[gameType].title}» отправлено игроку ${toNick}`, 'gold');
     }
 
     /* =====================================================================
@@ -1901,8 +2107,9 @@
 
       // Live notification banner for newest invite
       const banner = $('live-invite-banner');
-      if (incoming.length > 0 && State.currentView !== 'game') {
-        const newest = incoming[0];
+      const bannerList = incoming.filter((i) => !State.dismissedInvites.has(i.id));
+      if (bannerList.length > 0 && State.currentView !== 'game') {
+        const newest = bannerList[0];
         if (State.lastShownInviteId !== newest.id) {
           State.lastShownInviteId = newest.id;
           Sound.invite();
@@ -1921,7 +2128,7 @@
             <button data-decline-invite="${escapeHtml(newest.id)}" class="outline-gold-btn px-3.5 py-2 rounded-xl text-xs">Отклонить</button>
           </div>
         `;
-        $('banner-dismiss').onclick = () => banner.classList.add('hidden');
+        $('banner-dismiss').onclick = () => { State.dismissedInvites.add(newest.id); banner.classList.add('hidden'); };
       } else {
         banner.classList.add('hidden');
       }
@@ -1953,9 +2160,9 @@
         Sound.click();
         const invId = acc.dataset.acceptInvite;
         const code = acc.dataset.room;
-        await DB.updateDocData('invites', invId, { status: 'accepted' });
         $('live-invite-banner').classList.add('hidden');
-        await joinOnlineRoom(code);
+        const joined = await joinOnlineRoom(code);
+        await DB.updateDocData('invites', invId, { status: joined ? 'accepted' : 'expired' }).catch(() => {});
         return;
       }
       const dec = e.target.closest('[data-decline-invite]');
@@ -2014,60 +2221,93 @@
       return {};
     }
 
-    async function createOnlineRoom(gameType) {
-      if (!State.user) return null;
-      clearRoomAndGame();
-      const roomCode = generateCode(5);
-      const initialState = buildInitialGameState(gameType);
-
-      const roomDoc = {
-        roomCode,
-        gameType,
-        hostUid: State.user.uid,
-        hostNick: State.user.nickname,
-        guestUid: null,
-        guestNick: null,
-        status: 'waiting',
-        stateJson: JSON.stringify(initialState),
-        hostData: '{}',
-        guestData: '{}',
-        hostTelemetry: JSON.stringify({ score: 0, height: 0, maxHeight: 0, bricksLeft: 99, lives: 3, status: 'playing', finished: false, curseSeq: 0, curseType: null }),
-        guestTelemetry: JSON.stringify({ score: 0, height: 0, maxHeight: 0, bricksLeft: 99, lives: 3, status: 'playing', finished: false, curseSeq: 0, curseType: null }),
-        createdAt: Date.now(),
-        updatedAt: Date.now()
-      };
-
-      await DB.setDocData('rooms', roomCode, roomDoc);
-      subscribeToRoom(roomCode);
-      return roomCode;
+    async function generateUniqueRoomCode() {
+      for (let i = 0; i < 10; i++) {
+        const code = generateCode(5);
+        const exists = await DB.getDocData('rooms', code);
+        if (!exists) return code;
+      }
+      return generateCode(5);
     }
 
+    async function createOnlineRoom(gameType) {
+      if (!State.user || State.creating) return null;
+      State.creating = true;
+      try {
+        await leaveCurrentRoom(); // не оставляем «осиротевших» комнат
+        const roomCode = await generateUniqueRoomCode();
+        const initialState = buildInitialGameState(gameType);
+
+        const roomDoc = {
+          roomCode,
+          gameType,
+          hostUid: State.user.uid,
+          hostNick: State.user.nickname,
+          guestUid: null,
+          guestNick: null,
+          status: 'waiting',
+          stateJson: JSON.stringify(initialState),
+          hostData: '{}',
+          guestData: '{}',
+          hostTelemetry: defaultTelemetry(),
+          guestTelemetry: defaultTelemetry(),
+          createdAt: Date.now(),
+          updatedAt: Date.now()
+        };
+
+        await DB.setDocData('rooms', roomCode, roomDoc);
+        subscribeToRoom(roomCode);
+        return roomCode;
+      } catch (err) {
+        console.error(err);
+        showToast('Не удалось создать комнату. Проверьте соединение.', 'error');
+        return null;
+      } finally {
+        State.creating = false;
+      }
+    }
+
+    // Возвращает true, если игрок оказался в комнате.
     async function joinOnlineRoom(rawCode) {
-      if (!State.user) return;
-      const roomCode = rawCode.trim().toUpperCase();
+      if (!State.user || State.joining) return false;
+      const roomCode = String(rawCode || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
       if (roomCode.length !== 5) {
         showToast('Код комнаты должен состоять из 5 символов', 'error');
-        return;
+        return false;
       }
-      const existing = await DB.getDocData('rooms', roomCode);
-      if (!existing) {
-        showToast(`Комната ${roomCode} не найдена`, 'error');
-        return;
+      if (State.activeRoomCode === roomCode) {
+        showToast('Вы уже в этой комнате', 'info');
+        return true;
       }
-      if (existing.hostUid !== State.user.uid && existing.guestUid && existing.guestUid !== State.user.uid) {
-        showToast('Эта комната уже заполнена двумя игроками', 'error');
-        return;
-      }
-      clearRoomAndGame();
-      if (existing.hostUid !== State.user.uid && !existing.guestUid) {
-        await DB.updateDocData('rooms', roomCode, {
-          guestUid: State.user.uid,
-          guestNick: State.user.nickname,
-          status: 'playing',
-          updatedAt: Date.now()
+      State.joining = true;
+      try {
+        const me = State.user;
+        // Занимаем место атомарно: два игрока не смогут одновременно сесть в одну комнату.
+        const res = await DB.transact('rooms', roomCode, (cur) => {
+          if (!cur) return { result: { ok: false, reason: 'missing' } };
+          if (cur.hostUid === me.uid || cur.guestUid === me.uid) return { result: { ok: true } };
+          if (cur.guestUid || cur.status !== 'waiting') return { result: { ok: false, reason: 'full' } };
+          return {
+            write: { guestUid: me.uid, guestNick: me.nickname, status: 'playing', updatedAt: Date.now() },
+            result: { ok: true }
+          };
         });
+        if (!res || !res.ok) {
+          showToast(res && res.reason === 'full'
+            ? 'Эта комната уже заполнена двумя игроками'
+            : `Комната ${roomCode} не найдена или уже закрыта`, 'error');
+          return false;
+        }
+        await leaveCurrentRoom(); // выходим из предыдущей комнаты только после успешного входа
+        subscribeToRoom(roomCode);
+        return true;
+      } catch (err) {
+        console.error(err);
+        showToast('Не удалось войти в комнату. Проверьте соединение.', 'error');
+        return false;
+      } finally {
+        State.joining = false;
       }
-      subscribeToRoom(roomCode);
     }
 
     function subscribeToRoom(roomCode) {
@@ -2076,14 +2316,26 @@
 
       State.roomUnsub = DB.listenDoc('rooms', roomCode, (room) => {
         if (!room) {
-          showToast('Комната была закрыта', 'info');
+          showToast('Комната закрыта: организатор вышел', 'info');
           clearRoomAndGame();
+          State.onRoomUpdate = null;
           switchView('games');
           return;
         }
         State.activeRoom = room;
 
         if (room.status === 'waiting') {
+          if (launchedGame) {
+            // Соперник вышел посреди партии: возвращаемся в лобби и ждём нового игрока.
+            launchedGame = false;
+            if (State.activeGameCleanup) {
+              try { State.activeGameCleanup(); } catch (_) {}
+              State.activeGameCleanup = null;
+            }
+            State.onRoomUpdate = null;
+            $('game-mount').innerHTML = '';
+            showToast('Соперник покинул комнату — ждём нового игрока', 'info');
+          }
           $('lobby-game-title').textContent = GAME_META[room.gameType]?.title || 'Дуэль';
           $('lobby-room-code').textContent = room.roomCode;
           $('lobby-host-nick').textContent = room.hostNick || 'Организатор';
@@ -2106,13 +2358,38 @@
       });
     }
 
+    async function expireInvitesForRoom(code) {
+      const stale = State.invites.filter((i) => i.roomCode === code && i.status === 'pending');
+      await Promise.all(stale.map((i) => DB.updateDocData('invites', i.id, { status: 'expired' }).catch(() => {})));
+    }
+
     async function leaveCurrentRoom() {
       const code = State.activeRoomCode;
       const room = State.activeRoom;
       clearRoomAndGame();
       State.onRoomUpdate = null;
-      if (code && room && room.status === 'waiting' && room.hostUid === State.user?.uid) {
-        await DB.deleteDocData('rooms', code).catch(() => {});
+      if (!code || !room || !State.user) return;
+      try {
+        if (room.hostUid === State.user.uid) {
+          // Организатор вышел — комната закрывается, приглашения в неё гаснут.
+          await DB.deleteDocData('rooms', code);
+          await expireInvitesForRoom(code);
+        } else if (room.guestUid === State.user.uid) {
+          // Гость вышел — освобождаем место и сбрасываем партию, чтобы можно было позвать другого.
+          await DB.updateDocData('rooms', code, {
+            guestUid: null,
+            guestNick: null,
+            status: 'waiting',
+            stateJson: JSON.stringify(buildInitialGameState(room.gameType)),
+            hostData: '{}',
+            guestData: '{}',
+            hostTelemetry: defaultTelemetry(),
+            guestTelemetry: defaultTelemetry(),
+            updatedAt: Date.now()
+          });
+        }
+      } catch (err) {
+        console.error('leaveCurrentRoom error', err);
       }
     }
 
@@ -2137,6 +2414,15 @@
         Sound.click();
         clearRoomAndGame();
         launchGameArena({ gameType: btn.dataset.soloGame, mode: 'solo', room: null });
+      });
+    });
+
+    document.querySelectorAll('[data-open-academy]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        Sound.click();
+        clearRoomAndGame();
+        launchGameArena({ gameType: 'bricks', mode: 'solo', room: null });
+        setTimeout(() => { const b = document.getElementById('wa-open-shop-btn'); if (b) b.click(); }, 80);
       });
     });
 
@@ -2214,14 +2500,16 @@
       const myRole = isOnline ? (room.hostUid === State.user.uid ? 'host' : 'guest') : 'host';
       const oppNick = isOnline
         ? (myRole === 'host' ? (room.guestNick || 'Соперник') : (room.hostNick || 'Организатор'))
-        : (gameType === 'bricks' ? (isAiDuel ? 'Тёмный Маг (ИИ)' : 'Академия (Соло)') : 'ИИ Дуэлянт');
+        : (gameType === 'bricks' ? (isAiDuel ? `${getSelectedRival(getAcademyProfile()).name} (ИИ)` : 'Академия (Соло)') : 'ИИ Дуэлянт');
 
-      $('arena-match-subtitle').textContent = COUPLE_GAMES.includes(gameType)
+      $('arena-match-subtitle').textContent = KNOWLEDGE_GAMES.includes(gameType)
+        ? 'Знания, тренировки и полезные лайфхаки'
+        : COUPLE_GAMES.includes(gameType)
         ? (isOnline ? `Вместе с ${oppNick}` : 'Личный блокнот')
         : isOnline
         ? `Онлайн-дуэль по очкам против ${oppNick}`
         : (gameType === 'bricks'
-          ? (isAiDuel ? 'Соревнование по очкам против Тёмного Мага (ИИ)' : 'Академия Волшебников • 99 кирпичей, заклинания и задания')
+          ? (isAiDuel ? `Соревнование по очкам против ${oppNick}` : 'Академия Волшебников • 99 кирпичей, заклинания и задания')
           : 'Одиночная партия против ИИ');
 
       const badge = $('arena-room-badge');
@@ -2251,6 +2539,12 @@
         mountDeepGame(mount, { isOnline, myRole, room, oppNick });
       } else if (gameType === 'draw') {
         mountDrawGame(mount, { isOnline, myRole, room, oppNick });
+      } else if (gameType === 'millionaire') {
+        mountMillionaireGame(mount);
+      } else if (gameType === 'gym') {
+        mountGymGame(mount);
+      } else if (gameType === 'facts') {
+        mountFactsGame(mount);
       }
     }
 
@@ -2259,27 +2553,34 @@
        ===================================================================== */
     const ACADEMY_CATALOG = {
       spells: [
-        { id: 'cement', key: '1', icon: '🧱', name: 'Цемент', desc: 'Превращает блок в тяжёлый бетон с высоким трением', baseCost: 30, unlockPrice: 0, upgradeBase: 75 },
-        { id: 'vine', key: '2', icon: '🌿', name: 'Плющ', desc: 'Оплетает и скрепляет верхние кирпичи лианами', baseCost: 35, unlockPrice: 0, upgradeBase: 85 },
-        { id: 'lightning', key: '3', icon: '⚡', name: 'Молния', desc: 'Испепеляет последний или неудобный падающий блок', baseCost: 28, unlockPrice: 0, upgradeBase: 90 },
-        { id: 'balloons', key: '4', icon: '🎈', name: 'Шары', desc: 'Замедляет падение и стабилизирует укладку блоков', baseCost: 32, unlockPrice: 90, upgradeBase: 95 },
+        { id: 'cement', icon: '🧱', name: 'Цемент', school: 'Строительство', desc: 'Следующий блок превращается в тяжёлый бетон с высоким трением.', baseCost: 30, unlockPrice: 0, upgradeBase: 75, effect: (l) => `сцепление +${l * 8}%, бетон тяжелее` },
+        { id: 'vine', icon: '🌿', name: 'Плющ', school: 'Природа', desc: 'Оплетает верхние кирпичи лианами и скрепляет башню.', baseCost: 35, unlockPrice: 0, upgradeBase: 85, effect: (l) => `${2 + l} связок, дальность ${(3 + l * 0.35).toFixed(1)} бл.` },
+        { id: 'lightning', icon: '⚡', name: 'Молния', school: 'Буря', desc: 'Испепеляет последний кирпич башни или падающий блок.', baseCost: 28, unlockPrice: 0, upgradeBase: 90, effect: (l) => (l > 1 ? `возвращает ${(l - 1) * 2} маны` : 'без возврата маны') },
+        { id: 'balloons', icon: '🎈', name: 'Шары', school: 'Воздух', desc: 'Замедляет падение и стабилизирует укладку блоков.', baseCost: 32, unlockPrice: 90, upgradeBase: 95, effect: (l) => `замедление ${(7 + l * 2.5).toFixed(1)} с` },
+        { id: 'trowel', icon: '🔨', name: 'Мастерок', school: 'Строительство', desc: 'Гасит дрожь верхних блоков и выравнивает шатающуюся башню.', baseCost: 26, unlockPrice: 140, upgradeBase: 100, reqLevel: 2, effect: (l) => `${4 + l * 2} верхних блоков, ${3 + l} с стабилизации` },
+        { id: 'shield', icon: '🛡️', name: 'Купол', school: 'Защита', desc: 'Защитный купол: гасит ветер и отражает любые проклятия.', baseCost: 38, unlockPrice: 220, upgradeBase: 120, reqTrophy: 'trophy_cloudy', effect: (l) => `купол на ${5 + l * 2} с` },
       ],
       wands: [
-        { id: 'apprentice', name: 'Посох ученика', desc: 'Надёжный деревянный посох с голубым кристаллом', price: 0, color: '#38BDF8', wood: '#78350F' },
-        { id: 'emerald', name: 'Изумрудный посох', desc: '+25% к скорости накопления маны', price: 140, color: '#34D399', wood: '#065F46' },
-        { id: 'gold', name: 'Золотой скипетр', desc: '+30% монет в конце каждого забега', price: 220, color: '#FACC15', wood: '#92400E' },
-        { id: 'storm', name: 'Грозовой жезл', desc: '+1 бесплатная Молния в каждом забеге', price: 320, color: '#C084FC', wood: '#3B0764' },
+        { id: 'apprentice', name: 'Посох ученика', desc: 'Надёжный деревянный посох с голубым кристаллом.', price: 0, color: '#38BDF8', wood: '#78350F', slots: 2, manaBonus: 0, regenMult: 1, brickMana: 0, coinMult: 1, windResist: 0, spellDiscount: 0, freeLightning: 0, iceResist: false, perk: '' },
+        { id: 'emerald', name: 'Изумрудный посох', desc: 'Живой кристалл, быстро наполняющий ману.', price: 140, color: '#34D399', wood: '#065F46', slots: 3, manaBonus: 10, regenMult: 1.25, brickMana: 4, coinMult: 1, windResist: 0, spellDiscount: 0, freeLightning: 0, iceResist: false, perk: '+25% к скорости маны, +4 маны за кирпич' },
+        { id: 'gold', name: 'Золотой скипетр', desc: 'Любимец казначеев Академии.', price: 220, color: '#FACC15', wood: '#92400E', slots: 3, manaBonus: 0, regenMult: 1, brickMana: 0, coinMult: 1.3, windResist: 0, spellDiscount: 0, freeLightning: 0, iceResist: false, perk: '+30% монет за забег' },
+        { id: 'storm', name: 'Грозовой жезл', desc: 'Заряжен штормом: ветер ему не страшен.', price: 320, color: '#C084FC', wood: '#3B0764', slots: 3, manaBonus: 0, regenMult: 1, brickMana: 0, coinMult: 1, windResist: 0.35, spellDiscount: 0, freeLightning: 1, iceResist: false, perk: '+1 бесплатная Молния за забег, ветер слабее на 35%' },
+        { id: 'crystal', name: 'Хрустальный жезл', desc: 'Огромный запас маны и четыре слота под заклинания.', price: 520, reqLevel: 4, color: '#67E8F9', wood: '#155E75', slots: 4, manaBonus: 30, regenMult: 1.15, brickMana: 2, coinMult: 1, windResist: 0.1, spellDiscount: 0, freeLightning: 0, iceResist: false, perk: '+30 к запасу маны, 4 слота' },
+        { id: 'frost', name: 'Ледяной жезл', desc: 'Трофей Леди Стужи. Лёд под ним больше не скользит.', price: 0, reqTrophy: 'trophy_frost', color: '#BAE6FD', wood: '#0C4A6E', slots: 4, manaBonus: 20, regenMult: 1.2, brickMana: 2, coinMult: 1, windResist: 0, spellDiscount: 0, freeLightning: 0, iceResist: true, perk: 'Ледяные блоки не скользят, 4 слота' },
+        { id: 'titan', name: 'Молот Титана', desc: 'Трофей Гор-Титана. Заклинания обходятся дешевле.', price: 0, reqTrophy: 'trophy_titan', color: '#F59E0B', wood: '#7C2D12', slots: 4, manaBonus: 20, regenMult: 1.1, brickMana: 3, coinMult: 1, windResist: 0.15, spellDiscount: 0.15, freeLightning: 0, iceResist: false, perk: '−15% к стоимости заклинаний, 4 слота' },
+        { id: 'dark', name: 'Посох Тёмного Архимага', desc: 'Трофей финального босса. Вершина силы Академии.', price: 0, reqTrophy: 'trophy_archdark', color: '#A78BFA', wood: '#1E1B4B', slots: 5, manaBonus: 50, regenMult: 1.3, brickMana: 4, coinMult: 1.1, windResist: 0.5, spellDiscount: 0.1, freeLightning: 1, iceResist: true, perk: '5 слотов, +50 маны, ветер слабее на 50%, −10% к цене магии' },
       ],
       robes: [
-        { id: 'green', name: 'Зелёная ученика', desc: 'Классическая мантия первокурсника Академии', price: 0, primary: '#16A34A', stroke: '#14532D', tunic: '#F97316' },
-        { id: 'blue', name: 'Синяя архимага', desc: 'Звёздная мантия хранителя небесных башен', price: 120, primary: '#2563EB', stroke: '#1E3A8A', tunic: '#38BDF8' },
-        { id: 'crimson', name: 'Алая пироманта', desc: 'Огненное облачение магистра стихий', price: 200, primary: '#DC2626', stroke: '#7F1D1D', tunic: '#F59E0B' },
-        { id: 'grandmaster', name: 'Обсидиан-Золото', desc: 'Элитная мантия Грандмастера Дуэльного Клуба', price: 360, primary: '#181825', stroke: '#D4AF37', tunic: '#D4AF37' },
+        { id: 'green', name: 'Зелёная ученика', desc: 'Классическая мантия первокурсника Академии.', price: 0, primary: '#16A34A', stroke: '#14532D', tunic: '#F97316' },
+        { id: 'blue', name: 'Синяя архимага', desc: 'Звёздная мантия хранителя небесных башен.', price: 120, primary: '#2563EB', stroke: '#1E3A8A', tunic: '#38BDF8' },
+        { id: 'crimson', name: 'Алая пироманта', desc: 'Огненное облачение магистра стихий.', price: 200, primary: '#DC2626', stroke: '#7F1D1D', tunic: '#F59E0B' },
+        { id: 'grandmaster', name: 'Обсидиан-Золото', desc: 'Элитная мантия Грандмастера Дуэльного Клуба.', price: 360, primary: '#181825', stroke: '#D4AF37', tunic: '#D4AF37' },
+        { id: 'jester', name: 'Мантия Шута', desc: 'Трофей дуэли с Шутом Хаосом.', price: 0, reqTrophy: 'trophy_jester', primary: '#DB2777', stroke: '#831843', tunic: '#FACC15' },
       ],
       foundations: [
-        { id: 'stone', name: 'Каменный базовый', desc: 'Стандартная каменная башня (ширина 100%)', price: 0, reqLevel: 1, widthMult: 1.0, friction: 0.98 },
-        { id: 'fortress', name: 'Крепостной', desc: '+15% к ширине платформы (Ур. 2 или монеты)', price: 160, reqLevel: 2, widthMult: 1.15, friction: 1.05 },
-        { id: 'granite', name: 'Гранитный', desc: '+25% к ширине и усиленное сцепление (Ур. 4)', price: 300, reqLevel: 4, widthMult: 1.25, friction: 1.25 },
+        { id: 'stone', name: 'Каменный базовый', desc: 'Стандартная каменная башня (ширина 100%).', price: 0, reqLevel: 1, widthMult: 1.0, friction: 0.98 },
+        { id: 'fortress', name: 'Крепостной', desc: '+15% к ширине платформы (Ур. 2 или монеты).', price: 160, reqLevel: 2, widthMult: 1.15, friction: 1.05 },
+        { id: 'granite', name: 'Гранитный', desc: '+25% к ширине и усиленное сцепление (Ур. 4).', price: 300, reqLevel: 4, widthMult: 1.25, friction: 1.25 },
       ],
       missionPool: [
         { id: 'h10', type: 'height', target: 10, title: 'Достигнуть высоты 10 м', rewardCoins: 55, rewardXp: 40 },
@@ -2294,30 +2595,91 @@
       ]
     };
 
+    // Прокачка: здоровье, запас маны, восстановление маны
+    const ACADEMY_UPGRADES = {
+      hearts: { icon: '❤️', name: 'Сердца', desc: 'Максимум жизней. Каждый упавший кирпич отнимает одно сердце.', costs: [150, 260, 420], val: (l) => 3 + l, fmt: (v) => `${v} ♥`, note: 'Применяется со следующего забега' },
+      mana: { icon: '🔷', name: 'Запас маны', desc: 'Максимальный запас маны волшебника.', costs: [80, 130, 190, 260, 340], val: (l) => 100 + l * 15, fmt: (v) => `${v} ед.`, note: 'Действует сразу' },
+      regen: { icon: '🌀', name: 'Восстановление маны', desc: 'Скорость самостоятельного накопления маны (кроме маны за кирпичи).', costs: [90, 140, 200, 270, 350], val: (l) => Number((0.8 + l * 0.45).toFixed(2)), fmt: (v) => `${v}/с`, note: 'Действует сразу' },
+    };
+
+    const CURSE_LABELS = {
+      wind: '💨 Ветер',
+      ice: '❄️ Лёд',
+      giant: '🪨 Гигант',
+      fast: '⏩ Ускорение',
+      drain: '🌑 Утечка маны',
+    };
+
+    // Соперники Академии: у каждого свой набор проклятий, сила и трофей
+    const ACADEMY_RIVALS = [
+      { id: 'cloudy', name: 'Барон Грозовой', icon: '⛈️', color: '#64748B', title: 'Повелитель сквозняков', desc: 'Любит подуть в самый неподходящий момент. Неторопливый и добродушный соперник.', curses: ['wind'], difficulty: 1, lives: 4, aiSec: 6.6, fail: 0.02, score: [28, 44], curseEvery: [24, 32], reqLevel: 1, reqRival: null, reward: { coins: 120, xp: 80 }, trophy: 'trophy_cloudy', unlocks: 'Заклинание «Купол»' },
+      { id: 'frost', name: 'Леди Стужа', icon: '❄️', color: '#38BDF8', title: 'Хозяйка ледяных башен', desc: 'Превращает ваши блоки в скользкий лёд. Держите Цемент наготове.', curses: ['ice'], difficulty: 2, lives: 4, aiSec: 5.9, fail: 0.02, score: [34, 50], curseEvery: [20, 28], reqLevel: 2, reqRival: 'cloudy', reward: { coins: 180, xp: 110 }, trophy: 'trophy_frost', unlocks: 'Ледяной жезл' },
+      { id: 'titan', name: 'Гор-Титан', icon: '🪨', color: '#B45309', title: 'Каменный великан', desc: 'Швыряет гигантские блоки и ускоряет падение. Силён и упрям.', curses: ['giant', 'fast'], difficulty: 3, lives: 5, aiSec: 5.3, fail: 0.022, score: [38, 56], curseEvery: [17, 24], reqLevel: 3, reqRival: 'frost', reward: { coins: 260, xp: 150 }, trophy: 'trophy_titan', unlocks: 'Молот Титана' },
+      { id: 'jester', name: 'Шут Хаос', icon: '🃏', color: '#F43F5E', title: 'Король беспорядка', desc: 'Колдует всё подряд и без предупреждения: ветер, лёд, гиганты, ускорение.', curses: ['wind', 'ice', 'giant', 'fast'], difficulty: 4, lives: 5, aiSec: 4.8, fail: 0.022, score: [42, 60], curseEvery: [12, 18], reqLevel: 4, reqRival: 'titan', reward: { coins: 340, xp: 190 }, trophy: 'trophy_jester', unlocks: 'Мантия Шута' },
+      { id: 'archdark', name: 'Тёмный Архимаг', icon: '🧙‍♂️', color: '#7C3AED', title: 'Финальный босс Академии', desc: 'Владеет всеми проклятиями и высасывает вашу ману. Побеждают только настоящие мастера.', curses: ['wind', 'ice', 'giant', 'fast', 'drain'], difficulty: 5, lives: 6, aiSec: 4.3, fail: 0.02, score: [48, 68], curseEvery: [9, 14], reqLevel: 6, reqRival: 'jester', reward: { coins: 500, xp: 260 }, trophy: 'trophy_archdark', unlocks: 'Посох Тёмного Архимага' },
+    ];
+
+    const ACADEMY_TROPHIES = [
+      { id: 'trophy_cloudy', icon: '🪁', name: 'Флюгер Барона', desc: 'Победить Барона Грозового' },
+      { id: 'trophy_frost', icon: '👑', name: 'Ледяная корона', desc: 'Победить Леди Стужу' },
+      { id: 'trophy_titan', icon: '🔨', name: 'Кулак Титана', desc: 'Победить Гор-Титана' },
+      { id: 'trophy_jester', icon: '🎭', name: 'Колпак Шута', desc: 'Победить Шута Хаос' },
+      { id: 'trophy_archdark', icon: '🔮', name: 'Сфера Архимага', desc: 'Победить Тёмного Архимага' },
+      { id: 'tower20', icon: '🗼', name: 'Двадцатка', desc: 'Построить башню высотой 20 м' },
+      { id: 'tower40', icon: '🏰', name: 'Небесный шпиль', desc: 'Построить башню высотой 40 м' },
+      { id: 'full99', icon: '🧱', name: 'Все 99', desc: 'Уложить все 99 кирпичей, не потеряв последнее сердце' },
+      { id: 'caster', icon: '✨', name: 'Мастер заклинаний', desc: 'Применить 15 заклинаний за один забег' },
+      { id: 'treasurer', icon: '🪙', name: 'Казначей', desc: 'Накопить 1000 монет' },
+    ];
+
+    const DEFAULT_SPELL_ORDER = ['cement', 'lightning', 'vine', 'balloons', 'trowel', 'shield'];
+
+    function defaultAcademy() {
+      return {
+        coins: 120,
+        level: 1,
+        xp: 0,
+        bestScore: 0,
+        bestHeight: 0,
+        spells: { cement: 1, vine: 1, lightning: 1, balloons: 0, trowel: 0, shield: 0 },
+        ownedWands: ['apprentice'],
+        equippedWand: 'apprentice',
+        ownedRobes: ['green'],
+        equippedRobe: 'green',
+        ownedFoundations: ['stone'],
+        equippedFoundation: 'stone',
+        upgrades: { hearts: 0, mana: 0, regen: 0 },
+        loadouts: {},
+        trophies: [],
+        rivalWins: {},
+        selectedRival: 'cloudy',
+        stats: { runs: 0, duels: 0, wins: 0, bricks: 0 },
+        missions: [
+          { ...ACADEMY_CATALOG.missionPool[0], progress: 0 },
+          { ...ACADEMY_CATALOG.missionPool[2], progress: 0 },
+          { ...ACADEMY_CATALOG.missionPool[6], progress: 0 }
+        ]
+      };
+    }
+
+    // Возвращает профиль Академии, дополняя старые сохранения новыми полями.
     function getAcademyProfile() {
       if (!State.user) return null;
-      if (!State.user.academy) {
-        State.user.academy = {
-          coins: 120,
-          level: 1,
-          xp: 0,
-          bestScore: 0,
-          bestHeight: 0,
-          spells: { cement: 1, vine: 1, lightning: 1, balloons: 0 },
-          ownedWands: ['apprentice'],
-          equippedWand: 'apprentice',
-          ownedRobes: ['green'],
-          equippedRobe: 'green',
-          ownedFoundations: ['stone'],
-          equippedFoundation: 'stone',
-          missions: [
-            { ...ACADEMY_CATALOG.missionPool[0], progress: 0 },
-            { ...ACADEMY_CATALOG.missionPool[2], progress: 0 },
-            { ...ACADEMY_CATALOG.missionPool[6], progress: 0 }
-          ]
-        };
-      }
-      return State.user.academy;
+      const base = defaultAcademy();
+      const a = State.user.academy || (State.user.academy = base);
+      a.spells = { ...base.spells, ...(a.spells || {}) };
+      a.upgrades = { ...base.upgrades, ...(a.upgrades || {}) };
+      a.loadouts = a.loadouts && typeof a.loadouts === 'object' ? a.loadouts : {};
+      a.trophies = Array.isArray(a.trophies) ? a.trophies : [];
+      a.rivalWins = a.rivalWins && typeof a.rivalWins === 'object' ? a.rivalWins : {};
+      a.stats = { ...base.stats, ...(a.stats || {}) };
+      a.selectedRival = a.selectedRival || 'cloudy';
+      a.ownedWands = Array.isArray(a.ownedWands) && a.ownedWands.length ? a.ownedWands : ['apprentice'];
+      if (!a.ownedWands.includes(a.equippedWand)) a.equippedWand = a.ownedWands[0];
+      a.ownedRobes = Array.isArray(a.ownedRobes) && a.ownedRobes.length ? a.ownedRobes : ['green'];
+      a.ownedFoundations = Array.isArray(a.ownedFoundations) && a.ownedFoundations.length ? a.ownedFoundations : ['stone'];
+      if (!Array.isArray(a.missions) || a.missions.length === 0) a.missions = base.missions;
+      return a;
     }
 
     function saveAcademyProfile() {
@@ -2328,6 +2690,91 @@
       }).catch(() => {});
     }
 
+    function getWand(prof) {
+      return ACADEMY_CATALOG.wands.find((w) => w.id === prof.equippedWand) || ACADEMY_CATALOG.wands[0];
+    }
+    function getMaxLives(prof) {
+      return ACADEMY_UPGRADES.hearts.val(prof.upgrades.hearts || 0);
+    }
+    function getMaxMana(prof) {
+      return ACADEMY_UPGRADES.mana.val(prof.upgrades.mana || 0) + (getWand(prof).manaBonus || 0);
+    }
+    function getManaRegen(prof) {
+      return ACADEMY_UPGRADES.regen.val(prof.upgrades.regen || 0) * (getWand(prof).regenMult || 1);
+    }
+    function getSpellCost(prof, spellId) {
+      const sp = ACADEMY_CATALOG.spells.find((s) => s.id === spellId);
+      if (!sp) return 30;
+      const lv = Math.max(1, prof.spells[spellId] || 1);
+      const base = Math.max(14, sp.baseCost - (lv - 1) * 3);
+      return Math.max(10, Math.round(base * (1 - (getWand(prof).spellDiscount || 0))));
+    }
+
+    // Заклинания, вставленные в слоты надетого посоха (по порядку слотов).
+    function getLoadout(prof) {
+      const wand = getWand(prof);
+      let lo = prof.loadouts[wand.id];
+      if (!Array.isArray(lo)) {
+        const owned = DEFAULT_SPELL_ORDER.filter((id) => (prof.spells[id] || 0) > 0);
+        lo = [];
+        for (let i = 0; i < wand.slots; i++) lo.push(owned[i] || null);
+      }
+      lo = lo.slice(0, wand.slots);
+      while (lo.length < wand.slots) lo.push(null);
+      const seen = new Set();
+      lo = lo.map((id) => {
+        if (!id || (prof.spells[id] || 0) <= 0 || seen.has(id)) return null;
+        seen.add(id);
+        return id;
+      });
+      prof.loadouts[wand.id] = lo;
+      return lo;
+    }
+
+    function lockReason(prof, item) {
+      if (item.reqLevel && prof.level < item.reqLevel) return `Нужен уровень ${item.reqLevel}`;
+      if (item.reqTrophy && !prof.trophies.includes(item.reqTrophy)) {
+        const t = ACADEMY_TROPHIES.find((x) => x.id === item.reqTrophy);
+        return `Нужен трофей «${t ? t.name : '?'}»`;
+      }
+      return null;
+    }
+
+    function rivalLockReason(prof, rv) {
+      if (rv.reqLevel && prof.level < rv.reqLevel) return `Нужен уровень ${rv.reqLevel}`;
+      if (rv.reqRival && !(prof.rivalWins[rv.reqRival] > 0)) {
+        const prev = ACADEMY_RIVALS.find((x) => x.id === rv.reqRival);
+        return `Сначала победите: ${prev ? prev.name : '?'}`;
+      }
+      return null;
+    }
+
+    function getSelectedRival(prof) {
+      const rv = ACADEMY_RIVALS.find((r) => r.id === prof.selectedRival);
+      if (rv && !rivalLockReason(prof, rv)) return rv;
+      return ACADEMY_RIVALS[0];
+    }
+
+    // Выдаёт трофей и связанные с ним награды. Возвращает список текстов о новинках.
+    function grantTrophy(prof, trophyId) {
+      if (prof.trophies.includes(trophyId)) return [];
+      prof.trophies.push(trophyId);
+      const t = ACADEMY_TROPHIES.find((x) => x.id === trophyId);
+      const notes = [`${t ? t.icon : '🏆'} Трофей: ${t ? t.name : trophyId}`];
+      ACADEMY_CATALOG.wands.filter((w) => w.reqTrophy === trophyId && !prof.ownedWands.includes(w.id)).forEach((w) => {
+        prof.ownedWands.push(w.id);
+        notes.push(`🪄 Новый посох: ${w.name}`);
+      });
+      ACADEMY_CATALOG.robes.filter((r) => r.reqTrophy === trophyId && !prof.ownedRobes.includes(r.id)).forEach((r) => {
+        prof.ownedRobes.push(r.id);
+        notes.push(`👘 Новая мантия: ${r.name}`);
+      });
+      ACADEMY_CATALOG.spells.filter((s) => s.reqTrophy === trophyId).forEach((s) => {
+        notes.push(`📖 Доступно заклинание: ${s.name}`);
+      });
+      return notes;
+    }
+
     function mountBricksGame(mount, { isOnline, isAiDuel, myRole, room, oppNick }) {
       if (typeof Matter === 'undefined') {
         mount.innerHTML = `<div class="luxury-card rounded-2xl p-8 text-center text-red-300">Не удалось загрузить физический движок Matter.js. Проверьте подключение к интернету.</div>`;
@@ -2336,6 +2783,7 @@
 
       const prof = getAcademyProfile();
       const hasRival = isOnline || isAiDuel;
+      const rival = isAiDuel ? getSelectedRival(prof) : null;
       const MAX_BRICKS = 99;
       const CANVAS_W = 400;
       const CANVAS_H = 640;
@@ -2343,6 +2791,7 @@
       const BLOCK_SIZE = 24; // 1 block = 1 meter, fits narrow 400px tower cleanly
       const BASE_PEDESTAL_W = BLOCK_SIZE * 7.5; // 180px base, grows up to 225px with Granite
       const PEDESTAL_H = 80;
+      const WIND_PEAK = 0.00007; // пиковая сила порыва (раньше 0.0002 постоянно)
 
       // Authentic vibrant cartoon 99 Bricks tetromino palette
       const TETROMINOES = {
@@ -2357,9 +2806,7 @@
       const SHAPE_KEYS = Object.keys(TETROMINOES);
 
       function getSpellManaCost(spellId) {
-        const sp = ACADEMY_CATALOG.spells.find((s) => s.id === spellId);
-        const lv = Math.max(1, prof.spells[spellId] || 1);
-        return Math.max(14, sp.baseCost - (lv - 1) * 3);
+        return getSpellCost(prof, spellId);
       }
 
       // 2-Column Compact Layout: Left = Tall Portrait Canvas + Wooden HUD; Right = Spells, Rival Score, Shop & Missions
@@ -2505,7 +2952,7 @@
                 <div class="flex items-center gap-2.5 min-w-0">
                   <span class="w-8 h-8 rounded-lg bg-purple-500/20 border border-purple-400/50 flex items-center justify-center text-base shrink-0">🌪️</span>
                   <div class="leading-tight min-w-0">
-                    <div class="text-xs font-bold text-purple-200 truncate">[5] Тёмное проклятие</div>
+                    <div class="text-xs font-bold text-purple-200 truncate">[C] Тёмное проклятие</div>
                     <div class="text-[10px] text-muted">Наслать Ветер / Лёд сопернику</div>
                   </div>
                 </div>
@@ -2538,7 +2985,7 @@
               </div>
 
               <div class="text-[10px] text-muted pt-1 border-t border-gold/10 leading-relaxed">
-                <strong class="text-gold">Управление:</strong> ←/→ полушаг • ↑/R поворот • ↓ быстрее • Пробел сброс • <strong class="text-ivory">1–4</strong> магия • <strong class="text-ivory">P / Esc</strong> пауза
+                <strong class="text-gold">Управление:</strong> ←/→ полушаг • ↑/R поворот • ↓ быстрее • Пробел сброс • <strong class="text-ivory">1–5</strong> слоты посоха • <strong class="text-ivory">C</strong> проклятие • <strong class="text-ivory">P / Esc</strong> пауза
               </div>
             </div>
           </div>
@@ -2599,6 +3046,12 @@
       let darkWizard = { visible: 0, attackTimer: 0, y: -180 };
       let windTimer = 0;
       let windDir = 1;
+      let windWarn = 0;
+      let windElapsed = 0;
+      let windDuration = 4;
+      let windCooldown = 0;
+      let shieldTimer = 0;
+      let steadyTimer = 0;
       let balloonsTimer = 0;
       let fastFallTimer = 0;
       let nextModifierHeight = 4.5;
@@ -2607,7 +3060,7 @@
       let modifierBannerTimer = 0;
 
       // Rival State (Online or AI Duel)
-      let rivalState = { score: 0, height: 0, maxHeight: 0, bricksLeft: 99, lives: 3, status: 'playing', finished: false };
+      let rivalState = { score: 0, height: 0, maxHeight: 0, bricksLeft: 99, lives: rival ? rival.lives : 3, maxLives: rival ? rival.lives : 3, status: 'playing', finished: false };
       let aiTimerAcc = 0;
       let aiCurseCooldown = 14;
 
@@ -2865,8 +3318,8 @@
 
         const compound = Matter.Body.create({
           parts,
-          friction: isIce ? 0.07 : (isCement ? 1.05 + cementLv * 0.08 : 0.88),
-          frictionStatic: isIce ? 0.12 : (isCement ? 1.5 + cementLv * 0.12 : 1.15),
+          friction: isIce ? (getWand(prof).iceResist ? 0.32 : 0.07) : (isCement ? 1.05 + cementLv * 0.08 : 0.88),
+          frictionStatic: isIce ? (getWand(prof).iceResist ? 0.5 : 0.12) : (isCement ? 1.5 + cementLv * 0.12 : 1.15),
           restitution: isIce ? 0.04 : 0.01,
           density: isCement ? 0.0068 : (isGiant ? 0.0038 : 0.0025),
           frictionAir: balloonsTimer > 0 ? 0.06 : 0.016,
@@ -2887,9 +3340,9 @@
         bricksLeft = Math.max(0, bricksLeft - 1);
         bricksPlaced += 1;
 
-        // Mana gain (Emerald Wand +25%)
-        const manaGain = prof.equippedWand === 'emerald' ? 20 : 16;
-        mana = Math.min(100, mana + manaGain);
+        // Мана за уложенный кирпич (бонус даёт посох)
+        const manaGain = 16 + (getWand(prof).brickMana || 0);
+        mana = Math.min(getMaxMana(prof), mana + manaGain);
 
         if (Math.abs(compound.position.x) < pedestalWidth * 0.35) {
           stabilityBonus += 10;
@@ -2963,6 +3416,16 @@
         spawnParticles(-148, wizardState.y - 16, color, 16, 3.2);
       }
 
+      function castSlot(slotIdx) {
+        if (gameStatus !== 'playing' || paused) return;
+        const id = getLoadout(prof)[slotIdx];
+        if (!id) {
+          openAcademyShop('wands');
+          return;
+        }
+        castSpell(id);
+      }
+
       function castSpell(spellId) {
         if (gameStatus !== 'playing' || paused) return;
         const lv = prof.spells[spellId] || 0;
@@ -3006,7 +3469,10 @@
           addFloatingText(0, cameraY - 360, '🌿 Плющ!', '#86EFAC');
         } else if (spellId === 'lightning') {
           if (isFreeLightning) freeLightningLeft--;
-          else mana -= cost;
+          else {
+            mana -= cost;
+            mana = Math.min(getMaxMana(prof), mana + (lv - 1) * 2);
+          }
           runStats.casts++;
           triggerWizardCast('#38BDF8');
           if (settledBodies.length > 0 && (!activePiece || activePiece.y < cameraY - 400)) {
@@ -3031,6 +3497,29 @@
           balloonsTimer = 7 + lv * 2.5;
           Sound.rotate();
           addFloatingText(0, cameraY - 360, `🎈 Замедление ${Math.round(balloonsTimer)}с!`, '#F9A8D4');
+        } else if (spellId === 'trowel') {
+          mana -= cost;
+          runStats.casts++;
+          triggerWizardCast('#FBBF24');
+          const top = [...settledBodies].sort((a, b) => a.position.y - b.position.y).slice(0, 4 + lv * 2);
+          top.forEach((b) => {
+            Matter.Body.setVelocity(b, { x: b.velocity.x * 0.15, y: b.velocity.y * 0.15 });
+            Matter.Body.setAngularVelocity(b, b.angularVelocity * 0.1);
+            spawnParticles(b.position.x, b.position.y, '#FDE68A', 4, 1.4);
+          });
+          steadyTimer = 3 + lv;
+          Sound.rotate();
+          addFloatingText(0, cameraY - 360, '🔨 Башня выровнена!', '#FDE68A');
+        } else if (spellId === 'shield') {
+          mana -= cost;
+          runStats.casts++;
+          triggerWizardCast('#7DD3FC');
+          shieldTimer = 5 + lv * 2;
+          windTimer = 0;
+          windWarn = 0;
+          Sound.win();
+          showModifierBanner(`🛡️ Купол на ${Math.round(shieldTimer)} с: проклятия не пройдут`, 'bonus');
+          addFloatingText(0, cameraY - 360, '🛡️ Купол!', '#7DD3FC');
         }
 
         updateBricksHUD();
@@ -3068,23 +3557,42 @@
           Sound.invite();
           return;
         }
-        Sound.loseLife();
+        if (shieldTimer > 0) {
+          showModifierBanner('🛡️ Купол отразил проклятие!', 'bonus');
+          Sound.win();
+          return;
+        }
         const who = fromRival ? `😈 ${oppNick}: ` : '😈 Тёмный Маг: ';
         if (modType === 'wind') {
-          windTimer = 5.5;
+          // Ветер не накладывается сам на себя и всегда сначала предупреждает.
+          if (windTimer > 0 || windWarn > 0 || windCooldown > 0) {
+            showModifierBanner(`${who}ветер ещё не стих`, 'curse');
+            return;
+          }
+          Sound.loseLife();
           windDir = Math.random() < 0.5 ? 1 : -1;
-          showModifierBanner(`${who}Порыв ветра!`, 'curse');
+          windDuration = 4;
+          windWarn = 1.6;
+          showModifierBanner(`${who}скоро лёгкий ветер ${windDir > 0 ? '→' : '←'}`, 'curse');
         } else if (modType === 'ice') {
+          Sound.loseLife();
           nextSpecialMode = 'ice';
           drawNextBubble();
           showModifierBanner(`${who}Следующий блок — скользкий Лёд!`, 'curse');
         } else if (modType === 'giant') {
+          Sound.loseLife();
           nextSpecialMode = 'giant';
           drawNextBubble();
           showModifierBanner(`${who}Гигантский блок (1.4x)!`, 'curse');
         } else if (modType === 'fast') {
+          Sound.loseLife();
           fastFallTimer = 5.5;
           showModifierBanner(`${who}Ускорение падения!`, 'curse');
+        } else if (modType === 'drain') {
+          Sound.loseLife();
+          const lost = Math.min(mana, Math.round(getMaxMana(prof) * 0.2));
+          mana = Math.max(0, mana - lost);
+          showModifierBanner(`${who}утечка маны (−${lost})!`, 'curse');
         }
         updateBricksHUD();
       }
@@ -3117,194 +3625,386 @@
         const wasPlaying = gameStatus === 'playing' && !paused;
         if (wasPlaying) setPaused(true);
 
-        let activeTab = initialTab;
-        function renderShopModal() {
-          const tabBtns = [
-            { id: 'spells', label: 'Заклинания' },
-            { id: 'wands', label: 'Посохи' },
-            { id: 'robes', label: 'Мантии' },
-            { id: 'foundations', label: 'Фундаменты' }
-          ];
+        let activeTab = (initialTab === 'robes' || initialTab === 'foundations') ? 'style' : initialTab;
+        let selectedSlot = 0;
+        const TABS = [
+          { id: 'spells', icon: '📖', label: 'Заклинания' },
+          { id: 'wands', icon: '🪄', label: 'Посохи' },
+          { id: 'upgrades', icon: '⬆️', label: 'Прокачка' },
+          { id: 'rivals', icon: '😈', label: 'Соперники' },
+          { id: 'trophies', icon: '🏆', label: 'Трофеи' },
+          { id: 'style', icon: '👘', label: 'Облик' },
+        ];
 
-          let bodyHtml = '';
-          if (activeTab === 'spells') {
-            bodyHtml = ACADEMY_CATALOG.spells.map((sp) => {
+        const pips = (lv, max) => Array.from({ length: max }, (_, i) =>
+          `<span class="inline-block w-2.5 h-2.5 rounded-sm ${i < lv ? 'bg-gold' : 'bg-slatecard2 border border-gold/20'}"></span>`).join('');
+        const chip = (txt, cls = 'text-muted') =>
+          `<span class="px-2 py-0.5 rounded-md bg-obsidian border border-gold/15 text-[10px] ${cls}">${txt}</span>`;
+        const buyBtn = (act, id, price, label) =>
+          `<button data-act="${act}" data-id="${id}" ${prof.coins < price ? 'disabled' : ''} class="gold-btn px-3 py-1.5 rounded-lg text-xs shrink-0 whitespace-nowrap">${label} 🪙${price}</button>`;
+        const lockedTag = (txt) => `<span class="text-[11px] text-amber-300 shrink-0 text-right max-w-[130px]">🔒 ${escapeHtml(txt)}</span>`;
+        const card = (inner, hi = false) => `<div class="bg-obsidian/80 border ${hi ? 'border-gold' : 'border-gold/20'} rounded-xl p-3">${inner}</div>`;
+
+        // ---------- Заклинания ----------
+        function tabSpells() {
+          const loadout = getLoadout(prof);
+          return `
+            <p class="text-[11px] text-muted leading-relaxed">Купленные заклинания нужно вставить в слоты посоха (вкладка «Посохи»). В бой берутся только заклинания из слотов, горячие клавиши — по номеру слота.</p>
+            ${ACADEMY_CATALOG.spells.map((sp) => {
               const lv = prof.spells[sp.id] || 0;
               const isMax = lv >= 5;
+              const lock = lv === 0 ? lockReason(prof, sp) : null;
               const price = lv === 0 ? sp.unlockPrice : sp.upgradeBase * lv;
-              const canAfford = prof.coins >= price;
-              return `
-                <div class="bg-obsidian/80 border border-gold/25 rounded-xl p-3 flex items-center justify-between gap-3">
-                  <div class="flex items-center gap-2.5 min-w-0">
+              const slot = loadout.indexOf(sp.id);
+              const cur = lv > 0 ? sp.effect(lv) : null;
+              const next = !isMax ? sp.effect(lv + 1) : null;
+              let action;
+              if (isMax) action = `<span class="text-xs text-emerald-300 font-bold shrink-0">МАКС</span>`;
+              else if (lock) action = lockedTag(lock);
+              else action = buyBtn('buy-spell', sp.id, price, lv === 0 ? 'Открыть' : 'Улучшить');
+              return card(`
+                <div class="flex items-start justify-between gap-3">
+                  <div class="flex items-start gap-2.5 min-w-0">
                     <span class="text-2xl shrink-0">${sp.icon}</span>
-                    <div class="min-w-0">
-                      <div class="text-sm font-bold text-ivory">${escapeHtml(sp.name)} <span class="text-xs text-gold font-mono">${lv > 0 ? `Ур.${lv}/5` : 'Закрыто'}</span></div>
+                    <div class="min-w-0 space-y-1">
+                      <div class="text-sm font-bold text-ivory flex flex-wrap items-center gap-2">${escapeHtml(sp.name)}
+                        <span class="flex gap-0.5">${pips(lv, 5)}</span></div>
                       <div class="text-[11px] text-muted leading-snug">${escapeHtml(sp.desc)}</div>
+                      <div class="flex flex-wrap gap-1.5">
+                        ${chip(`Школа: ${escapeHtml(sp.school)}`)}
+                        ${chip(`Мана: ${getSpellCost(prof, sp.id)}`, 'text-sky-300')}
+                        ${lv > 0 ? chip(slot >= 0 ? `В слоте №${slot + 1}` : 'Не в слоте', slot >= 0 ? 'text-emerald-300' : 'text-amber-300') : ''}
+                      </div>
+                      ${cur ? `<div class="text-[11px] text-ivory">Сейчас (Ур.${lv}): <span class="text-gold">${escapeHtml(cur)}</span></div>` : ''}
+                      ${next ? `<div class="text-[11px] text-muted">${lv === 0 ? 'После открытия' : `Ур.${lv + 1}`}: ${escapeHtml(next)}</div>` : ''}
                     </div>
                   </div>
-                  ${isMax
-                    ? `<span class="text-xs text-emerald-300 font-bold shrink-0">МАКС</span>`
-                    : `<button data-buy-spell="${sp.id}" ${!canAfford ? 'disabled' : ''} class="gold-btn px-3 py-1.5 rounded-lg text-xs shrink-0">${lv === 0 ? 'Открыть' : 'Улучш.'} 🪙${price}</button>`
-                  }
-                </div>`;
-            }).join('');
-          } else if (activeTab === 'wands') {
-            bodyHtml = ACADEMY_CATALOG.wands.map((w) => {
-              const owned = prof.ownedWands.includes(w.id);
-              const eq = prof.equippedWand === w.id;
-              return `
-                <div class="bg-obsidian/80 border ${eq ? 'border-gold' : 'border-gold/20'} rounded-xl p-3 flex items-center justify-between gap-3">
-                  <div class="min-w-0">
-                    <div class="text-sm font-bold text-ivory flex items-center gap-2">
-                      <span class="w-3 h-3 rounded-full" style="background:${w.color}"></span>
-                      ${escapeHtml(w.name)}
-                    </div>
-                    <div class="text-[11px] text-muted">${escapeHtml(w.desc)}</div>
-                  </div>
-                  ${eq
-                    ? `<span class="text-xs text-gold font-bold shrink-0">Надето</span>`
-                    : owned
-                    ? `<button data-equip-wand="${w.id}" class="outline-gold-btn px-3 py-1.5 rounded-lg text-xs shrink-0">Надеть</button>`
-                    : `<button data-buy-wand="${w.id}" ${prof.coins < w.price ? 'disabled' : ''} class="gold-btn px-3 py-1.5 rounded-lg text-xs shrink-0">🪙${w.price}</button>`
-                  }
-                </div>`;
-            }).join('');
-          } else if (activeTab === 'robes') {
-            bodyHtml = ACADEMY_CATALOG.robes.map((r) => {
-              const owned = prof.ownedRobes.includes(r.id);
-              const eq = prof.equippedRobe === r.id;
-              return `
-                <div class="bg-obsidian/80 border ${eq ? 'border-gold' : 'border-gold/20'} rounded-xl p-3 flex items-center justify-between gap-3">
-                  <div class="min-w-0">
-                    <div class="text-sm font-bold text-ivory flex items-center gap-2">
-                      <span class="w-3 h-3 rounded-full border border-white/40" style="background:${r.primary}"></span>
-                      ${escapeHtml(r.name)}
-                    </div>
-                    <div class="text-[11px] text-muted">${escapeHtml(r.desc)}</div>
-                  </div>
-                  ${eq
-                    ? `<span class="text-xs text-gold font-bold shrink-0">Надето</span>`
-                    : owned
-                    ? `<button data-equip-robe="${r.id}" class="outline-gold-btn px-3 py-1.5 rounded-lg text-xs shrink-0">Надеть</button>`
-                    : `<button data-buy-robe="${r.id}" ${prof.coins < r.price ? 'disabled' : ''} class="gold-btn px-3 py-1.5 rounded-lg text-xs shrink-0">🪙${r.price}</button>`
-                  }
-                </div>`;
-            }).join('');
-          } else if (activeTab === 'foundations') {
-            bodyHtml = ACADEMY_CATALOG.foundations.map((f) => {
-              const owned = prof.ownedFoundations.includes(f.id);
-              const eq = prof.equippedFoundation === f.id;
-              const unlockedByLv = prof.level >= f.reqLevel;
-              return `
-                <div class="bg-obsidian/80 border ${eq ? 'border-gold' : 'border-gold/20'} rounded-xl p-3 flex items-center justify-between gap-3">
-                  <div class="min-w-0">
-                    <div class="text-sm font-bold text-ivory">${escapeHtml(f.name)}</div>
-                    <div class="text-[11px] text-muted">${escapeHtml(f.desc)}</div>
-                  </div>
-                  ${eq
-                    ? `<span class="text-xs text-gold font-bold shrink-0">Выбран</span>`
-                    : (owned || unlockedByLv)
-                    ? `<button data-equip-found="${f.id}" class="outline-gold-btn px-3 py-1.5 rounded-lg text-xs shrink-0">Выбрать</button>`
-                    : `<button data-buy-found="${f.id}" ${prof.coins < f.price ? 'disabled' : ''} class="gold-btn px-3 py-1.5 rounded-lg text-xs shrink-0">🪙${f.price}</button>`
-                  }
-                </div>`;
-            }).join('');
-          }
+                  ${action}
+                </div>`);
+            }).join('')}`;
+        }
 
-          openModal(`
-            <div class="space-y-4">
+        // ---------- Посохи и слоты ----------
+        function tabWands() {
+          const wand = getWand(prof);
+          const loadout = getLoadout(prof);
+          selectedSlot = Math.min(selectedSlot, wand.slots - 1);
+          const owned = ACADEMY_CATALOG.spells.filter((s) => (prof.spells[s.id] || 0) > 0);
+          const slotsHtml = loadout.map((id, i) => {
+            const sp = id ? ACADEMY_CATALOG.spells.find((s) => s.id === id) : null;
+            return `<button data-act="select-slot" data-id="${i}" class="flex-1 min-w-[78px] rounded-xl px-2 py-2 text-center border ${i === selectedSlot ? 'border-gold bg-gold/15' : 'border-gold/20 bg-obsidian'}">
+              <div class="text-[10px] text-muted">Слот ${i + 1}</div>
+              <div class="text-lg leading-none my-0.5">${sp ? sp.icon : '＋'}</div>
+              <div class="text-[10px] ${sp ? 'text-ivory' : 'text-muted'} truncate">${sp ? escapeHtml(sp.name) : 'Пусто'}</div>
+            </button>`;
+          }).join('');
+          const choose = owned.map((s) => {
+            const at = loadout.indexOf(s.id);
+            return `<button data-act="set-slot" data-id="${s.id}" class="px-2.5 py-1.5 rounded-lg text-[11px] border ${loadout[selectedSlot] === s.id ? 'border-gold bg-gold/20 text-gold' : 'border-gold/20 text-ivory hover:border-gold/60'}">${s.icon} ${escapeHtml(s.name)}${at >= 0 && at !== selectedSlot ? ` <span class="text-muted">(№${at + 1})</span>` : ''}</button>`;
+          }).join('');
+
+          const wandCards = ACADEMY_CATALOG.wands.map((w) => {
+            const have = prof.ownedWands.includes(w.id);
+            const eq = prof.equippedWand === w.id;
+            const lock = !have ? lockReason(prof, w) : null;
+            let action;
+            if (eq) action = `<span class="text-xs text-gold font-bold shrink-0">Надето</span>`;
+            else if (have) action = `<button data-act="equip-wand" data-id="${w.id}" class="outline-gold-btn px-3 py-1.5 rounded-lg text-xs shrink-0">Надеть</button>`;
+            else if (lock) action = lockedTag(lock);
+            else action = buyBtn('buy-wand', w.id, w.price, 'Купить');
+            return card(`
+              <div class="flex items-start justify-between gap-3">
+                <div class="min-w-0 space-y-1">
+                  <div class="text-sm font-bold text-ivory flex items-center gap-2"><span class="w-3 h-3 rounded-full" style="background:${w.color}"></span>${escapeHtml(w.name)}</div>
+                  <div class="text-[11px] text-muted leading-snug">${escapeHtml(w.desc)}</div>
+                  <div class="flex flex-wrap gap-1.5">
+                    ${chip(`🔮 ${w.slots} слота`, 'text-gold')}
+                    ${w.manaBonus ? chip(`🔷 +${w.manaBonus} маны`, 'text-sky-300') : ''}
+                    ${w.regenMult !== 1 ? chip(`🌀 ×${w.regenMult} реген`, 'text-sky-300') : ''}
+                    ${w.windResist ? chip(`💨 −${Math.round(w.windResist * 100)}% ветра`, 'text-emerald-300') : ''}
+                    ${w.spellDiscount ? chip(`−${Math.round(w.spellDiscount * 100)}% цена магии`, 'text-emerald-300') : ''}
+                  </div>
+                  ${w.perk ? `<div class="text-[11px] text-ivory">✦ ${escapeHtml(w.perk)}</div>` : ''}
+                </div>
+                ${action}
+              </div>`, eq);
+          }).join('');
+
+          return `
+            <div class="bg-obsidian/60 border border-gold/30 rounded-xl p-3 space-y-2.5">
               <div class="flex items-center justify-between">
-                <div>
-                  <h3 class="font-serif text-2xl font-bold text-ivory">Магазин Академии</h3>
-                  <div class="text-xs text-amber-300 font-mono font-bold mt-0.5">Баланс: 🪙 ${prof.coins} монет • Уровень ${prof.level}</div>
+                <div class="text-sm font-bold text-gold">Заряд посоха: ${escapeHtml(wand.name)}</div>
+                <span class="text-[11px] text-muted">${wand.slots} слота</span>
+              </div>
+              <div class="flex gap-2 flex-wrap">${slotsHtml}</div>
+              <div class="text-[11px] text-muted">Выберите заклинание для слота №${selectedSlot + 1}:</div>
+              <div class="flex flex-wrap gap-1.5">${choose}
+                <button data-act="clear-slot" data-id="${selectedSlot}" class="px-2.5 py-1.5 rounded-lg text-[11px] border border-gold/20 text-muted hover:text-ivory">Очистить слот</button>
+              </div>
+            </div>
+            ${wandCards}`;
+        }
+
+        // ---------- Прокачка ----------
+        function tabUpgrades() {
+          const wand = getWand(prof);
+          const cards = Object.entries(ACADEMY_UPGRADES).map(([key, u]) => {
+            const lv = prof.upgrades[key] || 0;
+            const max = u.costs.length;
+            const isMax = lv >= max;
+            const price = isMax ? 0 : u.costs[lv];
+            return card(`
+              <div class="flex items-start justify-between gap-3">
+                <div class="flex items-start gap-2.5 min-w-0">
+                  <span class="text-2xl shrink-0">${u.icon}</span>
+                  <div class="min-w-0 space-y-1">
+                    <div class="text-sm font-bold text-ivory flex items-center gap-2">${escapeHtml(u.name)} <span class="flex gap-0.5">${pips(lv, max)}</span></div>
+                    <div class="text-[11px] text-muted leading-snug">${escapeHtml(u.desc)}</div>
+                    <div class="text-[11px] text-ivory">Сейчас: <span class="text-gold">${u.fmt(u.val(lv))}</span>${isMax ? '' : ` → <span class="text-emerald-300">${u.fmt(u.val(lv + 1))}</span>`}</div>
+                    <div class="text-[10px] text-muted">${escapeHtml(u.note)}</div>
+                  </div>
+                </div>
+                ${isMax ? `<span class="text-xs text-emerald-300 font-bold shrink-0">МАКС</span>` : buyBtn('buy-upgrade', key, price, 'Улучшить')}
+              </div>`);
+          }).join('');
+          return `
+            <div class="bg-obsidian/60 border border-gold/30 rounded-xl p-3 grid grid-cols-3 gap-2 text-center">
+              <div><div class="text-[10px] text-muted">Жизни</div><div class="font-mono text-sm font-bold text-rose-300">❤ ${getMaxLives(prof)}</div></div>
+              <div><div class="text-[10px] text-muted">Запас маны</div><div class="font-mono text-sm font-bold text-sky-300">🔷 ${getMaxMana(prof)}</div></div>
+              <div><div class="text-[10px] text-muted">Реген маны</div><div class="font-mono text-sm font-bold text-cyan-300">🌀 ${getManaRegen(prof).toFixed(2)}/с</div></div>
+            </div>
+            <div class="text-[10px] text-muted text-center">Итоговые значения уже учитывают бонусы посоха «${escapeHtml(wand.name)}».</div>
+            ${cards}`;
+        }
+
+        // ---------- Соперники ----------
+        function tabRivals() {
+          return `
+            <p class="text-[11px] text-muted leading-relaxed">Каждый соперник проклинает по-своему. Победите его в дуэли по очкам — получите награду, трофей и доступ к следующему боссу. «Дуэль с ИИ» на главной идёт против выбранного соперника.</p>
+            ${ACADEMY_RIVALS.map((rv) => {
+              const lock = rivalLockReason(prof, rv);
+              const wins = prof.rivalWins[rv.id] || 0;
+              const selected = prof.selectedRival === rv.id;
+              const trophy = ACADEMY_TROPHIES.find((t) => t.id === rv.trophy);
+              let action;
+              if (lock) action = lockedTag(lock);
+              else action = `<div class="flex flex-col gap-1.5 shrink-0">
+                  <button data-act="challenge" data-id="${rv.id}" ${isOnline ? 'disabled' : ''} class="gold-btn px-3 py-1.5 rounded-lg text-xs whitespace-nowrap">Вызвать</button>
+                  ${selected ? `<span class="text-[10px] text-gold text-center">Выбран</span>` : `<button data-act="pick-rival" data-id="${rv.id}" class="outline-gold-btn px-3 py-1 rounded-lg text-[10px]">Выбрать</button>`}
+                </div>`;
+              return card(`
+                <div class="flex items-start justify-between gap-3">
+                  <div class="flex items-start gap-2.5 min-w-0">
+                    <span class="text-3xl shrink-0">${rv.icon}</span>
+                    <div class="min-w-0 space-y-1">
+                      <div class="text-sm font-bold text-ivory">${escapeHtml(rv.name)} <span class="text-[10px] text-amber-300">${'★'.repeat(rv.difficulty)}${'☆'.repeat(5 - rv.difficulty)}</span></div>
+                      <div class="text-[11px] italic" style="color:${rv.color}">${escapeHtml(rv.title)}</div>
+                      <div class="text-[11px] text-muted leading-snug">${escapeHtml(rv.desc)}</div>
+                      <div class="flex flex-wrap gap-1.5">${rv.curses.map((c) => chip(CURSE_LABELS[c], 'text-purple-300')).join('')}${chip(`❤ ${rv.lives}`, 'text-rose-300')}</div>
+                      <div class="text-[11px] text-ivory">Награда: 🪙${rv.reward.coins} • ${trophy ? trophy.icon + ' ' + escapeHtml(trophy.name) : ''} • ${escapeHtml(rv.unlocks)}</div>
+                      <div class="text-[10px] ${wins > 0 ? 'text-emerald-300' : 'text-muted'}">${wins > 0 ? `Побед: ${wins}` : 'Ещё не побеждён'}</div>
+                    </div>
+                  </div>
+                  ${action}
+                </div>`, selected && !lock);
+            }).join('')}
+            ${isOnline ? `<div class="text-[11px] text-amber-300 text-center">Во время онлайн-дуэли вызов боссов недоступен.</div>` : ''}`;
+        }
+
+        // ---------- Трофеи ----------
+        function tabTrophies() {
+          const st = prof.stats;
+          return `
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center">
+              ${[['Забегов', st.runs], ['Дуэлей', st.duels], ['Побед', st.wins], ['Кирпичей', st.bricks]].map(([l, v]) => `
+                <div class="bg-obsidian/70 border border-gold/20 rounded-xl p-2"><div class="text-[10px] text-muted">${l}</div><div class="font-mono text-base font-bold text-gold">${v}</div></div>`).join('')}
+            </div>
+            <div class="grid grid-cols-2 gap-2 text-center">
+              <div class="bg-obsidian/70 border border-gold/20 rounded-xl p-2"><div class="text-[10px] text-muted">Рекорд очков</div><div class="font-mono text-base font-bold text-ivory">${prof.bestScore.toLocaleString('ru-RU')}</div></div>
+              <div class="bg-obsidian/70 border border-gold/20 rounded-xl p-2"><div class="text-[10px] text-muted">Рекорд высоты</div><div class="font-mono text-base font-bold text-ivory">${prof.bestHeight} м</div></div>
+            </div>
+            <div class="text-xs text-muted">Собрано трофеев: ${prof.trophies.length} из ${ACADEMY_TROPHIES.length}</div>
+            <div class="grid grid-cols-2 gap-2">
+              ${ACADEMY_TROPHIES.map((t) => {
+                const has = prof.trophies.includes(t.id);
+                return `<div class="rounded-xl p-3 border ${has ? 'border-gold bg-gold/10' : 'border-gold/15 bg-obsidian/60 opacity-70'}">
+                  <div class="text-2xl ${has ? '' : 'grayscale'}">${has ? t.icon : '🔒'}</div>
+                  <div class="text-xs font-bold text-ivory mt-1">${escapeHtml(t.name)}</div>
+                  <div class="text-[10px] text-muted leading-snug">${escapeHtml(t.desc)}</div>
+                </div>`;
+              }).join('')}
+            </div>`;
+        }
+
+        // ---------- Облик ----------
+        function tabStyle() {
+          const robes = ACADEMY_CATALOG.robes.map((r) => {
+            const have = prof.ownedRobes.includes(r.id);
+            const eq = prof.equippedRobe === r.id;
+            const lock = !have ? lockReason(prof, r) : null;
+            let action;
+            if (eq) action = `<span class="text-xs text-gold font-bold shrink-0">Надето</span>`;
+            else if (have) action = `<button data-act="equip-robe" data-id="${r.id}" class="outline-gold-btn px-3 py-1.5 rounded-lg text-xs shrink-0">Надеть</button>`;
+            else if (lock) action = lockedTag(lock);
+            else action = buyBtn('buy-robe', r.id, r.price, 'Купить');
+            return card(`<div class="flex items-center justify-between gap-3">
+              <div class="min-w-0">
+                <div class="text-sm font-bold text-ivory flex items-center gap-2"><span class="w-3 h-3 rounded-full border border-white/40" style="background:${r.primary}"></span>${escapeHtml(r.name)}</div>
+                <div class="text-[11px] text-muted">${escapeHtml(r.desc)}</div>
+              </div>${action}</div>`, eq);
+          }).join('');
+          const found = ACADEMY_CATALOG.foundations.map((f) => {
+            const have = prof.ownedFoundations.includes(f.id) || prof.level >= f.reqLevel;
+            const eq = prof.equippedFoundation === f.id;
+            let action;
+            if (eq) action = `<span class="text-xs text-gold font-bold shrink-0">Выбран</span>`;
+            else if (have) action = `<button data-act="equip-found" data-id="${f.id}" class="outline-gold-btn px-3 py-1.5 rounded-lg text-xs shrink-0">Выбрать</button>`;
+            else action = buyBtn('buy-found', f.id, f.price, 'Купить');
+            return card(`<div class="flex items-center justify-between gap-3">
+              <div class="min-w-0">
+                <div class="text-sm font-bold text-ivory">${escapeHtml(f.name)}</div>
+                <div class="text-[11px] text-muted">${escapeHtml(f.desc)}</div>
+              </div>${action}</div>`, eq);
+          }).join('');
+          return `<div class="text-xs uppercase tracking-wider text-gold font-semibold">Мантии</div>${robes}
+            <div class="text-xs uppercase tracking-wider text-gold font-semibold pt-1">Фундаменты</div>${found}
+            <div class="text-[10px] text-muted text-center">Фундамент применяется со следующего забега, мантии — сразу.</div>`;
+        }
+
+        function afterChange(sound = 'win') {
+          if (sound === 'win') Sound.win(); else Sound.click();
+          saveAcademyProfile();
+          renderShopModal();
+          updateBricksHUD();
+        }
+
+        function handleAct(act, id) {
+          if (act === 'buy-spell') {
+            const sp = ACADEMY_CATALOG.spells.find((x) => x.id === id);
+            const lv = prof.spells[id] || 0;
+            const price = lv === 0 ? sp.unlockPrice : sp.upgradeBase * lv;
+            if (!sp || lv >= 5 || prof.coins < price || (lv === 0 && lockReason(prof, sp))) return;
+            prof.coins -= price;
+            prof.spells[id] = lv + 1;
+            if (lv === 0) {
+              const lo = getLoadout(prof);
+              const empty = lo.indexOf(null);
+              if (empty >= 0) lo[empty] = id;
+            }
+            afterChange();
+          } else if (act === 'select-slot') {
+            selectedSlot = Number(id);
+            afterChange('click');
+          } else if (act === 'set-slot') {
+            const lo = getLoadout(prof);
+            const at = lo.indexOf(id);
+            if (at >= 0) lo[at] = lo[selectedSlot];
+            lo[selectedSlot] = id;
+            lastSpellsHtml = '';
+            afterChange('click');
+          } else if (act === 'clear-slot') {
+            getLoadout(prof)[Number(id)] = null;
+            lastSpellsHtml = '';
+            afterChange('click');
+          } else if (act === 'buy-wand') {
+            const w = ACADEMY_CATALOG.wands.find((x) => x.id === id);
+            if (!w || prof.coins < w.price || lockReason(prof, w) || prof.ownedWands.includes(id)) return;
+            prof.coins -= w.price;
+            prof.ownedWands.push(id);
+            prof.equippedWand = id;
+            lastSpellsHtml = '';
+            afterChange();
+          } else if (act === 'equip-wand') {
+            if (!prof.ownedWands.includes(id)) return;
+            prof.equippedWand = id;
+            lastSpellsHtml = '';
+            afterChange('click');
+          } else if (act === 'buy-upgrade') {
+            const u = ACADEMY_UPGRADES[id];
+            const lv = prof.upgrades[id] || 0;
+            if (!u || lv >= u.costs.length || prof.coins < u.costs[lv]) return;
+            prof.coins -= u.costs[lv];
+            prof.upgrades[id] = lv + 1;
+            afterChange();
+          } else if (act === 'pick-rival') {
+            const rv = ACADEMY_RIVALS.find((r) => r.id === id);
+            if (!rv || rivalLockReason(prof, rv)) return;
+            prof.selectedRival = id;
+            afterChange('click');
+          } else if (act === 'challenge') {
+            const rv = ACADEMY_RIVALS.find((r) => r.id === id);
+            if (!rv || rivalLockReason(prof, rv)) return;
+            if (isOnline) {
+              showToast('Во время онлайн-дуэли вызов боссов недоступен', 'info');
+              return;
+            }
+            prof.selectedRival = id;
+            saveAcademyProfile();
+            closeModal();
+            clearRoomAndGame();
+            launchGameArena({ gameType: 'bricks', mode: 'ai', room: null });
+          } else if (act === 'buy-robe') {
+            const r = ACADEMY_CATALOG.robes.find((x) => x.id === id);
+            if (!r || prof.coins < r.price || lockReason(prof, r) || prof.ownedRobes.includes(id)) return;
+            prof.coins -= r.price;
+            prof.ownedRobes.push(id);
+            prof.equippedRobe = id;
+            afterChange();
+          } else if (act === 'equip-robe') {
+            if (!prof.ownedRobes.includes(id)) return;
+            prof.equippedRobe = id;
+            afterChange('click');
+          } else if (act === 'buy-found') {
+            const f = ACADEMY_CATALOG.foundations.find((x) => x.id === id);
+            if (!f || prof.coins < f.price || prof.ownedFoundations.includes(id)) return;
+            prof.coins -= f.price;
+            prof.ownedFoundations.push(id);
+            prof.equippedFoundation = id;
+            afterChange();
+          } else if (act === 'equip-found') {
+            const f = ACADEMY_CATALOG.foundations.find((x) => x.id === id);
+            if (!f || !(prof.ownedFoundations.includes(id) || prof.level >= f.reqLevel)) return;
+            if (!prof.ownedFoundations.includes(id)) prof.ownedFoundations.push(id);
+            prof.equippedFoundation = id;
+            afterChange('click');
+          }
+        }
+
+        function renderShopModal() {
+          const bodies = { spells: tabSpells, wands: tabWands, upgrades: tabUpgrades, rivals: tabRivals, trophies: tabTrophies, style: tabStyle };
+          const xpNeed = prof.level * 100;
+          openModal(`
+            <div class="space-y-3">
+              <div class="flex items-start justify-between gap-3">
+                <div class="min-w-0">
+                  <h3 class="font-serif text-2xl font-bold text-ivory">Магазин и прокачка Академии</h3>
+                  <div class="text-xs text-amber-300 font-mono font-bold mt-0.5">🪙 ${prof.coins} • Уровень ${prof.level} • XP ${prof.xp}/${xpNeed}</div>
+                  <div class="w-48 h-1.5 rounded-full bg-obsidian border border-gold/20 mt-1.5 overflow-hidden"><div class="h-full bg-gold" style="width:${Math.min(100, Math.round((prof.xp / xpNeed) * 100))}%"></div></div>
                 </div>
                 <button id="shop-close" class="text-muted hover:text-ivory text-2xl leading-none">&times;</button>
               </div>
-              <div class="grid grid-cols-4 gap-1 p-1 rounded-xl bg-obsidian border border-gold/20">
-                ${tabBtns.map((t) => `<button data-shop-tab="${t.id}" class="py-1.5 rounded-lg text-[11px] font-semibold transition-all ${activeTab === t.id ? 'bg-gold text-obsidian' : 'text-muted hover:text-ivory'}">${t.label}</button>`).join('')}
+              <div class="flex flex-wrap gap-1 p-1 rounded-xl bg-obsidian border border-gold/20">
+                ${TABS.map((t) => `<button data-shop-tab="${t.id}" class="flex-1 min-w-[84px] py-1.5 rounded-lg text-[11px] font-semibold transition-all ${activeTab === t.id ? 'bg-gold text-obsidian' : 'text-muted hover:text-ivory'}">${t.icon} ${t.label}</button>`).join('')}
               </div>
-              <div class="space-y-2.5 max-h-[52vh] overflow-y-auto pr-1">${bodyHtml}</div>
-              <div class="text-[11px] text-muted text-center">Изменения фундамента применяются со следующего забега, мантии и посохи — мгновенно!</div>
+              <div id="shop-body" class="space-y-2.5 max-h-[58vh] overflow-y-auto pr-1">${(bodies[activeTab] || tabSpells)()}</div>
             </div>
-          `);
+          `, { wide: true });
+
+          const bodyEl = $('shop-body');
+          const prevScroll = renderShopModal.scroll || 0;
+          if (renderShopModal.lastTab === activeTab) bodyEl.scrollTop = prevScroll;
+          renderShopModal.lastTab = activeTab;
+          bodyEl.addEventListener('scroll', () => { renderShopModal.scroll = bodyEl.scrollTop; });
 
           $('shop-close').onclick = () => {
             closeModal();
             updateBricksHUD();
           };
           document.querySelectorAll('[data-shop-tab]').forEach((b) => {
-            b.onclick = () => { Sound.click(); activeTab = b.dataset.shopTab; renderShopModal(); };
+            b.onclick = () => { Sound.click(); activeTab = b.dataset.shopTab; renderShopModal.scroll = 0; renderShopModal(); };
           });
-          document.querySelectorAll('[data-buy-spell]').forEach((b) => {
-            b.onclick = () => {
-              const id = b.dataset.buySpell;
-              const sp = ACADEMY_CATALOG.spells.find((x) => x.id === id);
-              const lv = prof.spells[id] || 0;
-              const price = lv === 0 ? sp.unlockPrice : sp.upgradeBase * lv;
-              if (prof.coins < price || lv >= 5) return;
-              prof.coins -= price;
-              prof.spells[id] = lv + 1;
-              Sound.win();
-              saveAcademyProfile();
-              renderShopModal();
-              updateBricksHUD();
-            };
-          });
-          document.querySelectorAll('[data-buy-wand]').forEach((b) => {
-            b.onclick = () => {
-              const w = ACADEMY_CATALOG.wands.find((x) => x.id === b.dataset.buyWand);
-              if (!w || prof.coins < w.price) return;
-              prof.coins -= w.price;
-              prof.ownedWands.push(w.id);
-              prof.equippedWand = w.id;
-              Sound.win();
-              saveAcademyProfile();
-              renderShopModal();
-              updateBricksHUD();
-            };
-          });
-          document.querySelectorAll('[data-equip-wand]').forEach((b) => {
-            b.onclick = () => { Sound.click(); prof.equippedWand = b.dataset.equipWand; saveAcademyProfile(); renderShopModal(); updateBricksHUD(); };
-          });
-          document.querySelectorAll('[data-buy-robe]').forEach((b) => {
-            b.onclick = () => {
-              const r = ACADEMY_CATALOG.robes.find((x) => x.id === b.dataset.buyRobe);
-              if (!r || prof.coins < r.price) return;
-              prof.coins -= r.price;
-              prof.ownedRobes.push(r.id);
-              prof.equippedRobe = r.id;
-              Sound.win();
-              saveAcademyProfile();
-              renderShopModal();
-              updateBricksHUD();
-            };
-          });
-          document.querySelectorAll('[data-equip-robe]').forEach((b) => {
-            b.onclick = () => { Sound.click(); prof.equippedRobe = b.dataset.equipRobe; saveAcademyProfile(); renderShopModal(); updateBricksHUD(); };
-          });
-          document.querySelectorAll('[data-buy-found]').forEach((b) => {
-            b.onclick = () => {
-              const f = ACADEMY_CATALOG.foundations.find((x) => x.id === b.dataset.buyFound);
-              if (!f || prof.coins < f.price) return;
-              prof.coins -= f.price;
-              prof.ownedFoundations.push(f.id);
-              prof.equippedFoundation = f.id;
-              Sound.win();
-              saveAcademyProfile();
-              renderShopModal();
-              updateBricksHUD();
-            };
-          });
-          document.querySelectorAll('[data-equip-found]').forEach((b) => {
-            b.onclick = () => {
-              const id = b.dataset.equipFound;
-              if (!prof.ownedFoundations.includes(id)) prof.ownedFoundations.push(id);
-              prof.equippedFoundation = id;
-              Sound.click();
-              saveAcademyProfile();
-              renderShopModal();
-              updateBricksHUD();
-            };
+          document.querySelectorAll('[data-act]').forEach((b) => {
+            b.onclick = () => handleAct(b.dataset.act, b.dataset.id);
           });
         }
 
@@ -3314,36 +4014,55 @@
       // =====================================================================
       // HUD, MISSIONS & END-OF-RUN REWARDS
       // =====================================================================
+      let lastSpellsHtml = '';
       function renderSpellsButtons() {
         const grid = $('wa-spells-grid');
         if (!grid) return;
-        grid.innerHTML = ACADEMY_CATALOG.spells.map((sp) => {
-          const lv = prof.spells[sp.id] || 0;
-          const isFree = sp.id === 'lightning' && freeLightningLeft > 0;
-          const cost = isFree ? 0 : getSpellManaCost(sp.id);
-          const locked = lv <= 0;
-          const disabled = !locked && (gameStatus !== 'playing' || paused || mana < cost);
-          return `
-            <button data-cast-spell="${sp.id}" ${disabled ? 'disabled' : ''} class="wa-spell-btn rounded-xl p-2 text-left flex items-center gap-2">
-              <span class="w-8 h-8 rounded-lg bg-obsidian/80 border border-gold/30 flex items-center justify-center text-base shrink-0">${locked ? '🔒' : sp.icon}</span>
-              <div class="min-w-0 leading-tight">
-                <div class="text-[11px] font-bold text-ivory truncate">[${sp.key}] ${sp.name}</div>
-                <div class="text-[10px] ${locked ? 'text-amber-300' : 'text-muted'}">
-                  ${locked ? `Купить 🪙${sp.unlockPrice}` : (isFree ? 'Бесплатно!' : `Ур.${lv} • ${cost}м`)}
+        const wand = getWand(prof);
+        const loadout = getLoadout(prof);
+        const slotsHtml = loadout.map((id, i) => {
+          if (!id) {
+            return `
+              <button data-cast-slot="${i}" class="wa-spell-btn rounded-xl p-2 text-left flex items-center gap-2 opacity-80">
+                <span class="w-8 h-8 rounded-lg bg-obsidian/80 border border-dashed border-gold/30 flex items-center justify-center text-base shrink-0 text-muted">＋</span>
+                <div class="min-w-0 leading-tight">
+                  <div class="text-[11px] font-bold text-ivory truncate">[${i + 1}] Пустой слот</div>
+                  <div class="text-[10px] text-amber-300">Назначить в магазине</div>
                 </div>
+              </button>`;
+          }
+          const sp = ACADEMY_CATALOG.spells.find((s) => s.id === id);
+          const lv = prof.spells[id] || 0;
+          const isFree = id === 'lightning' && freeLightningLeft > 0;
+          const cost = isFree ? 0 : getSpellManaCost(id);
+          const disabled = gameStatus !== 'playing' || paused || mana < cost;
+          return `
+            <button data-cast-slot="${i}" ${disabled ? 'disabled' : ''} class="wa-spell-btn rounded-xl p-2 text-left flex items-center gap-2">
+              <span class="w-8 h-8 rounded-lg bg-obsidian/80 border border-gold/30 flex items-center justify-center text-base shrink-0">${sp.icon}</span>
+              <div class="min-w-0 leading-tight">
+                <div class="text-[11px] font-bold text-ivory truncate">[${i + 1}] ${sp.name}</div>
+                <div class="text-[10px] text-muted">${isFree ? 'Бесплатно!' : `Ур.${lv} • ${cost}м`}</div>
               </div>
             </button>`;
         }).join('');
-
-        grid.querySelectorAll('[data-cast-spell]').forEach((b) => {
-          b.onclick = () => castSpell(b.dataset.castSpell);
+        const html = `
+          <div class="col-span-2 flex items-center justify-between text-[10px] text-muted">
+            <span>🪄 ${escapeHtml(wand.name)}</span><span>${wand.slots} слот.</span>
+          </div>${slotsHtml}`;
+        // Не перерисовываем без изменений: иначе кнопки пересоздаются каждый кадр и клики мышью теряются.
+        if (html === lastSpellsHtml) return;
+        lastSpellsHtml = html;
+        grid.innerHTML = html;
+        grid.querySelectorAll('[data-cast-slot]').forEach((b) => {
+          b.onclick = () => castSlot(Number(b.dataset.castSlot));
         });
       }
 
+      let lastMissionsHtml = '';
       function renderMissionsPanel() {
         const el = $('wa-missions-list');
         if (!el) return;
-        el.innerHTML = prof.missions.map((m) => {
+        const html = prof.missions.map((m) => {
           const cur =
             m.type === 'height' ? Math.floor(maxHeight) :
             m.type === 'bricks' ? bricksPlaced :
@@ -3364,6 +4083,9 @@
               </div>
             </div>`;
         }).join('');
+        if (html === lastMissionsHtml) return;
+        lastMissionsHtml = html;
+        el.innerHTML = html;
       }
 
       function updateBricksHUD() {
@@ -3373,15 +4095,18 @@
 
         // Hearts
         let heartsHtml = '';
-        for (let i = 0; i < 3; i++) {
+        const maxL = getMaxLives(prof);
+        for (let i = 0; i < maxL; i++) {
           const alive = i < lives;
           heartsHtml += `<svg class="w-4 h-4 ${alive ? 'text-[#E11D48]' : 'text-[#5C3614]/35 heart-broken'}" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>`;
         }
         $('wa-hearts').innerHTML = heartsHtml;
 
         // Mana
-        $('wa-mana-text').textContent = `${Math.floor(mana)} / 100`;
-        $('wa-mana-bar').style.width = `${Math.min(100, mana)}%`;
+        const maxM = getMaxMana(prof);
+        mana = Math.min(mana, maxM);
+        $('wa-mana-text').textContent = `${Math.floor(mana)} / ${maxM}`;
+        $('wa-mana-bar').style.width = `${Math.max(0, Math.min(100, (mana / maxM) * 100))}%`;
         renderSpellsButtons();
 
         const curseBtn = $('spell-curse');
@@ -3389,6 +4114,8 @@
 
         // Active Modifiers Pills
         const fx = [];
+        if (windWarn > 0) fx.push(`<span class="px-2 py-0.5 rounded-md bg-purple-950/90 border border-purple-400/40 text-purple-200 text-[10px] font-bold">💨 Ветер ${windDir > 0 ? '→' : '←'} через ${windWarn.toFixed(1)}с</span>`);
+        if (shieldTimer > 0) fx.push(`<span class="px-2 py-0.5 rounded-md bg-sky-950/90 border border-sky-300/60 text-sky-200 text-[10px] font-bold">🛡️ Купол ${shieldTimer.toFixed(1)}с</span>`);
         if (windTimer > 0) fx.push(`<span class="px-2 py-0.5 rounded-md bg-purple-950/90 border border-purple-400/60 text-purple-200 text-[10px] font-bold">💨 Ветер ${windTimer.toFixed(1)}с</span>`);
         if (fastFallTimer > 0) fx.push(`<span class="px-2 py-0.5 rounded-md bg-rose-950/90 border border-rose-400/60 text-rose-200 text-[10px] font-bold">⏩ Ускорение ${fastFallTimer.toFixed(1)}с</span>`);
         if (balloonsTimer > 0) fx.push(`<span class="px-2 py-0.5 rounded-md bg-pink-950/90 border border-pink-400/60 text-pink-200 text-[10px] font-bold">🎈 Шары ${balloonsTimer.toFixed(1)}с</span>`);
@@ -3407,12 +4134,12 @@
         // 2-Player Score Comparison Bar
         if (hasRival) {
           $('wa-my-score-big').textContent = score.toLocaleString('ru-RU');
-          const myH = '♥'.repeat(lives) + '♡'.repeat(Math.max(0, 3 - lives));
+          const myH = '♥'.repeat(lives) + '♡'.repeat(Math.max(0, getMaxLives(prof) - lives));
           $('wa-my-sub').textContent = `${currentHeight.toFixed(1)}м • ${myH}`;
 
           $('wa-rival-score-big').textContent = rivalState.score.toLocaleString('ru-RU');
           const rLives = rivalState.lives ?? 3;
-          const rH = '♥'.repeat(Math.max(0, rLives)) + '♡'.repeat(Math.max(0, 3 - rLives));
+          const rH = '♥'.repeat(Math.max(0, rLives)) + '♡'.repeat(Math.max(0, Math.max(3, rivalState.maxLives || 3) - rLives));
           $('wa-rival-sub').textContent = `${(rivalState.height || 0).toFixed(1)}м • ${rH}`;
 
           const total = Math.max(1, score + rivalState.score);
@@ -3456,10 +4183,33 @@
           return m;
         });
 
-        // Golden Scepter +30% coins
-        if (prof.equippedWand === 'gold') {
-          earnedCoins = Math.round(earnedCoins * 1.3);
+        // Бонус посоха к монетам
+        const coinMult = getWand(prof).coinMult || 1;
+        if (coinMult > 1) earnedCoins = Math.round(earnedCoins * coinMult);
+
+        // Прогресс, соперники и трофеи
+        const notes = [];
+        prof.stats.runs += 1;
+        prof.stats.bricks += bricksPlaced;
+        if (hasRival) prof.stats.duels += 1;
+        if (wonDuel === true) prof.stats.wins += 1;
+        if (isAiDuel && rival && wonDuel === true) {
+          const firstWin = !(prof.rivalWins[rival.id] > 0);
+          prof.rivalWins[rival.id] = (prof.rivalWins[rival.id] || 0) + 1;
+          if (firstWin) {
+            earnedCoins += rival.reward.coins;
+            earnedXp += rival.reward.xp;
+            notes.push(`🏆 Первая победа над ${rival.name}: +${rival.reward.coins} 🪙`);
+            grantTrophy(prof, rival.trophy).forEach((n) => notes.push(n));
+            const nextRival = ACADEMY_RIVALS.find((r) => r.reqRival === rival.id);
+            if (nextRival) notes.push(`🔓 Открыт соперник: ${nextRival.name}`);
+          }
         }
+        if (maxHeight >= 20) grantTrophy(prof, 'tower20').forEach((n) => notes.push(n));
+        if (maxHeight >= 40) grantTrophy(prof, 'tower40').forEach((n) => notes.push(n));
+        if (bricksPlaced >= MAX_BRICKS && lives > 0) grantTrophy(prof, 'full99').forEach((n) => notes.push(n));
+        if (runStats.casts >= 15) grantTrophy(prof, 'caster').forEach((n) => notes.push(n));
+        if (prof.coins + earnedCoins >= 1000) grantTrophy(prof, 'treasurer').forEach((n) => notes.push(n));
 
         prof.coins += earnedCoins;
         prof.xp += earnedXp;
@@ -3478,9 +4228,30 @@
         $('wa-ov-rewards').innerHTML = `
           <div>Награда: <span class="text-[#9F1239]">+${earnedCoins} 🪙</span> • <span class="text-[#1D4ED8]">+${earnedXp} XP</span></div>
           ${completedNames.length ? `<div class="text-[11px] text-[#047857] mt-1">Выполнено заданий: ${completedNames.length}</div>` : ''}
+          ${notes.map((n) => `<div class="text-[11px] text-[#9F1239] mt-1">${escapeHtml(n)}</div>`).join('')}
         `;
         $('wa-overlay').classList.remove('hidden');
         updateBricksHUD();
+      }
+
+      function aiBrickStep(rv) {
+        rivalState.bricksLeft = Math.max(0, rivalState.bricksLeft - 1);
+        if (Math.random() < rv.fail) {
+          rivalState.lives = Math.max(0, rivalState.lives - 1);
+          rivalState.height = Math.max(0, rivalState.height - 1.1);
+        } else {
+          rivalState.height += 0.55 + Math.random() * 0.45;
+          if (rivalState.height > rivalState.maxHeight) rivalState.maxHeight = rivalState.height;
+          rivalState.score += rv.score[0] + Math.floor(Math.random() * (rv.score[1] - rv.score[0] + 1));
+        }
+      }
+
+      // Когда вы закончили забег, соперник-ИИ честно «доигрывает» оставшиеся кирпичи.
+      function simulateRivalRemainder() {
+        const rv = rival || ACADEMY_RIVALS[0];
+        let guard = 0;
+        while (rivalState.bricksLeft > 0 && rivalState.lives > 0 && guard++ < 150) aiBrickStep(rv);
+        rivalState.finished = true;
       }
 
       function finishLocalRun(reason) {
@@ -3503,6 +4274,7 @@
         syncBricksTelemetry(true);
 
         if (hasRival) {
+          if (isAiDuel) simulateRivalRemainder();
           const won = score >= rivalState.score;
           if (won) Sound.win(); else Sound.loseLife();
           evaluateRewardsAndFinish(won, `Ваш счёт: ${score} очков (${maxHeight.toFixed(1)} м) против ${rivalState.score} очков у ${oppNick}.`);
@@ -3597,7 +4369,7 @@
         nextSpecialMode = 'normal';
         nextVineArmed = false;
 
-        lives = 3;
+        lives = getMaxLives(prof);
         bricksLeft = MAX_BRICKS;
         bricksPlaced = 0;
         currentHeight = 0;
@@ -3605,8 +4377,8 @@
         score = 0;
         rubyBonus = 0;
         stabilityBonus = 0;
-        mana = 45;
-        freeLightningLeft = prof.equippedWand === 'storm' ? 1 : 0;
+        mana = Math.round(getMaxMana(prof) * 0.45);
+        freeLightningLeft = getWand(prof).freeLightning || 0;
         runStats = { casts: 0, cement: 0, ruby: 0 };
         gameStatus = 'playing';
         paused = false;
@@ -3614,14 +4386,19 @@
         spawnDelayTimer = 0.25;
         screenShake = 0;
         windTimer = 0;
+        windWarn = 0;
+        windElapsed = 0;
+        windCooldown = 0;
+        shieldTimer = 0;
+        steadyTimer = 0;
         balloonsTimer = 0;
         fastFallTimer = 0;
         nextModifierHeight = 4.5;
         wizardState = { mood: 'happy', timer: 0, castGlow: 0, y: -95 };
         darkWizard = { visible: 0, attackTimer: 0, y: -180 };
-        rivalState = { score: 0, height: 0, maxHeight: 0, bricksLeft: 99, lives: 3, status: 'playing', finished: false };
+        rivalState = { score: 0, height: 0, maxHeight: 0, bricksLeft: 99, lives: rival ? rival.lives : 3, maxLives: rival ? rival.lives : 3, status: 'playing', finished: false };
         aiTimerAcc = 0;
-        aiCurseCooldown = 14;
+        aiCurseCooldown = rival ? rival.curseEvery[0] : 14;
 
         $('wa-overlay').classList.add('hidden');
         $('wa-pause-overlay').classList.add('hidden');
@@ -3644,20 +4421,47 @@
         if (balloonsTimer > 0) balloonsTimer = Math.max(0, balloonsTimer - clampedDt);
         if (fastFallTimer > 0) fastFallTimer = Math.max(0, fastFallTimer - clampedDt);
 
+        // Ветер: предупреждение → плавный порыв (синус-огибающая) → пауза.
+        // Намного слабее прежнего и только для верхних, незакреплённых блоков.
+        if (windCooldown > 0) windCooldown = Math.max(0, windCooldown - clampedDt);
+        if (shieldTimer > 0) shieldTimer = Math.max(0, shieldTimer - clampedDt);
+        if (windWarn > 0) {
+          windWarn = Math.max(0, windWarn - clampedDt);
+          if (windWarn === 0) {
+            windTimer = windDuration;
+            windElapsed = 0;
+          }
+        }
         if (windTimer > 0) {
+          windElapsed += clampedDt;
           windTimer = Math.max(0, windTimer - clampedDt);
+          const env = Math.sin(Math.PI * Math.min(1, windElapsed / windDuration));
+          const resist = 1 - Math.min(0.8, getWand(prof).windResist || 0);
+          const topLimit = computeTowerTopY() + BLOCK_SIZE * 6;
           for (let i = 0; i < settledBodies.length; i++) {
             const b = settledBodies[i];
-            if (b.position.y < -BLOCK_SIZE && !b.hasIvy) {
-              Matter.Body.applyForce(b, b.position, { x: windDir * 0.0002 * b.mass, y: 0 });
+            if (b.position.y < -BLOCK_SIZE && b.position.y < topLimit && !b.hasIvy && b.brickMode !== 'cement') {
+              Matter.Body.applyForce(b, b.position, { x: windDir * WIND_PEAK * env * resist * b.mass, y: 0 });
             }
           }
           if (activePiece && gameStatus === 'playing') {
-            const wx = activePiece.x + windDir * 20 * clampedDt;
+            const wx = activePiece.x + windDir * 7 * env * resist * clampedDt;
             if (wx > -160 && wx < 160 && !collidesWithWorld(wx, activePiece.y, activePiece.shapeKey, activePiece.angleIndex, activePiece.mode)) {
               activePiece.x = wx;
             }
           }
+          if (windTimer === 0) windCooldown = 10;
+        }
+        if (steadyTimer > 0) {
+          steadyTimer = Math.max(0, steadyTimer - clampedDt);
+          for (let i = 0; i < settledBodies.length; i++) {
+            const b = settledBodies[i];
+            if (b.position.y < -BLOCK_SIZE) Matter.Body.setAngularVelocity(b, b.angularVelocity * 0.88);
+          }
+        }
+        // Самостоятельное восстановление маны (улучшается в магазине и посохами)
+        if (gameStatus === 'playing') {
+          mana = Math.min(getMaxMana(prof), mana + getManaRegen(prof) * clampedDt);
         }
 
         const stepMs = (clampedDt * 1000) / 2;
@@ -3718,25 +4522,18 @@
           applyIncomingModifier(pickedMod, false);
         }
 
-        // AI Rival Simulation (score competition)
+        // AI Rival Simulation (score competition) — сила и проклятия зависят от выбранного соперника
         if (isAiDuel && gameStatus === 'playing') {
+          const rv = rival || ACADEMY_RIVALS[0];
           aiTimerAcc += clampedDt;
-          if (aiTimerAcc >= 1.35 && rivalState.bricksLeft > 0 && rivalState.lives > 0) {
+          if (aiTimerAcc >= rv.aiSec && rivalState.bricksLeft > 0 && rivalState.lives > 0) {
             aiTimerAcc = 0;
-            rivalState.bricksLeft--;
-            if (Math.random() < 0.06) {
-              rivalState.lives--;
-              rivalState.height = Math.max(0, rivalState.height - 1.1);
-            } else {
-              rivalState.height += 0.55 + Math.random() * 0.45;
-              if (rivalState.height > rivalState.maxHeight) rivalState.maxHeight = rivalState.height;
-              rivalState.score += 48 + Math.floor(Math.random() * 34);
-            }
+            aiBrickStep(rv);
           }
           aiCurseCooldown -= clampedDt;
           if (aiCurseCooldown <= 0) {
-            aiCurseCooldown = 16 + Math.random() * 9;
-            applyIncomingModifier(Math.random() < 0.5 ? 'ice' : 'wind', true);
+            aiCurseCooldown = rv.curseEvery[0] + Math.random() * (rv.curseEvery[1] - rv.curseEvery[0]);
+            applyIncomingModifier(rv.curses[Math.floor(Math.random() * rv.curses.length)], true);
           }
         }
 
@@ -4207,15 +5004,29 @@
         drawApprenticeWizard();
         drawDarkWizard();
 
-        // 11. Wind Streaks
-        if (windTimer > 0) {
-          ctx.strokeStyle = 'rgba(255,255,255,0.65)';
-          ctx.lineWidth = 1.8;
+        // 11. Ветер: слабое предупреждение, затем плавные полосы; купол защиты
+        if (windTimer > 0 || windWarn > 0) {
+          const envV = windTimer > 0 ? Math.sin(Math.PI * Math.min(1, windElapsed / windDuration)) : 0.15;
+          ctx.strokeStyle = `rgba(255,255,255,${(0.1 + 0.45 * envV).toFixed(2)})`;
+          ctx.lineWidth = 1.3 + envV * 0.7;
           for (let i = 0; i < 7; i++) {
             const wy = cameraY - 480 + i * 72;
-            const wx = (((animClock * 320 * windDir + i * 70) % 440) + 440) % 440 - 220;
-            ctx.beginPath(); ctx.moveTo(wx, wy); ctx.lineTo(wx + 50 * windDir, wy); ctx.stroke();
+            const wx = (((animClock * 260 * windDir + i * 70) % 440) + 440) % 440 - 220;
+            ctx.beginPath(); ctx.moveTo(wx, wy); ctx.lineTo(wx + 44 * windDir, wy); ctx.stroke();
           }
+        }
+        if (shieldTimer > 0) {
+          const topShield = computeTowerTopY();
+          ctx.save();
+          ctx.globalAlpha = Math.min(0.55, 0.2 + shieldTimer * 0.06);
+          ctx.strokeStyle = '#7DD3FC';
+          ctx.fillStyle = 'rgba(125,211,252,0.12)';
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          ctx.ellipse(0, topShield + 40, 150, 130, 0, Math.PI, 0);
+          ctx.fill();
+          ctx.stroke();
+          ctx.restore();
         }
 
         // 12. Lightning Bolts & Particles & Floating Texts
@@ -4290,15 +5101,9 @@
           softDropHeld = true;
         } else if (e.key === ' ' || e.code === 'Space') {
           hardDropAndRelease();
-        } else if (e.key === '1') {
-          castSpell('cement');
-        } else if (e.key === '2') {
-          castSpell('vine');
-        } else if (e.key === '3') {
-          castSpell('lightning');
-        } else if (e.key === '4') {
-          castSpell('balloons');
-        } else if (e.key === '5' && hasRival) {
+        } else if (e.key >= '1' && e.key <= '5') {
+          castSlot(Number(e.key) - 1);
+        } else if ((e.key === 'c' || e.key === 'C' || e.key === 'с' || e.key === 'С') && hasRival) {
           castDarkCurse();
         }
       };
@@ -6268,6 +7073,1032 @@
         destroyed = true;
         if (saveTimer) clearTimeout(saveTimer);
       };
+    }
+
+    /* =====================================================================
+       ЗНАНИЯ И ЖИЗНЬ: МИЛЛИОНЕР, ТРЕНЕР, БИБЛИОТЕКА ФАКТОВ
+       ===================================================================== */
+    const KNOWLEDGE_GAMES = ['millionaire', 'gym', 'facts'];
+
+    const KStore = {
+      get(key, fb) {
+        try {
+          const v = localStorage.getItem(key);
+          return v ? JSON.parse(v) : fb;
+        } catch (_) { return fb; }
+      },
+      set(key, val) {
+        try { localStorage.setItem(key, JSON.stringify(val)); } catch (_) {}
+      }
+    };
+
+    function shuffleArr(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    // [уровень, тема, вопрос, правильный ответ, [3 неверных], пояснение]
+    const MILLIONAIRE_BANK = [
+      [1, 'Наука', 'Какая планета Солнечной системы ближе всего к Солнцу?', 'Меркурий', ['Венера', 'Марс', 'Земля'], 'Меркурий обращается вокруг Солнца ближе всех.'],
+      [1, 'Природа', 'Какое животное считается самым крупным на Земле?', 'Синий кит', ['Африканский слон', 'Жираф', 'Белая акула'], 'Синий кит — самое крупное известное животное в истории Земли.'],
+      [1, 'Быт', 'Какой газ необходим человеку для дыхания?', 'Кислород', ['Азот', 'Углекислый газ', 'Гелий'], 'Кислород нужен клеткам для получения энергии.'],
+      [1, 'Общее', 'Какой цвет получится при смешении синей и жёлтой красок?', 'Зелёный', ['Фиолетовый', 'Оранжевый', 'Коричневый'], 'Синий и жёлтый в красках дают зелёный.'],
+      [1, 'Общее', 'Сколько дней в високосном году?', '366', ['365', '364', '367'], 'Лишний день — 29 февраля.'],
+
+      [2, 'География', 'Какой океан самый большой на Земле?', 'Тихий', ['Атлантический', 'Индийский', 'Северный Ледовитый'], 'Тихий океан занимает около трети поверхности планеты.'],
+      [2, 'Природа', 'Сколько ног у паука?', '8', ['6', '10', '12'], 'Пауки — паукообразные, у них восемь ног.'],
+      [2, 'Наука', 'Какой металл жидкий при комнатной температуре?', 'Ртуть', ['Свинец', 'Олово', 'Алюминий'], 'Ртуть плавится при −39 °C.'],
+      [2, 'Общее', 'Сколько цветов принято выделять в радуге?', '7', ['5', '6', '9'], 'Красный, оранжевый, жёлтый, зелёный, голубой, синий, фиолетовый.'],
+      [2, 'Быт', 'Из чего в основном делают хлеб?', 'Из муки', ['Из сахара', 'Из крахмала картофеля', 'Из соли'], 'Основа хлеба — мука и вода.'],
+
+      [3, 'Быт', 'Чем нельзя тушить загоревшееся на сковороде масло?', 'Водой', ['Крышкой', 'Плотной влажной тканью', 'Содой'], 'Вода разбрызгивает горящее масло. Накройте сковороду крышкой и выключите плиту.'],
+      [3, 'Литература', 'Кто написал роман «Война и мир»?', 'Лев Толстой', ['Фёдор Достоевский', 'Иван Тургенев', 'Антон Чехов'], 'Роман Льва Толстого вышел в 1860-х годах.'],
+      [3, 'География', 'Какой город является столицей Австралии?', 'Канберра', ['Сидней', 'Мельбурн', 'Перт'], 'Канберра была построена специально как столица.'],
+      [3, 'Здоровье', 'Какой витамин вырабатывается в коже под действием солнечного света?', 'Витамин D', ['Витамин C', 'Витамин A', 'Витамин B12'], 'Ультрафиолет запускает синтез витамина D в коже.'],
+      [3, 'Наука', 'Какова химическая формула воды?', 'H₂O', ['CO₂', 'NaCl', 'O₂'], 'Две части водорода и одна кислорода.'],
+
+      [4, 'География', 'В какой стране находится Колизей?', 'Италия', ['Греция', 'Испания', 'Турция'], 'Колизей находится в Риме.'],
+      [4, 'Наука', 'Как называется процесс, при котором растения создают органику из света, воды и углекислого газа?', 'Фотосинтез', ['Дыхание', 'Брожение', 'Транспирация'], 'При фотосинтезе выделяется кислород.'],
+      [4, 'Наука', 'При какой температуре кипит вода при нормальном атмосферном давлении?', '100 °C', ['90 °C', '110 °C', '120 °C'], 'В горах из-за низкого давления вода кипит при меньшей температуре.'],
+      [4, 'Наука', 'Кто создал теорию относительности?', 'Альберт Эйнштейн', ['Исаак Ньютон', 'Нильс Бор', 'Галилео Галилей'], 'Специальная теория — 1905 год, общая — 1915.'],
+      [4, 'География', 'Какой материк самый большой по площади?', 'Евразия', ['Африка', 'Северная Америка', 'Антарктида'], 'Евразия занимает около 54 млн км².'],
+
+      [5, 'Быт', 'Какая температура в основном отделении холодильника считается рекомендуемой для хранения продуктов?', 'Около +4 °C', ['Около −10 °C', 'Около +12 °C', 'Около +20 °C'], 'При +2…+5 °C бактерии размножаются медленнее.'],
+      [5, 'Здоровье', 'Сколько хромосом у здорового человека?', '46', ['44', '48', '52'], '23 пары хромосом.'],
+      [5, 'История', 'Какой город был столицей Российской империи в XIX веке?', 'Санкт-Петербург', ['Москва', 'Киев', 'Нижний Новгород'], 'Столица вернулась в Москву в 1918 году.'],
+      [5, 'География', 'Какая гора самая высокая в мире над уровнем моря?', 'Эверест', ['К2', 'Эльбрус', 'Килиманджаро'], 'Высота Эвереста — около 8849 м.'],
+      [5, 'Спорт', 'Сколько игроков одной команды одновременно находятся на поле в футболе?', '11', ['9', '10', '12'], 'Вместе с вратарём.'],
+
+      [6, 'Наука', 'Какой газ составляет большую часть атмосферы Земли?', 'Азот', ['Кислород', 'Углекислый газ', 'Аргон'], 'Азота около 78%, кислорода около 21%.'],
+      [6, 'Литература', 'Кто написал «Мастера и Маргариту»?', 'Михаил Булгаков', ['Борис Пастернак', 'Максим Горький', 'Владимир Набоков'], 'Роман опубликован в 1966–1967 годах.'],
+      [6, 'История', 'В каком году человек впервые полетел в космос?', '1961', ['1957', '1969', '1975'], 'Юрий Гагарин полетел 12 апреля 1961 года.'],
+      [6, 'Безопасность', 'Какой единый номер вызова экстренных служб действует в России?', '112', ['101', '911', '999'], 'Номер 112 работает и с мобильного без баланса.'],
+      [6, 'Здоровье', 'Какой орган считается самым большим у человека?', 'Кожа', ['Печень', 'Лёгкие', 'Кишечник'], 'Площадь кожи взрослого — около 1,5–2 м².'],
+
+      [7, 'География', 'Как называется самое глубокое место Мирового океана?', 'Марианская впадина', ['Впадина Пуэрто-Рико', 'Яванский жёлоб', 'Курило-Камчатский жёлоб'], 'Глубина — около 11 км.'],
+      [7, 'Наука', 'Какой химический элемент обозначается символом Au?', 'Золото', ['Серебро', 'Алюминий', 'Аргон'], 'Au — от латинского aurum.'],
+      [7, 'Искусство', 'Кто написал картину «Мона Лиза»?', 'Леонардо да Винчи', ['Рафаэль', 'Микеланджело', 'Сандро Боттичелли'], 'Картина хранится в Лувре.'],
+      [7, 'Здоровье', 'Что в первую очередь рекомендуют делать при термическом ожоге небольшой площади?', 'Охладить проточной прохладной водой', ['Смазать маслом', 'Приложить лёд', 'Проколоть пузыри'], 'Охлаждайте 10–20 минут; лёд и масло могут навредить.'],
+      [7, 'Технологии', 'Какой язык программирования исполняется в браузере и отвечает за интерактивность страниц?', 'JavaScript', ['COBOL', 'Fortran', 'Swift'], 'JavaScript встроен во все современные браузеры.'],
+
+      [8, 'Наука', 'Какой химический элемент самый распространённый во Вселенной?', 'Водород', ['Гелий', 'Кислород', 'Углерод'], 'Водород — основа звёзд.'],
+      [8, 'Наука', 'Кто открыл пенициллин?', 'Александр Флеминг', ['Луи Пастер', 'Роберт Кох', 'Эдвард Дженнер'], 'Открытие сделано в 1928 году.'],
+      [8, 'История', 'В каком году началась Вторая мировая война?', '1939', ['1914', '1941', '1936'], 'Началась 1 сентября 1939 года.'],
+      [8, 'Технологии', 'Что такое «фишинг»?', 'Выманивание данных через поддельные письма и сайты', ['Вирус, шифрующий файлы', 'Перегрузка сайта запросами', 'Ускорение интернета'], 'Банки не просят коды из СМС и пароли.'],
+      [8, 'Здоровье', 'Какая кость самая длинная в организме человека?', 'Бедренная', ['Большеберцовая', 'Плечевая', 'Лучевая'], 'Бедренная кость составляет около четверти роста.'],
+
+      [9, 'География', 'Какой город является столицей Турции?', 'Анкара', ['Стамбул', 'Измир', 'Анталья'], 'Стамбул — крупнейший город, но не столица.'],
+      [9, 'Литература', 'Кто написал роман «Преступление и наказание»?', 'Фёдор Достоевский', ['Лев Толстой', 'Николай Гоголь', 'Иван Гончаров'], 'Роман вышел в 1866 году.'],
+      [9, 'Здоровье', 'Недостаток какого витамина вызывает цингу?', 'Витамина C', ['Витамина A', 'Витамина D', 'Витамина K'], 'Раньше цинга была бичом мореплавателей.'],
+      [9, 'Наука', 'Какова скорость света в вакууме приблизительно?', '300 000 км/с', ['30 000 км/с', '150 000 км/с', '3 000 000 км/с'], 'Свет от Солнца идёт к Земле около 8 минут.'],
+      [9, 'Здоровье', 'Сколько часов сна в сутки рекомендуют большинству взрослых?', '7–9', ['3–4', '5–6', '10–12'], 'Регулярность сна не менее важна, чем длительность.'],
+
+      [10, 'География', 'Как называется крупнейшая жаркая пустыня мира?', 'Сахара', ['Гоби', 'Калахари', 'Аравийская'], 'Площадь Сахары — около 9 млн км².'],
+      [10, 'Наука', 'Кто создал периодическую систему химических элементов?', 'Дмитрий Менделеев', ['Антуан Лавуазье', 'Михаил Ломоносов', 'Нильс Бор'], 'Система опубликована в 1869 году.'],
+      [10, 'География', 'Какая страна занимает первое место в мире по площади?', 'Россия', ['Канада', 'Китай', 'США'], 'Площадь России — около 17 млн км².'],
+      [10, 'Здоровье', 'Какой орган вырабатывает инсулин?', 'Поджелудочная железа', ['Печень', 'Почки', 'Щитовидная железа'], 'Инсулин регулирует уровень сахара в крови.'],
+      [10, 'Здоровье', 'Сколько костей примерно у взрослого человека?', '206', ['106', '306', '412'], 'У новорождённых костей больше — часть позже срастается.'],
+
+      [11, 'Наука', 'Как называется самая высокая гора Солнечной системы?', 'Олимп на Марсе', ['Эверест', 'Мауна-Кеа', 'Гора Рейнир'], 'Высота около 22 км.'],
+      [11, 'Искусство', 'Кто написал оперу «Кармен»?', 'Жорж Бизе', ['Джузеппе Верди', 'Джакомо Пуччини', 'Рихард Вагнер'], 'Премьера — 1875 год.'],
+      [11, 'История', 'Какая страна первой в мире предоставила женщинам право голоса на национальных выборах (1893)?', 'Новая Зеландия', ['Великобритания', 'США', 'Франция'], 'Право получили в 1893 году.'],
+      [11, 'Наука', 'Как называется наука о грибах?', 'Микология', ['Бактериология', 'Энтомология', 'Орнитология'], 'Микология изучает грибы и их роль в природе.'],
+      [11, 'Здоровье', 'Какую примерно часть массы тела взрослого человека составляет вода?', 'Около 60%', ['Около 10%', 'Около 30%', 'Около 90%'], 'Доля зависит от возраста и состава тела.'],
+
+      [12, 'Наука', 'Какой химический элемент обозначается символом W?', 'Вольфрам', ['Водород', 'Вольфрамит', 'Ванадий'], 'W — от немецкого Wolfram, самый тугоплавкий металл.'],
+      [12, 'Искусство', 'Для какого солирующего инструмента Вивальди написал «Времена года»?', 'Скрипка', ['Флейта', 'Виолончель', 'Клавесин'], 'Цикл из четырёх скрипичных концертов.'],
+      [12, 'Наука', 'Какой природный минерал самый твёрдый?', 'Алмаз', ['Кварц', 'Топаз', 'Гранат'], 'Алмаз имеет твёрдость 10 по шкале Мооса.'],
+      [12, 'Природа', 'Какая птица умеет летать хвостом вперёд?', 'Колибри', ['Ласточка', 'Стриж', 'Воробей'], 'Колибри могут зависать и лететь назад.'],
+      [12, 'Технологии', 'Что означает «двухфакторная аутентификация»?', 'Вход по паролю и дополнительному подтверждению', ['Два разных пароля подряд', 'Вход с двух устройств одновременно', 'Шифрование двух файлов'], 'Даже при утечке пароля злоумышленнику нужен второй фактор.'],
+
+      [13, 'Здоровье', 'Что означает правило «20-20-20» для глаз?', 'Каждые 20 минут смотреть 20 секунд на предмет в ~6 м', ['20 минут сна, 20 минут света, 20 капель', 'Моргать 20 раз за 20 секунд', '20 минут отдыха после 20 часов работы'], 'Помогает снизить зрительное напряжение при работе за экраном.'],
+      [13, 'География', 'Какое государство самое маленькое по площади?', 'Ватикан', ['Монако', 'Сан-Марино', 'Лихтенштейн'], 'Площадь Ватикана — около 0,44 км².'],
+      [13, 'Литература', 'Кто написал роман «1984»?', 'Джордж Оруэлл', ['Олдос Хаксли', 'Рэй Брэдбери', 'Евгений Замятин'], 'Роман вышел в 1949 году.'],
+      [13, 'Наука', 'Какой металл самый распространённый в земной коре?', 'Алюминий', ['Железо', 'Медь', 'Магний'], 'Алюминий составляет около 8% массы земной коры.'],
+      [13, 'География', 'Какая река самая длинная в Европе?', 'Волга', ['Дунай', 'Днепр', 'Рейн'], 'Длина Волги — около 3530 км.'],
+
+      [14, 'Математика', 'Какое число продолжает ряд Фибоначчи: 1, 1, 2, 3, 5, 8, 13, 21, …?', '34', ['29', '31', '36'], 'Каждое число — сумма двух предыдущих: 13 + 21 = 34.'],
+      [14, 'История', 'В каком году пала Берлинская стена?', '1989', ['1985', '1991', '1979'], 'Стена пала 9 ноября 1989 года.'],
+      [14, 'География', 'Какой из океанов самый солёный?', 'Атлантический', ['Тихий', 'Индийский', 'Северный Ледовитый'], 'Средняя солёность Атлантики выше, чем у других океанов.'],
+      [14, 'Математика', 'Кто доказал Великую теорему Ферма (1994–1995)?', 'Эндрю Уайлс', ['Григорий Перельман', 'Пьер Ферма', 'Леонард Эйлер'], 'Доказательство заняло более 350 лет поисков.'],
+      [14, 'Наука', 'За какое время свет Солнца доходит до Земли?', 'Около 8 минут', ['Около 8 секунд', 'Около 8 часов', 'Мгновенно'], 'Расстояние — около 150 млн км.'],
+
+      [15, 'Наука', 'Какую частицу обнаружили на Большом адронном коллайдере в 2012 году?', 'Бозон Хиггса', ['Нейтрино', 'Кварк', 'Позитрон'], 'Открытие подтвердило механизм появления массы у частиц.'],
+      [15, 'История', 'Какой город был столицей Византийской империи?', 'Константинополь', ['Афины', 'Рим', 'Александрия'], 'Нынешний Стамбул.'],
+      [15, 'Наука', 'Какую Нобелевскую премию Эйнштейн получил в 1921 году и за что?', 'По физике за объяснение фотоэффекта', ['По физике за теорию относительности', 'По химии за атомную модель', 'По математике за теорию поля'], 'Теория относительности премию не получала.'],
+      [15, 'История', 'Кто первым достиг Южного полюса в 1911 году?', 'Руаль Амундсен', ['Роберт Скотт', 'Эрнест Шеклтон', 'Фритьоф Нансен'], 'Экспедиция Амундсена пришла к полюсу в декабре 1911 года.'],
+      [15, 'География', 'Какая страна занимает первое место в мире по числу островов?', 'Швеция', ['Индонезия', 'Филиппины', 'Канада'], 'В Швеции насчитывают около 267 тысяч островов.'],
+    ];
+
+    const MILLIONAIRE_PRIZES = [100, 200, 300, 500, 1000, 2000, 4000, 8000, 16000, 32000, 64000, 125000, 250000, 500000, 1000000];
+    const MILLIONAIRE_SAFE = [5, 10]; // номера несгораемых сумм
+
+    function fmtPrize(n) {
+      return `${n.toLocaleString('ru-RU')} ₽`;
+    }
+
+    function mountMillionaireGame(mount) {
+      let q = 0;               // индекс текущего вопроса (0..14)
+      let current = null;      // { text, topic, options[], correct, expl }
+      let usedIds = new Set();
+      let lifelines = { fifty: true, audience: true, friend: true, swap: true };
+      let hidden = new Set();  // скрытые 50/50 варианты
+      let audience = null;     // проценты зала
+      let friendHint = null;   // текст подсказки друга
+      let locked = null;       // выбранный вариант, ждёт проверки
+      let phase = 'intro';     // intro | play | reveal | over
+      let overInfo = null;
+      let best = KStore.get('dv_mill_best', 0);
+      let destroyed = false;
+      const timers = [];
+
+      function later(fn, ms) {
+        const t = setTimeout(() => { if (!destroyed) fn(); }, ms);
+        timers.push(t);
+      }
+
+      function pickQuestion(level) {
+        const pool = MILLIONAIRE_BANK.map((row, i) => ({ row, i })).filter((x) => x.row[0] === level);
+        const fresh = pool.filter((x) => !usedIds.has(x.i));
+        const src = fresh.length ? fresh : pool;
+        const choice = src[Math.floor(Math.random() * src.length)];
+        usedIds.add(choice.i);
+        const [, topic, text, right, wrong, expl] = choice.row;
+        const opts = shuffleArr([right, ...wrong]);
+        return { text, topic, options: opts, correct: opts.indexOf(right), expl, level };
+      }
+
+      function guaranteed() {
+        // Сумма, которую игрок сохранит при ошибке (последний пройденный несгораемый порог).
+        let g = 0;
+        MILLIONAIRE_SAFE.forEach((n) => { if (q >= n) g = MILLIONAIRE_PRIZES[n - 1]; });
+        return g;
+      }
+
+      function startGame() {
+        q = 0;
+        usedIds = new Set();
+        lifelines = { fifty: true, audience: true, friend: true, swap: true };
+        hidden = new Set();
+        audience = null;
+        friendHint = null;
+        locked = null;
+        current = pickQuestion(1);
+        phase = 'play';
+        render();
+      }
+
+      function ladderHtml() {
+        return MILLIONAIRE_PRIZES.map((p, i) => i).reverse().map((i) => {
+          const isCur = i === q;
+          const isSafe = MILLIONAIRE_SAFE.includes(i + 1);
+          const done = i < q;
+          return `<div class="flex items-center justify-between px-2.5 py-1 rounded-lg text-[11px] font-mono ${isCur ? 'bg-gold text-obsidian font-bold' : done ? 'text-emerald-300' : isSafe ? 'text-goldlight font-semibold' : 'text-muted'}">
+            <span>${i + 1}${isSafe ? ' ◆' : ''}</span><span>${fmtPrize(MILLIONAIRE_PRIZES[i])}</span></div>`;
+        }).join('');
+      }
+
+      function render() {
+        if (destroyed) return;
+        if (phase === 'intro') {
+          mount.innerHTML = `
+            <div class="max-w-xl mx-auto luxury-card rounded-2xl p-7 text-center space-y-4">
+              <div class="text-5xl">💰</div>
+              <h3 class="font-serif text-3xl font-bold text-ivory">Кто хочет стать миллионером?</h3>
+              <p class="text-sm text-muted leading-relaxed">15 вопросов из науки, истории, быта, здоровья и технологий. Сложность растёт с каждым шагом. Несгораемые суммы — после 5-го (1 000 ₽) и 10-го (32 000 ₽) вопросов: при ошибке вы сохраните их.</p>
+              <div class="grid grid-cols-2 gap-2 text-left text-xs">
+                <div class="bg-obsidian/70 border border-gold/20 rounded-xl p-2.5"><strong class="text-gold">50:50</strong><br><span class="text-muted">убирает два неверных ответа</span></div>
+                <div class="bg-obsidian/70 border border-gold/20 rounded-xl p-2.5"><strong class="text-gold">Помощь зала</strong><br><span class="text-muted">голосование зрителей</span></div>
+                <div class="bg-obsidian/70 border border-gold/20 rounded-xl p-2.5"><strong class="text-gold">Звонок другу</strong><br><span class="text-muted">совет, но друг может ошибаться</span></div>
+                <div class="bg-obsidian/70 border border-gold/20 rounded-xl p-2.5"><strong class="text-gold">Замена вопроса</strong><br><span class="text-muted">пропуск на другой вопрос уровня</span></div>
+              </div>
+              <div class="text-xs text-muted">Ваш рекорд: <span class="text-gold font-mono">${fmtPrize(best)}</span></div>
+              <button id="mill-start" class="gold-btn px-8 py-3 rounded-xl text-sm uppercase tracking-wider">Начать игру</button>
+            </div>`;
+          $('mill-start').onclick = () => { Sound.click(); startGame(); };
+          return;
+        }
+
+        if (phase === 'over') {
+          mount.innerHTML = `
+            <div class="max-w-xl mx-auto luxury-card rounded-2xl p-7 text-center space-y-4 border-gold/45">
+              <div class="text-5xl">${overInfo.win ? '🏆' : overInfo.prize > 0 ? '💰' : '😅'}</div>
+              <h3 class="font-serif text-3xl font-bold text-ivory">${escapeHtml(overInfo.title)}</h3>
+              <div class="font-serif text-5xl font-bold gold-text-gradient">${fmtPrize(overInfo.prize)}</div>
+              <p class="text-sm text-muted leading-relaxed">${escapeHtml(overInfo.text)}</p>
+              ${overInfo.expl ? `<div class="text-xs text-left bg-obsidian/70 border border-gold/20 rounded-xl p-3"><strong class="text-gold">Правильный ответ:</strong> ${escapeHtml(overInfo.answer)}<br><span class="text-muted">${escapeHtml(overInfo.expl)}</span></div>` : ''}
+              <button id="mill-again" class="gold-btn px-8 py-3 rounded-xl text-sm uppercase tracking-wider">Сыграть снова</button>
+            </div>`;
+          $('mill-again').onclick = () => { Sound.click(); startGame(); };
+          return;
+        }
+
+        const letters = ['A', 'B', 'C', 'D'];
+        const optsHtml = current.options.map((o, i) => {
+          const isHidden = hidden.has(i);
+          let cls = 'outline-gold-btn';
+          if (phase === 'reveal') {
+            if (i === current.correct) cls = 'gold-btn';
+            else if (i === locked) cls = 'bg-rose-900/60 border border-rose-400/70 text-rose-100';
+          } else if (i === locked) cls = 'gold-btn';
+          const pct = audience ? audience[i] : null;
+          return `<button data-mill-opt="${i}" ${isHidden || phase === 'reveal' ? 'disabled' : ''} class="${cls} relative text-left px-4 py-3 rounded-xl text-sm ${isHidden ? 'opacity-25' : ''}">
+            <span class="font-mono text-gold mr-2">${letters[i]}:</span>${isHidden ? '' : escapeHtml(o)}
+            ${pct !== null && !isHidden ? `<span class="absolute right-3 top-1/2 -translate-y-1/2 font-mono text-xs text-sky-300">${pct}%</span>` : ''}
+          </button>`;
+        }).join('');
+
+        const lifeBtn = (id, label) => `<button data-mill-life="${id}" ${!lifelines[id] || phase === 'reveal' ? 'disabled' : ''} class="px-3 py-2 rounded-xl text-[11px] font-semibold ${lifelines[id] ? 'outline-gold-btn' : 'bg-obsidian/60 border border-gold/10 text-muted line-through'}">${label}</button>`;
+
+        mount.innerHTML = `
+          <div class="grid grid-cols-1 lg:grid-cols-[1fr_190px] gap-4 max-w-4xl mx-auto">
+            <div class="space-y-3">
+              <div class="flex flex-wrap items-center gap-2">
+                ${lifeBtn('fifty', '50:50')}${lifeBtn('audience', '👥 Зал')}${lifeBtn('friend', '📞 Друг')}${lifeBtn('swap', '🔄 Замена')}
+                <button id="mill-take" ${phase === 'reveal' || q === 0 ? 'disabled' : ''} class="ml-auto px-3 py-2 rounded-xl text-[11px] font-bold bg-emerald-900/50 border border-emerald-400/50 text-emerald-200 disabled:opacity-40">Забрать ${q > 0 ? fmtPrize(MILLIONAIRE_PRIZES[q - 1]) : ''}</button>
+              </div>
+              <div class="luxury-card rounded-2xl p-5 space-y-2 border-gold/40">
+                <div class="flex items-center justify-between text-[11px]">
+                  <span class="uppercase tracking-[0.18em] text-gold">Вопрос ${q + 1} из 15 • ${escapeHtml(current.topic)}</span>
+                  <span class="font-mono text-goldlight">${fmtPrize(MILLIONAIRE_PRIZES[q])}</span>
+                </div>
+                <div class="font-serif text-2xl font-bold text-ivory leading-snug">${escapeHtml(current.text)}</div>
+              </div>
+              ${friendHint ? `<div class="text-xs bg-sky-950/50 border border-sky-400/40 rounded-xl px-3.5 py-2.5 text-sky-100">📞 ${escapeHtml(friendHint)}</div>` : ''}
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">${optsHtml}</div>
+              ${phase === 'reveal' ? `<div class="text-xs bg-obsidian/70 border border-gold/20 rounded-xl p-3 ${locked === current.correct ? 'text-emerald-200' : 'text-rose-200'}">${locked === current.correct ? '✅ Верно!' : '❌ Неверно.'} <span class="text-muted">${escapeHtml(current.expl)}</span></div>` : (locked !== null ? `<div class="text-xs text-muted">Ответ выбран. Проверяем...</div>` : `<div class="text-[11px] text-muted">Выберите ответ. Несгораемая сумма сейчас: ${fmtPrize(guaranteed())}</div>`)}
+            </div>
+            <div class="luxury-card rounded-2xl p-2 space-y-0.5 h-fit">${ladderHtml()}</div>
+          </div>`;
+
+        mount.querySelectorAll('[data-mill-opt]').forEach((b) => {
+          b.onclick = () => chooseAnswer(Number(b.dataset.millOpt));
+        });
+        mount.querySelectorAll('[data-mill-life]').forEach((b) => {
+          b.onclick = () => useLifeline(b.dataset.millLife);
+        });
+        const take = $('mill-take');
+        if (take) take.onclick = () => walkAway();
+      }
+
+      function chooseAnswer(i) {
+        if (phase !== 'play' || locked !== null || hidden.has(i)) return;
+        Sound.click();
+        locked = i;
+        render();
+        later(() => {
+          phase = 'reveal';
+          const ok = i === current.correct;
+          if (ok) Sound.win(); else Sound.loseLife();
+          render();
+          later(() => {
+            if (ok) {
+              if (q === 14) {
+                finish({ win: true, title: 'Вы — миллионер!', prize: MILLIONAIRE_PRIZES[14], text: 'Блестящая игра! Вы ответили на все 15 вопросов.' });
+              } else {
+                q += 1;
+                current = pickQuestion(q + 1);
+                hidden = new Set();
+                audience = null;
+                friendHint = null;
+                locked = null;
+                phase = 'play';
+                render();
+              }
+            } else {
+              const safe = guaranteed();
+              finish({ win: false, title: 'Неверный ответ', prize: safe, text: safe > 0 ? 'Вы уходите с несгораемой суммой.' : 'К сожалению, несгораемой суммы нет. Попробуйте ещё раз!', expl: current.expl, answer: current.options[current.correct] });
+            }
+          }, ok ? 1700 : 2400);
+        }, 900);
+      }
+
+      function walkAway() {
+        if (phase !== 'play' || q === 0) return;
+        Sound.click();
+        const prize = MILLIONAIRE_PRIZES[q - 1];
+        finish({ win: false, title: 'Вы забрали деньги', prize, text: `Разумное решение: вы ушли после ${q}-го вопроса.` });
+      }
+
+      function finish(info) {
+        overInfo = info;
+        if (info.prize > best) {
+          best = info.prize;
+          KStore.set('dv_mill_best', best);
+        }
+        phase = 'over';
+        render();
+      }
+
+      function useLifeline(id) {
+        if (phase !== 'play' || locked !== null || !lifelines[id]) return;
+        Sound.click();
+        lifelines[id] = false;
+        const wrongIdx = current.options.map((_, i) => i).filter((i) => i !== current.correct && !hidden.has(i));
+        // Чем сложнее вопрос, тем менее уверены зал и друг.
+        const conf = Math.max(0.3, 0.95 - q * 0.045);
+        if (id === 'fifty') {
+          shuffleArr(wrongIdx).slice(0, 2).forEach((i) => hidden.add(i));
+        } else if (id === 'audience') {
+          const alive = current.options.map((_, i) => i).filter((i) => !hidden.has(i));
+          const weights = alive.map((i) => (i === current.correct ? conf * 100 : (1 - conf) * 100 * (0.4 + Math.random())));
+          const sum = weights.reduce((a, b) => a + b, 0);
+          const pcts = {};
+          let used = 0;
+          alive.forEach((i, k) => {
+            const p = k === alive.length - 1 ? 100 - used : Math.round((weights[k] / sum) * 100);
+            pcts[i] = Math.max(0, p);
+            used += p;
+          });
+          audience = [0, 1, 2, 3].map((i) => (pcts[i] !== undefined ? pcts[i] : 0));
+        } else if (id === 'friend') {
+          const alive = current.options.map((_, i) => i).filter((i) => !hidden.has(i));
+          const knows = Math.random() < conf;
+          const pick = knows ? current.correct : alive.filter((i) => i !== current.correct)[0] ?? current.correct;
+          const letter = ['A', 'B', 'C', 'D'][pick];
+          friendHint = knows
+            ? `Друг: «Я почти уверен — это вариант ${letter}.»`
+            : `Друг: «Хм... скорее всего ${letter}, но не уверен.»`;
+        } else if (id === 'swap') {
+          const prevText = current.text;
+          let next = pickQuestion(q + 1);
+          let guard = 0;
+          while (next.text === prevText && guard++ < 10) next = pickQuestion(q + 1);
+          current = next;
+          hidden = new Set();
+          audience = null;
+          friendHint = null;
+        }
+        render();
+      }
+
+      render();
+      State.activeGameCleanup = () => {
+        destroyed = true;
+        timers.forEach(clearTimeout);
+      };
+    }
+
+    /* ------------------------ ТРЕНЕР В ЗАЛЕ ------------------------ */
+    // id: [название, мышцы, подсказка по технике, единица]
+    const GYM_EX = {
+      bw_squat: ['Приседания с собственным весом', 'Квадрицепс, ягодицы', 'Стопы на ширине плеч, колени смотрят туда же, куда носки. Спина ровная, опускайтесь до параллели бёдер с полом.'],
+      goblet: ['Гоблет-присед с гантелью', 'Квадрицепс, ягодицы', 'Гантель вертикально у груди, локти вниз, корпус прямой. Опускайтесь в удобную глубину, пятки не отрывайте.'],
+      back_squat: ['Приседания со штангой', 'Квадрицепс, ягодицы, кор', 'Штанга на верхней части спины, взгляд вперёд, живот напряжён. Колени идут по линии носков. Новичкам — с безопасными упорами.'],
+      leg_press: ['Жим ногами в тренажёре', 'Квадрицепс, ягодицы', 'Поясница прижата к спинке, не выпрямляйте колени «в замок», опускайте плиту подконтрольно.'],
+      lunge_rev: ['Обратные выпады', 'Ягодицы, квадрицепс', 'Шаг назад, переднее колено над стопой, корпус прямой. Отталкивайтесь передней ногой.'],
+      lunge_db: ['Выпады с гантелями', 'Квадрицепс, ягодицы', 'Гантели вдоль корпуса, шаг средней длины, переднее колено не заваливается внутрь.'],
+      glute_bridge: ['Ягодичный мостик', 'Ягодицы, задняя поверхность бедра', 'Лопатки на опоре, подъём таза до прямой линии плечи–колени, в верхней точке сожмите ягодицы, поясницу не прогибайте.'],
+      rdl_db: ['Румынская тяга с гантелями', 'Задняя поверхность бедра, ягодицы', 'Колени слегка согнуты, таз уходит назад, спина прямая, гантели скользят вдоль ног. Растяжение чувствуется сзади бедра.'],
+      rdl: ['Румынская тяга со штангой', 'Задняя поверхность бедра, ягодицы, спина', 'Штанга близко к ногам, таз назад, спина нейтральная. Не округляйте поясницу, вес подбирайте консервативно.'],
+      pushup: ['Отжимания', 'Грудь, трицепс, плечи', 'Корпус — прямая линия, локти под углом около 45° к корпусу, грудь опускайте к полу.'],
+      pike: ['Пике-отжимания', 'Плечи, трицепс', 'Таз высоко (поза «домик»), голова движется вперёд между рук. Хорошая замена жиму над головой.'],
+      bench: ['Жим штанги лёжа', 'Грудь, трицепс, плечи', 'Лопатки сведены, стопы на полу, гриф опускайте к нижней части груди. Работайте со страховкой или упорами.'],
+      db_bench: ['Жим гантелей лёжа', 'Грудь, трицепс, плечи', 'Лопатки сведены, гантели опускайте до комфортного растяжения груди, предплечья вертикально.'],
+      ohp: ['Жим штанги стоя', 'Плечи, трицепс', 'Ягодицы и пресс напряжены, не прогибайте поясницу, гриф проходит вплотную к лицу.'],
+      db_press: ['Жим гантелей над головой', 'Плечи, трицепс', 'Корпус устойчив, гантели вверх по слегка дугообразной траектории, без прогиба в пояснице.'],
+      row_db: ['Тяга гантели одной рукой', 'Широчайшие, середина спины', 'Опора рукой о скамью/стул, спина ровная, тяните локоть к поясу, а не плечо к уху.'],
+      row_bag: ['Тяга рюкзака в наклоне', 'Широчайшие, середина спины', 'Наклон корпуса с прямой спиной, рюкзак с грузом тяните к животу, сводите лопатки.'],
+      row_cable: ['Тяга блока к поясу', 'Широчайшие, середина спины', 'Корпус почти неподвижен, тяните рукоять к животу, сведите лопатки, возвращайте плавно.'],
+      row_db2: ['Тяга гантелей в наклоне', 'Широчайшие, трапеции', 'Наклон около 45°, спина ровная, локти идут назад вдоль корпуса.'],
+      pulldown: ['Тяга верхнего блока', 'Широчайшие, бицепс', 'Тяните рукоять к верху груди, локти вниз и к бокам, не раскачивайтесь корпусом.'],
+      inv_row: ['Австралийские подтягивания', 'Широчайшие, бицепс, кор', 'Под прочным столом/перекладиной: тело прямое, подтягивайте грудь к опоре. Чем ниже тело, тем тяжелее.'],
+      curl_db: ['Сгибания рук с гантелями', 'Бицепс', 'Локти прижаты к корпусу, без раскачки, опускайте медленнее, чем поднимаете.'],
+      curl_bar: ['Подъём штанги на бицепс', 'Бицепс', 'Локти фиксированы, корпус неподвижен, полная амплитуда без рывка.'],
+      curl_bag: ['Сгибания рук с рюкзаком', 'Бицепс', 'Рюкзак с грузом удерживайте за лямки, локти прижаты, движение плавное.'],
+      tri_dip: ['Обратные отжимания от стула', 'Трицепс', 'Ладони на краю устойчивого стула, локти назад, опускайтесь до 90° в локтях, плечи не поднимайте к ушам.'],
+      tri_ext: ['Французский жим с гантелью', 'Трицепс', 'Локти смотрят вверх и не разъезжаются, опускайте гантель за голову подконтрольно.'],
+      tri_cable: ['Разгибания рук на блоке', 'Трицепс', 'Локти прижаты к корпусу, разгибайте до конца и фиксируйте на секунду.'],
+      lateral: ['Махи гантелей в стороны', 'Средняя дельта', 'Лёгкие гантели, локти чуть согнуты, поднимайте до уровня плеч без рывков.'],
+      lateral_bottle: ['Махи с бутылками в стороны', 'Средняя дельта', 'Две бутылки с водой, поднимайте до уровня плеч, медленно опускайте.'],
+      calf: ['Подъёмы на носки', 'Икроножные', 'Полная амплитуда: низ — растяжение, верх — пауза на секунду. Можно у стены для баланса.'],
+      plank: ['Планка', 'Пресс, кор', 'Локти под плечами, тело — прямая линия, ягодицы и пресс напряжены, поясницу не проваливайте.', 'sec'],
+      crunch: ['Скручивания', 'Прямая мышца живота', 'Поясница прижата, поднимайте лопатки, а не тяните шею руками, выдох на подъёме.'],
+      legraise: ['Подъём ног лёжа', 'Нижний пресс', 'Поясница прижата к полу, ноги опускайте медленно; при дискомфорте сгибайте колени.'],
+      deadbug: ['«Мёртвый жук»', 'Кор', 'Поясница прижата, противоположные рука и нога опускаются медленно, дыхание ровное.'],
+      cardio: ['Кардио: быстрая ходьба или лёгкий бег', 'Сердце, выносливость', 'Темп, при котором вы можете говорить короткими фразами.', 'cardio'],
+    };
+
+    // Двигательные паттерны и подбор упражнений под оборудование
+    const GYM_PATTERNS = {
+      squat: { home: 'bw_squat', db: 'goblet', gym: 'back_squat' },
+      squat2: { home: 'lunge_rev', db: 'lunge_db', gym: 'leg_press' },
+      hinge: { home: 'glute_bridge', db: 'rdl_db', gym: 'rdl' },
+      hpush: { home: 'pushup', db: 'db_bench', gym: 'bench' },
+      vpush: { home: 'pike', db: 'db_press', gym: 'ohp' },
+      hpull: { home: 'row_bag', db: 'row_db', gym: 'row_cable' },
+      vpull: { home: 'inv_row', db: 'row_db2', gym: 'pulldown' },
+      biceps: { home: 'curl_bag', db: 'curl_db', gym: 'curl_bar' },
+      triceps: { home: 'tri_dip', db: 'tri_ext', gym: 'tri_cable' },
+      shoulders: { home: 'lateral_bottle', db: 'lateral', gym: 'lateral' },
+      calves: { home: 'calf', db: 'calf', gym: 'calf' },
+      core1: { home: 'plank', db: 'plank', gym: 'plank' },
+      core2: { home: 'crunch', db: 'crunch', gym: 'crunch' },
+      core3: { home: 'legraise', db: 'legraise', gym: 'deadbug' },
+    };
+
+    const GYM_DAYS = {
+      FULL_A: { name: 'Всё тело A', slots: ['squat', 'hpush', 'hpull', 'hinge', 'core1'] },
+      FULL_B: { name: 'Всё тело B', slots: ['squat2', 'vpush', 'vpull', 'hinge', 'core2'] },
+      FULL_C: { name: 'Всё тело C', slots: ['squat', 'vpush', 'hpull', 'biceps', 'triceps', 'core3'] },
+      UPPER: { name: 'Верх тела', slots: ['hpush', 'hpull', 'vpush', 'vpull', 'biceps', 'triceps'] },
+      LOWER: { name: 'Низ тела', slots: ['squat', 'hinge', 'squat2', 'calves', 'core1', 'core2'] },
+      PUSH: { name: 'Жимовой день', slots: ['hpush', 'vpush', 'shoulders', 'triceps', 'core1'] },
+      PULL: { name: 'Тяговый день', slots: ['hpull', 'vpull', 'biceps', 'hinge', 'core2'] },
+      LEGS: { name: 'День ног', slots: ['squat', 'hinge', 'squat2', 'calves', 'core3'] },
+    };
+
+    const GYM_TIPS = [
+      { t: '📈 Прогрессия нагрузки', items: [
+        'Двойная прогрессия: держите диапазон повторений (например, 8–12). Когда во всех подходах дошли до верхней границы с хорошей техникой, добавьте 2–5% веса и снова начните с нижней.',
+        'Запас повторений: большинство рабочих подходов заканчивайте, оставив 1–3 повторения «в запасе». Работа до отказа — редко и только в безопасных упражнениях.',
+        'Прогрессия — не только вес: больше повторений, лучше контроль, короче отдых или лишний подход тоже считаются.',
+        'Записывайте вес, повторения и самочувствие в журнале — прогресс виден по цифрам, а не по ощущениям.',
+        'Раз в 4–8 недель делайте разгрузочную неделю: уменьшите объём или рабочие веса примерно наполовину.',
+      ] },
+      { t: '😴 Восстановление', items: [
+        'Сон 7–9 часов — самый недооценённый «инструмент» роста и восстановления.',
+        'Между тяжёлыми тренировками одной группы мышц оставляйте около 48 часов.',
+        'В дни отдыха полезны прогулки и лёгкая подвижность: они улучшают самочувствие и не мешают восстановлению.',
+        'Крепатура 1–3 дня после новой нагрузки — нормальна. Острая боль в суставе, сухожилии или спине — повод остановиться.',
+        'Пейте воду в течение дня, не пропускайте приёмы пищи и не тренируйтесь на сильном недоедании.',
+      ] },
+      { t: '🍗 Питание (общие ориентиры)', items: [
+        'Для роста мышц и сохранения их при похудении ориентиром служит белок 1,6–2,2 г на кг массы тела в сутки. При заболеваниях почек и других состояниях уточняйте у врача.',
+        'Для набора массы обычно хватает небольшого профицита калорий (+5–10%), для похудения — умеренного дефицита (−10–20%).',
+        'Основа рациона: цельные продукты, овощи, достаточно белка и клетчатки; перекусывайте за 1–2 часа до тренировки, если сложно тренироваться натощак.',
+      ] },
+      { t: '🔥 Разминка и заминка', items: [
+        'Разминка 5–8 минут: лёгкое кардио, суставная гимнастика и 1–2 подводящих подхода с лёгким весом к первому упражнению.',
+        'Заминка 3–5 минут: спокойная ходьба и мягкая растяжка работавших мышц, дыхание ровное.',
+      ] },
+      { t: '⚠️ Безопасность', items: [
+        'Техника важнее веса. Если форма «разваливается» — снижайте вес или повторения.',
+        'В тяжёлых базовых упражнениях (присед, жим лёжа) пользуйтесь страховкой или упорами.',
+        'Прекратите тренировку при головокружении, боли в груди, острой боли в суставах или одышке, не соответствующей нагрузке, и обратитесь к врачу.',
+        'При хронических заболеваниях, травмах, беременности и после долгого перерыва согласуйте нагрузку с врачом или тренером.',
+        'Не тренируйтесь при высокой температуре и острой инфекции.',
+      ] },
+    ];
+
+    function mountGymGame(mount) {
+      const GOALS = { muscle: 'Набор мышц', strength: 'Сила', fatloss: 'Похудение', general: 'Общая форма' };
+      const LEVELS = { beginner: 'Новичок', intermediate: 'Средний уровень' };
+      const EQUIP = { home: 'Дома без инвентаря', db: 'Дома с гантелями', gym: 'Тренажёрный зал' };
+      let tab = 'plan';
+      let plan = KStore.get('dv_gym_plan', null);
+      let draft = plan ? { ...plan.cfg } : { goal: 'muscle', level: 'beginner', days: 3, equip: 'gym' };
+      let editing = !plan;
+      let session = null; // { dayIdx, done: {exIdx: setsDone}, startedAt }
+      let log = KStore.get('dv_gym_log', []);
+      let libQuery = '';
+      let libGroup = 'Все';
+      let restLeft = 0;
+      let restTimer = null;
+      let destroyed = false;
+
+      function presc(goal, level, equip, isMain) {
+        if (goal === 'strength') {
+          if (equip === 'home') return { sets: 4, reps: '6–10 (медленно, пауза 2 с)', rest: 120 };
+          return isMain ? { sets: level === 'beginner' ? 3 : 5, reps: '3–5', rest: 180 } : { sets: 3, reps: '8–10', rest: 90 };
+        }
+        if (goal === 'muscle') return isMain ? { sets: 3, reps: level === 'beginner' ? '8–12' : '6–10', rest: 120 } : { sets: 3, reps: '10–15', rest: 75 };
+        if (goal === 'fatloss') return { sets: 3, reps: '12–15', rest: 45 };
+        return isMain ? { sets: 3, reps: '8–12', rest: 90 } : { sets: 2, reps: '10–15', rest: 60 };
+      }
+
+      function dayTemplates(cfg) {
+        const d = Number(cfg.days);
+        if (d <= 2) return ['FULL_A', 'FULL_B'];
+        if (d === 3) return cfg.level === 'beginner' ? ['FULL_A', 'FULL_B', 'FULL_C'] : ['PUSH', 'PULL', 'LEGS'];
+        if (d === 4) return ['UPPER', 'LOWER', 'UPPER', 'LOWER'];
+        return ['PUSH', 'PULL', 'LEGS', 'UPPER', 'LOWER'];
+      }
+
+      function buildPlan(cfg) {
+        const days = dayTemplates(cfg).map((key, i) => {
+          const tpl = GYM_DAYS[key];
+          const exercises = tpl.slots.map((slot, idx) => {
+            const exId = GYM_PATTERNS[slot][cfg.equip];
+            const ex = GYM_EX[exId];
+            const isCore = slot.startsWith('core') || slot === 'calves';
+            const main = idx < 2 && !isCore;
+            let p = presc(cfg.goal, cfg.level, cfg.equip, main);
+            if (ex[3] === 'sec') p = { sets: 3, reps: '30–45 с', rest: 45 };
+            else if (isCore) p = { sets: 3, reps: '12–20', rest: 45 };
+            return { id: exId, name: ex[0], muscles: ex[1], cue: ex[2], ...p };
+          });
+          if (cfg.goal === 'fatloss') {
+            const c = GYM_EX.cardio;
+            exercises.push({ id: 'cardio', name: c[0], muscles: c[1], cue: c[2], sets: 1, reps: '15–20 мин', rest: 0 });
+          }
+          return { title: `День ${i + 1}: ${tpl.name}`, exercises };
+        });
+        return { cfg: { ...cfg }, days, createdAt: Date.now() };
+      }
+
+      function stopRest() {
+        if (restTimer) { clearInterval(restTimer); restTimer = null; }
+        restLeft = 0;
+      }
+      function startRest(sec) {
+        stopRest();
+        if (!sec) return;
+        restLeft = sec;
+        restTimer = setInterval(() => {
+          if (destroyed) { stopRest(); return; }
+          restLeft -= 1;
+          const el = $('gym-rest');
+          if (el) el.textContent = restLeft > 0 ? `Отдых: ${Math.floor(restLeft / 60)}:${String(restLeft % 60).padStart(2, '0')}` : 'Отдых окончен — следующий подход!';
+          if (restLeft <= 0) { Sound.win(); stopRest(); }
+        }, 1000);
+        const el = $('gym-rest');
+        if (el) el.textContent = `Отдых: ${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, '0')}`;
+      }
+
+      function weekCount() {
+        const weekAgo = Date.now() - 7 * 24 * 3600 * 1000;
+        return log.filter((l) => l.ts >= weekAgo).length;
+      }
+
+      function tabsBar() {
+        const T = [['plan', '📋 План'], ['lib', '📚 Упражнения'], ['tips', '💡 Прогрессия и отдых'], ['log', '📓 Журнал']];
+        return `<div class="flex flex-wrap gap-1 p-1 rounded-xl bg-obsidian border border-gold/20">
+          ${T.map(([id, l]) => `<button data-gtab="${id}" class="flex-1 min-w-[110px] py-2 rounded-lg text-xs font-semibold ${tab === id ? 'bg-gold text-obsidian' : 'text-muted hover:text-ivory'}">${l}</button>`).join('')}
+        </div>`;
+      }
+
+      function optGroup(key, map, cur) {
+        return `<div class="flex flex-wrap gap-2">${Object.entries(map).map(([k, l]) => `<button data-opt="${key}" data-val="${k}" class="px-3 py-2 rounded-xl text-xs ${String(cur) === String(k) ? 'gold-btn' : 'outline-gold-btn'}">${l}</button>`).join('')}</div>`;
+      }
+
+      function renderPlan() {
+        if (session) return renderSession();
+        if (editing || !plan) {
+          return `
+            <div class="luxury-card rounded-2xl p-5 space-y-4">
+              <h3 class="font-serif text-2xl font-bold text-ivory">Составим план тренировок</h3>
+              <div><div class="text-xs text-gold mb-1.5 uppercase tracking-wider">Цель</div>${optGroup('goal', GOALS, draft.goal)}</div>
+              <div><div class="text-xs text-gold mb-1.5 uppercase tracking-wider">Опыт</div>${optGroup('level', LEVELS, draft.level)}</div>
+              <div><div class="text-xs text-gold mb-1.5 uppercase tracking-wider">Тренировок в неделю</div>${optGroup('days', { 2: '2', 3: '3', 4: '4', 5: '5' }, draft.days)}</div>
+              <div><div class="text-xs text-gold mb-1.5 uppercase tracking-wider">Где тренируетесь</div>${optGroup('equip', EQUIP, draft.equip)}</div>
+              <div class="flex gap-2 pt-1">
+                <button id="gym-build" class="gold-btn px-6 py-3 rounded-xl text-xs uppercase tracking-wider">Составить план</button>
+                ${plan ? `<button id="gym-cancel" class="outline-gold-btn px-5 py-3 rounded-xl text-xs">Отмена</button>` : ''}
+              </div>
+              <p class="text-[11px] text-muted leading-relaxed">План — общий ориентир, а не медицинская рекомендация. При травмах, хронических болезнях, беременности или долгом перерыве сначала проконсультируйтесь с врачом.</p>
+            </div>`;
+        }
+        const c = plan.cfg;
+        return `
+          <div class="space-y-3">
+            <div class="luxury-card rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <div class="font-serif text-xl font-bold text-ivory">Ваш план: ${GOALS[c.goal]}</div>
+                <div class="text-xs text-muted">${LEVELS[c.level]} • ${c.days} трен./нед • ${EQUIP[c.equip]}</div>
+                <div class="text-[11px] text-gold mt-0.5">На этой неделе выполнено: ${weekCount()} из ${plan.days.length}</div>
+              </div>
+              <button id="gym-edit" class="outline-gold-btn px-4 py-2 rounded-xl text-xs">Изменить план</button>
+            </div>
+            <div class="bg-obsidian/60 border border-gold/20 rounded-xl p-3 text-xs text-muted leading-relaxed"><strong class="text-gold">Разминка (5–8 мин):</strong> лёгкое кардио, суставная гимнастика, 1–2 лёгких подводящих подхода. <strong class="text-gold">Заминка:</strong> ходьба и мягкая растяжка.</div>
+            ${plan.days.map((d, di) => `
+              <div class="luxury-card rounded-2xl p-4 space-y-2.5">
+                <div class="flex items-center justify-between gap-2">
+                  <h4 class="font-serif text-lg font-bold text-ivory">${escapeHtml(d.title)}</h4>
+                  <button data-gym-start="${di}" class="gold-btn px-4 py-2 rounded-xl text-[11px] uppercase tracking-wider shrink-0">Начать</button>
+                </div>
+                <div class="space-y-1.5">${d.exercises.map((e) => `
+                  <div class="flex items-center justify-between gap-3 bg-obsidian/60 border border-gold/10 rounded-lg px-3 py-2 text-xs">
+                    <span class="text-ivory">${escapeHtml(e.name)}</span>
+                    <span class="font-mono text-gold shrink-0">${e.sets}×${escapeHtml(e.reps)}</span>
+                  </div>`).join('')}</div>
+              </div>`).join('')}
+          </div>`;
+      }
+
+      function renderSession() {
+        const d = plan.days[session.dayIdx];
+        const totalSets = d.exercises.reduce((a, e) => a + e.sets, 0);
+        const doneSets = Object.values(session.done).reduce((a, b) => a + b, 0);
+        return `
+          <div class="space-y-3">
+            <div class="luxury-card rounded-2xl p-4 space-y-2 border-gold/40">
+              <div class="flex items-center justify-between gap-2">
+                <h3 class="font-serif text-xl font-bold text-ivory">${escapeHtml(d.title)}</h3>
+                <span class="font-mono text-xs text-gold">${doneSets} / ${totalSets} подходов</span>
+              </div>
+              <div class="h-1.5 rounded-full bg-obsidian overflow-hidden"><div class="h-full bg-gold transition-all" style="width:${Math.round((doneSets / totalSets) * 100)}%"></div></div>
+              <div id="gym-rest" class="text-xs text-sky-300 min-h-[18px]">${restLeft > 0 ? `Отдых: ${Math.floor(restLeft / 60)}:${String(restLeft % 60).padStart(2, '0')}` : 'Отмечайте подходы — таймер отдыха запустится сам.'}</div>
+            </div>
+            ${d.exercises.map((e, ei) => {
+              const done = session.done[ei] || 0;
+              return `
+                <div class="luxury-card rounded-2xl p-4 space-y-2 ${done >= e.sets ? 'border-emerald-400/40' : ''}">
+                  <div class="flex items-start justify-between gap-2">
+                    <div>
+                      <div class="text-sm font-bold text-ivory">${escapeHtml(e.name)}</div>
+                      <div class="text-[11px] text-muted">${escapeHtml(e.muscles)} • отдых ${e.rest ? e.rest + ' с' : '—'}</div>
+                    </div>
+                    <span class="font-mono text-xs text-gold shrink-0">${e.sets}×${escapeHtml(e.reps)}</span>
+                  </div>
+                  <div class="text-[11px] text-muted leading-snug">💡 ${escapeHtml(e.cue)}</div>
+                  <div class="flex flex-wrap gap-1.5">${Array.from({ length: e.sets }, (_, si) => `<button data-gym-set="${ei}:${si}" class="w-10 h-10 rounded-xl text-xs font-bold ${si < done ? 'gold-btn' : 'outline-gold-btn'}">${si < done ? '✓' : si + 1}</button>`).join('')}</div>
+                </div>`;
+            }).join('')}
+            <div class="flex gap-2">
+              <button id="gym-finish" class="gold-btn px-6 py-3 rounded-xl text-xs uppercase tracking-wider">Завершить тренировку</button>
+              <button id="gym-abort" class="outline-gold-btn px-5 py-3 rounded-xl text-xs">Выйти без сохранения</button>
+            </div>
+          </div>`;
+      }
+
+      function renderLib() {
+        const groups = ['Все', ...Array.from(new Set(Object.values(GYM_EX).flatMap((e) => e[1].split(', '))))];
+        const q = libQuery.trim().toLowerCase();
+        const list = Object.values(GYM_EX).filter((e) => {
+          if (e[3] === 'cardio') return libGroup === 'Все' && (!q || e[0].toLowerCase().includes(q));
+          const matchG = libGroup === 'Все' || e[1].split(', ').includes(libGroup);
+          const matchQ = !q || e[0].toLowerCase().includes(q) || e[1].toLowerCase().includes(q);
+          return matchG && matchQ;
+        });
+        return `
+          <div class="space-y-3">
+            <input id="gym-q" type="text" value="${escapeHtml(libQuery)}" placeholder="Поиск упражнения или мышцы..." class="luxury-input w-full rounded-xl px-4 py-3 text-sm" />
+            <div class="flex flex-wrap gap-1.5">${groups.map((g) => `<button data-gym-group="${escapeHtml(g)}" class="px-2.5 py-1.5 rounded-lg text-[11px] ${libGroup === g ? 'gold-btn' : 'outline-gold-btn'}">${escapeHtml(g)}</button>`).join('')}</div>
+            <div class="space-y-2">${list.length ? list.map((e) => `
+              <div class="luxury-card rounded-xl p-3.5 space-y-1">
+                <div class="text-sm font-bold text-ivory">${escapeHtml(e[0])}</div>
+                <div class="text-[11px] text-gold">${escapeHtml(e[1])}</div>
+                <div class="text-xs text-muted leading-relaxed">${escapeHtml(e[2])}</div>
+              </div>`).join('') : '<div class="text-sm text-muted text-center py-8">Ничего не найдено.</div>'}</div>
+          </div>`;
+      }
+
+      function renderTips() {
+        return `<div class="space-y-3">${GYM_TIPS.map((g, gi) => `
+          <details class="luxury-card rounded-2xl p-4" ${gi === 0 ? 'open' : ''}>
+            <summary class="cursor-pointer font-serif text-lg font-bold text-ivory">${g.t}</summary>
+            <ul class="mt-3 space-y-2 text-sm text-muted leading-relaxed list-disc pl-5">${g.items.map((i) => `<li>${escapeHtml(i)}</li>`).join('')}</ul>
+          </details>`).join('')}
+          <p class="text-[11px] text-muted">Материалы носят общий образовательный характер и не заменяют консультацию врача или квалифицированного тренера.</p></div>`;
+      }
+
+      function renderLog() {
+        const items = log.slice().reverse().slice(0, 30);
+        return `
+          <div class="space-y-3">
+            <div class="grid grid-cols-3 gap-2 text-center">
+              <div class="luxury-card rounded-xl p-3"><div class="text-[10px] text-muted">За 7 дней</div><div class="font-mono text-xl font-bold text-gold">${weekCount()}</div></div>
+              <div class="luxury-card rounded-xl p-3"><div class="text-[10px] text-muted">Всего</div><div class="font-mono text-xl font-bold text-gold">${log.length}</div></div>
+              <div class="luxury-card rounded-xl p-3"><div class="text-[10px] text-muted">Подходов</div><div class="font-mono text-xl font-bold text-gold">${log.reduce((a, l) => a + (l.sets || 0), 0)}</div></div>
+            </div>
+            ${items.length ? items.map((l) => `
+              <div class="flex items-center justify-between bg-obsidian/70 border border-gold/15 rounded-xl px-4 py-3 text-xs">
+                <span class="text-ivory">${escapeHtml(l.name)}</span>
+                <span class="text-muted">${new Date(l.ts).toLocaleDateString('ru-RU')} • ${l.sets} подх. • ${l.min} мин</span>
+              </div>`).join('') : '<div class="text-sm text-muted text-center py-8">Пока нет записей. Завершите первую тренировку!</div>'}
+            ${log.length ? '<button id="gym-clear-log" class="outline-gold-btn px-4 py-2 rounded-xl text-xs">Очистить журнал</button>' : ''}
+          </div>`;
+      }
+
+      function render() {
+        if (destroyed) return;
+        const body = tab === 'plan' ? renderPlan() : tab === 'lib' ? renderLib() : tab === 'tips' ? renderTips() : renderLog();
+        mount.innerHTML = `<div class="max-w-3xl mx-auto space-y-4">${tabsBar()}${body}</div>`;
+        bind();
+      }
+
+      function bind() {
+        mount.querySelectorAll('[data-gtab]').forEach((b) => { b.onclick = () => { Sound.click(); tab = b.dataset.gtab; render(); }; });
+        mount.querySelectorAll('[data-opt]').forEach((b) => {
+          b.onclick = () => {
+            Sound.click();
+            const k = b.dataset.opt;
+            draft[k] = k === 'days' ? Number(b.dataset.val) : b.dataset.val;
+            render();
+          };
+        });
+        const build = $('gym-build');
+        if (build) build.onclick = () => { Sound.win(); plan = buildPlan(draft); KStore.set('dv_gym_plan', plan); editing = false; render(); };
+        const cancel = $('gym-cancel');
+        if (cancel) cancel.onclick = () => { editing = false; render(); };
+        const edit = $('gym-edit');
+        if (edit) edit.onclick = () => { Sound.click(); draft = { ...plan.cfg }; editing = true; render(); };
+        mount.querySelectorAll('[data-gym-start]').forEach((b) => {
+          b.onclick = () => { Sound.click(); session = { dayIdx: Number(b.dataset.gymStart), done: {}, startedAt: Date.now() }; stopRest(); render(); };
+        });
+        mount.querySelectorAll('[data-gym-set]').forEach((b) => {
+          b.onclick = () => {
+            const [ei, si] = b.dataset.gymSet.split(':').map(Number);
+            const ex = plan.days[session.dayIdx].exercises[ei];
+            const cur = session.done[ei] || 0;
+            // Нажатие на следующий подход засчитывает его; на последний выполненный — отменяет.
+            if (si === cur) { session.done[ei] = cur + 1; Sound.click(); startRest(ex.rest); }
+            else if (si === cur - 1) { session.done[ei] = cur - 1; Sound.click(); }
+            render();
+          };
+        });
+        const finish = $('gym-finish');
+        if (finish) finish.onclick = () => {
+          const d = plan.days[session.dayIdx];
+          const sets = Object.values(session.done).reduce((a, b) => a + b, 0);
+          if (sets === 0) { showToast('Отметьте хотя бы один подход', 'info'); return; }
+          log.push({ ts: Date.now(), name: d.title, sets, min: Math.max(1, Math.round((Date.now() - session.startedAt) / 60000)) });
+          KStore.set('dv_gym_log', log);
+          stopRest();
+          session = null;
+          Sound.win();
+          showToast('Тренировка сохранена в журнале. Отличная работа! 💪', 'gold');
+          tab = 'log';
+          render();
+        };
+        const abort = $('gym-abort');
+        if (abort) abort.onclick = () => { Sound.click(); stopRest(); session = null; render(); };
+        const q = $('gym-q');
+        if (q) {
+          q.oninput = () => {
+            libQuery = q.value;
+            render();
+            const nq = $('gym-q');
+            if (nq) { nq.focus(); nq.setSelectionRange(nq.value.length, nq.value.length); }
+          };
+        }
+        mount.querySelectorAll('[data-gym-group]').forEach((b) => { b.onclick = () => { Sound.click(); libGroup = b.dataset.gymGroup; render(); }; });
+        const clr = $('gym-clear-log');
+        if (clr) clr.onclick = () => { if (window.confirm('Очистить журнал тренировок?')) { log = []; KStore.set('dv_gym_log', log); render(); } };
+      }
+
+      render();
+      State.activeGameCleanup = () => { destroyed = true; stopRest(); };
+    }
+
+    /* ------------------------ БИБЛИОТЕКА ФАКТОВ И ЛАЙФХАКОВ ------------------------ */
+    const FACTS_DATA = {
+      'Дом': [
+        'Накипь в чайнике удалит лимонная кислота: 1–2 столовые ложки на литр воды, прокипятите, дайте постоять и тщательно ополосните.',
+        'Чтобы убрать запах из мусорного ведра, посыпьте дно пищевой содой перед установкой пакета.',
+        'Зеркала и стёкла без разводов получаются, если сначала протереть их влажной микрофиброй, а затем сухой.',
+        'Липкие следы от наклейки легче снять, если слегка прогреть их феном и убрать остатки растительным маслом, а затем вымыть поверхность.',
+        'Скрипящую дверную петлю смажьте каплей машинного или силиконового масла и несколько раз откройте-закройте дверь.',
+        'Свежее пятно на ткани не трите, а промокайте от краёв к центру — так оно не расползётся.',
+        'Чтобы стиральная машина не пахла, оставляйте дверцу и лоток приоткрытыми и раз в месяц запускайте чистящий цикл на высокой температуре.',
+        'Убирайтесь сверху вниз: сначала пыль с полок и шкафов, пол — в последнюю очередь.',
+        'Чтобы штукатурка не крошилась при сверлении, наклейте на место отверстия кусок малярного скотча.',
+        'Если шлиц шурупа сорван, положите между головкой и отвёрткой широкую резинку и прижмите сильнее.',
+        'Перед заменой лампочки отключите свет в выключателе или автомате и дайте колбе остыть.',
+        'Комфортная влажность в квартире — 40–60%: так меньше пыли и плесени. Проветривайте коротко, но интенсивно.',
+        'Мебель по полу лучше передвигать на войлочных подкладках или картоне, а не волоком — сохранится покрытие.',
+        'Полотенца дольше остаются впитывающими, если не злоупотреблять кондиционером для белья.',
+      ],
+      'Кухня': [
+        'Мясо перед жаркой достаньте из холодильника за 20–30 минут и обсушите бумажным полотенцем — корочка получится лучше.',
+        'Свежее яйцо тонет и лежит на боку. Если оно встаёт вертикально, оно старше, а если всплыло, лучше его не использовать.',
+        'Свежую зелень добавляйте в самом конце готовки, чтобы она сохранила вкус и цвет.',
+        'Тупой нож опаснее острого: он соскальзывает. Правьте нож мусатом и затачивайте его 1–2 раза в год.',
+        'Чтобы разделочная доска не скользила, подложите под неё влажное полотенце или салфетку.',
+        'Для белого риса обычно хватает 1,5–2 объёмов воды на 1 объём крупы. Промойте крупу до прозрачной воды.',
+        'Яблоки выделяют этилен и ускоряют созревание соседних овощей и фруктов — храните их отдельно.',
+        'Картофель храните в тёмном, прохладном, сухом месте: на свету он зеленеет и накапливает вредный соланин.',
+        'Красную фасоль перед употреблением обязательно вымочите и проварите не менее 10 минут при интенсивном кипении — сырая содержит токсин.',
+        'Курица готова, когда внутри мякоти термометр показывает 74 °C (165 °F). Кухонный термометр — недорогая и полезная вещь.',
+        'Остывшую еду убирайте в холодильник в течение 2 часов, особенно в жаркую погоду.',
+        'Чтобы не плакать над луком, охладите его 15–30 минут и режьте острым ножом.',
+        'Размороженное в холодильнике мясо можно приготовить и затем заморозить снова. Сырое повторно замораживать не стоит.',
+        'Воду для макарон солите примерно 10 г соли на литр — так вкус будет насыщеннее.',
+        'Чтобы продукты не прилипали к сковороде, разогрейте её до добавления масла и обсушите продукты салфеткой.',
+        'Блинное тесто полезно оставить на 20–30 минут: клейковина расслабится, блины получатся нежнее.',
+      ],
+      'Здоровье': [
+        'Большинству взрослых нужно 7–9 часов сна. Регулярный режим важнее попыток «отоспаться» в выходные.',
+        'Правило 20-20-20: каждые 20 минут смотрите на предмет примерно в 6 метрах в течение 20 секунд, чтобы разгрузить глаза.',
+        'Мойте руки с мылом не менее 20 секунд: только вода почти не удаляет микробы.',
+        'При небольшом ожоге охлаждайте место проточной прохладной (не ледяной) водой 10–20 минут. Не мажьте маслом и не прокалывайте пузыри.',
+        'Ориентир гидратации — цвет мочи: светло-соломенный означает, что воды достаточно.',
+        'ВОЗ рекомендует взрослым не менее 150 минут умеренной физической активности в неделю.',
+        'Исследования показывают, что польза от ходьбы заметна уже при 7–8 тысячах шагов в день, а не только при 10 тысячах.',
+        'Солнцезащитный крем с SPF 30+ наносите за 15–20 минут до выхода и обновляйте примерно каждые 2 часа.',
+        'Антибиотики не действуют на вирусы: при ОРВИ их нельзя принимать без назначения врача.',
+        'При сидячей работе вставайте и разминайтесь каждые 45–60 минут.',
+        'Давление измеряйте сидя после 5 минут покоя, рука должна лежать на уровне сердца.',
+        'Сахар в составе скрывается под названиями «глюкоза», «сироп», «декстроза», «мальтодекстрин» — читайте этикетки.',
+        'Чистите зубы два раза в день по 2 минуты, пользуйтесь нитью раз в сутки, щётку меняйте каждые 3 месяца.',
+        'Признаки инсульта: перекос лица, слабость в руке, нарушение речи. Сразу вызывайте скорую помощь (112 или 103).',
+        'Кофе лучше пить не позже, чем за 6–8 часов до сна: кофеин долго остаётся в организме.',
+        'Если человек без сознания, но дышит, уложите его на бок и вызовите скорую помощь.',
+      ],
+      'Продуктивность': [
+        'Правило двух минут: если дело занимает меньше двух минут, сделайте его сразу.',
+        'Метод «Помодоро»: 25 минут работы и 5 минут отдыха; после четырёх циклов — длинный перерыв.',
+        'Самые сложные задачи планируйте на время пика энергии — у многих это утро.',
+        'Метод «Съешь лягушку»: начните день с самой неприятной и важной задачи.',
+        'Матрица Эйзенхауэра делит дела на четыре группы: срочное и важное, важное, срочное, остальное. Сначала делайте важное.',
+        'Выключайте уведомления на время глубокой работы: возвращение к задаче после отвлечения занимает заметное время.',
+        'Записывайте все мысли в «входящие» и разбирайте их раз в день — голова освобождается от лишнего.',
+        'Правило 1–3–5: в день планируйте одно большое дело, три средних и пять мелких.',
+        'Планируйте завтрашний день с вечера, чтобы утром не тратить силы на выбор.',
+        'Формулируйте задачи как действия: не «Банк», а «Позвонить в банк и уточнить комиссию».',
+        'Раз в неделю делайте обзор: что сделано, что переносится, что можно вычеркнуть.',
+        'Интервальные повторения: возвращайтесь к материалу через 1 день, 3 дня, неделю и месяц — запоминается намного лучше.',
+        'Метод Фейнмана: объясните тему простыми словами. Там, где запнулись, и есть пробел в понимании.',
+        'Привяжите новую привычку к существующей: «после утреннего кофе читаю 5 минут».',
+      ],
+      'Безопасность': [
+        'Горящее масло нельзя тушить водой: накройте сковороду крышкой и выключите плиту.',
+        'Проверяйте датчик дыма раз в месяц и меняйте батарейку не реже раза в год.',
+        'Перед выходом сфотографируйте выключенную плиту и утюг — не придётся мучиться сомнениями.',
+        'При запахе газа не включайте свет и не пользуйтесь огнём: откройте окна, перекройте газ, выйдите на улицу и звоните 104 или 112.',
+        'Не включайте несколько мощных приборов в один удлинитель или тройник — риск перегрева.',
+        'Бытовую химию храните вне доступа детей и никогда не переливайте её в бутылки из-под напитков.',
+        'Не смешивайте отбеливатель с аммиаком или кислотами: выделяются опасные газы.',
+        'Не прогревайте двигатель в закрытом гараже: выхлоп содержит угарный газ.',
+        'Переходя дорогу, уберите телефон и снимите наушники — слух и внимание нужны вам.',
+        'Безопасная толщина льда для одного человека — не менее 7 см прозрачного льда.',
+        'Во время грозы держитесь подальше от одиноких деревьев, открытых пространств и воды.',
+        'Встретив незнакомую собаку, не смотрите ей в глаза и не убегайте — отходите спокойно, боком.',
+        'Проверяйте сроки годности лекарств в аптечке раз в полгода.',
+        'Не оставляйте детей и животных в закрытой машине даже ненадолго: салон нагревается за минуты.',
+      ],
+      'Техника': [
+        'Включите двухфакторную аутентификацию для почты, соцсетей и банка.',
+        'Используйте менеджер паролей и разные пароли для разных сайтов. Длинная фраза надёжнее короткого «сложного» пароля.',
+        'Против фишинга проверяйте адрес отправителя и домен ссылки. Банк никогда не просит коды из СМС.',
+        'Включите автообновление системы и приложений: обновления закрывают уязвимости.',
+        'Правило резервного копирования 3-2-1: три копии, на двух носителях, одна из них вне дома.',
+        'Аккумулятор смартфона дольше служит, если не разряжать его до нуля и не держать постоянно на 100%.',
+        'В публичном Wi-Fi не вводите пароли от банка — используйте мобильную сеть или VPN.',
+        'Ctrl+Shift+T в браузере возвращает случайно закрытую вкладку.',
+        'Скриншот области: Win+Shift+S в Windows и Shift+Cmd+4 на Mac.',
+        'Если Wi-Fi тормозит, поставьте роутер повыше и подальше от микроволновки и толстых стен.',
+        'Не открывайте вложения от незнакомцев, особенно исполняемые файлы и архивы с паролем.',
+        'Проверяйте разрешения приложений: фонарику не нужен доступ к контактам и микрофону.',
+        'Поставьте блокировку экрана (PIN или биометрия) на телефон и компьютер.',
+        'Если телефон намок, выключите его и не включайте; сушите в сухом месте, а не феном.',
+      ],
+      'Деньги': [
+        'Правило 50/30/20 — ориентир: 50% на нужды, 30% на желания, 20% на сбережения. Подстройте пропорции под себя.',
+        'Финансовая подушка — это расходы на 3–6 месяцев жизни.',
+        'Прежде чем дорогая покупка, подождите 24–48 часов: желание часто проходит само.',
+        'Настройте автоматический перевод на накопления в день зарплаты: «платите себе первым».',
+        'Сравнивайте цену за килограмм, литр или штуку, а не цену упаковки.',
+        'Раз в квартал проверяйте подписки и отменяйте те, которыми не пользуетесь.',
+        'Льготный период кредитной карты работает, только если вернуть всю сумму вовремя.',
+        'Реальная доходность вклада — это ставка минус инфляция.',
+        'Правило 72: разделите 72 на годовую доходность в процентах — получите примерное число лет для удвоения денег.',
+        'Обещания «гарантированной высокой доходности» — типичный признак мошенничества.',
+        'Составьте список регулярных расходов: мелкие траты часто в сумме превышают ожидания.',
+        'Фотографируйте чеки и гарантийные талоны на технику и храните их в облаке.',
+      ],
+      'Знания': [
+        'Мёд при правильном хранении почти не портится благодаря низкой влажности и кислотности.',
+        'У осьминога три сердца.',
+        'На Венере сутки длиннее года: она вращается вокруг оси за 243 земных дня, а вокруг Солнца — за 225.',
+        'Мозг взрослого человека весит около 2% массы тела, но потребляет примерно 20% энергии.',
+        'Летом из-за теплового расширения металла Эйфелева башня становится выше на 10–15 см.',
+        'Бананы слабо радиоактивны из-за калия-40, и это совершенно безвредно.',
+        'Свет от Солнца идёт до Земли около 8 минут 20 секунд.',
+        'В Антарктиде сосредоточено около 70% всей пресной воды на планете (в виде льда).',
+        'Кошки не ощущают сладкого вкуса — у них нет соответствующего рецептора.',
+        'Слово «робот» ввёл писатель Карел Чапек в пьесе 1920 года, а придумал его его брат Йозеф.',
+        'Озеро Байкал содержит около 20% мировых запасов незамёрзшей пресной воды.',
+        'Число возможных шахматных партий (порядка 10¹²⁰) намного больше числа атомов в наблюдаемой Вселенной (около 10⁸⁰).',
+        'Акулы появились раньше деревьев: им более 400 миллионов лет.',
+        'Луна удаляется от Земли примерно на 3,8 см в год.',
+        'Если растянуть ДНК одной клетки человека, получится нить длиной около двух метров.',
+        'Бамбук — один из самых быстрорастущих растений: некоторые виды вырастают почти на метр в сутки.',
+      ],
+    };
+
+    function mountFactsGame(mount) {
+      const ALL = [];
+      Object.entries(FACTS_DATA).forEach(([cat, arr]) => arr.forEach((t, i) => ALL.push({ id: `${cat}:${i}`, cat, text: t })));
+      const CAT_ICONS = { 'Дом': '🏠', 'Кухня': '🍳', 'Здоровье': '❤️', 'Продуктивность': '⚡', 'Безопасность': '🛡️', 'Техника': '💻', 'Деньги': '💰', 'Знания': '🧠' };
+      let query = '';
+      let cat = 'Все';
+      let favOnly = false;
+      let favs = new Set(KStore.get('dv_fact_favs', []));
+      let spotlight = ALL[Math.floor(Math.random() * ALL.length)];
+      let destroyed = false;
+
+      function saveFavs() { KStore.set('dv_fact_favs', Array.from(favs)); }
+
+      function filtered() {
+        const q = query.trim().toLowerCase();
+        return ALL.filter((f) => {
+          if (cat !== 'Все' && f.cat !== cat) return false;
+          if (favOnly && !favs.has(f.id)) return false;
+          if (q && !f.text.toLowerCase().includes(q) && !f.cat.toLowerCase().includes(q)) return false;
+          return true;
+        });
+      }
+
+      function factCard(f) {
+        const fav = favs.has(f.id);
+        return `
+          <div class="luxury-card rounded-xl p-4 flex items-start gap-3">
+            <span class="text-xl shrink-0">${CAT_ICONS[f.cat]}</span>
+            <div class="min-w-0 flex-1">
+              <div class="text-[10px] uppercase tracking-[0.16em] text-gold mb-1">${escapeHtml(f.cat)}</div>
+              <div class="text-sm text-ivory leading-relaxed">${escapeHtml(f.text)}</div>
+            </div>
+            <div class="flex flex-col gap-1.5 shrink-0">
+              <button data-fav="${escapeHtml(f.id)}" title="В избранное" class="w-8 h-8 rounded-lg text-base ${fav ? 'gold-btn' : 'outline-gold-btn'}">${fav ? '★' : '☆'}</button>
+              <button data-copy="${escapeHtml(f.id)}" title="Копировать" class="w-8 h-8 rounded-lg text-xs outline-gold-btn">⧉</button>
+            </div>
+          </div>`;
+      }
+
+      function renderList() {
+        const list = filtered();
+        const box = $('facts-list');
+        if (!box) return;
+        $('facts-count').textContent = `Найдено: ${list.length} из ${ALL.length}`;
+        box.innerHTML = list.length ? list.map(factCard).join('') : `<div class="text-sm text-muted text-center py-10">Ничего не найдено. Измените запрос или категорию.</div>`;
+        box.querySelectorAll('[data-fav]').forEach((b) => {
+          b.onclick = () => {
+            Sound.click();
+            const id = b.dataset.fav;
+            if (favs.has(id)) favs.delete(id); else favs.add(id);
+            saveFavs();
+            renderList();
+            renderSpotlight();
+          };
+        });
+        box.querySelectorAll('[data-copy]').forEach((b) => {
+          b.onclick = () => {
+            const f = ALL.find((x) => x.id === b.dataset.copy);
+            if (f) copyTextToClipboard(f.text, 'Факт скопирован');
+          };
+        });
+      }
+
+      function renderSpotlight() {
+        const el = $('facts-spot');
+        if (!el) return;
+        const fav = favs.has(spotlight.id);
+        el.innerHTML = `
+          <div class="text-[10px] uppercase tracking-[0.2em] text-gold mb-1.5">${CAT_ICONS[spotlight.cat]} Случайный факт • ${escapeHtml(spotlight.cat)}</div>
+          <div class="font-serif text-xl sm:text-2xl text-ivory leading-snug">${escapeHtml(spotlight.text)}</div>
+          <div class="flex gap-2 mt-3">
+            <button id="facts-next" class="gold-btn px-4 py-2 rounded-xl text-xs uppercase tracking-wider">Ещё факт</button>
+            <button id="facts-spot-fav" class="${fav ? 'gold-btn' : 'outline-gold-btn'} px-4 py-2 rounded-xl text-xs">${fav ? '★ В избранном' : '☆ В избранное'}</button>
+          </div>`;
+        $('facts-next').onclick = () => {
+          Sound.click();
+          let n = spotlight;
+          let guard = 0;
+          while (n.id === spotlight.id && guard++ < 20) n = ALL[Math.floor(Math.random() * ALL.length)];
+          spotlight = n;
+          renderSpotlight();
+        };
+        $('facts-spot-fav').onclick = () => {
+          Sound.click();
+          if (favs.has(spotlight.id)) favs.delete(spotlight.id); else favs.add(spotlight.id);
+          saveFavs();
+          renderSpotlight();
+          renderList();
+        };
+      }
+
+      const cats = ['Все', ...Object.keys(FACTS_DATA)];
+      mount.innerHTML = `
+        <div class="max-w-3xl mx-auto space-y-4">
+          <div id="facts-spot" class="luxury-card rounded-2xl p-5 border-gold/40"></div>
+          <div class="space-y-3">
+            <input id="facts-q" type="text" placeholder="Поиск по фактам и лайфхакам..." class="luxury-input w-full rounded-xl px-4 py-3 text-sm" />
+            <div class="flex flex-wrap items-center gap-1.5">
+              ${cats.map((c) => `<button data-fcat="${escapeHtml(c)}" class="px-2.5 py-1.5 rounded-lg text-[11px]">${c === 'Все' ? 'Все' : CAT_ICONS[c] + ' ' + c}</button>`).join('')}
+              <button id="facts-fav-toggle" class="px-2.5 py-1.5 rounded-lg text-[11px] ml-auto"></button>
+            </div>
+            <div id="facts-count" class="text-[11px] text-muted"></div>
+          </div>
+          <div id="facts-list" class="space-y-2.5"></div>
+        </div>`;
+
+      function updateChips() {
+        mount.querySelectorAll('[data-fcat]').forEach((b) => {
+          b.className = `px-2.5 py-1.5 rounded-lg text-[11px] ${b.dataset.fcat === cat ? 'gold-btn' : 'outline-gold-btn'}`;
+        });
+        const t = $('facts-fav-toggle');
+        t.className = `px-2.5 py-1.5 rounded-lg text-[11px] ml-auto ${favOnly ? 'gold-btn' : 'outline-gold-btn'}`;
+        t.textContent = `★ Избранное (${favs.size})`;
+      }
+
+      $('facts-q').addEventListener('input', (e) => { query = e.target.value; renderList(); });
+      mount.querySelectorAll('[data-fcat]').forEach((b) => {
+        b.onclick = () => { Sound.click(); cat = b.dataset.fcat; updateChips(); renderList(); };
+      });
+      $('facts-fav-toggle').onclick = () => { Sound.click(); favOnly = !favOnly; updateChips(); renderList(); };
+
+      updateChips();
+      renderSpotlight();
+      renderList();
+      // обновляем счётчик избранного при изменениях
+      const favObserver = setInterval(() => { if (destroyed) clearInterval(favObserver); else updateChips(); }, 800);
+      State.activeGameCleanup = () => { destroyed = true; clearInterval(favObserver); };
     }
 
     window.addEventListener('load', () => {
