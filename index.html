@@ -961,27 +961,87 @@
       <section id="view-game" class="hidden space-y-4">
         <!-- Arena Header -->
         <div class="luxury-card rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-3">
-          <div class="flex items-center gap-3">
-            <button id="btn-leave-game" class="outline-gold-btn px-3.5 py-2 rounded-xl text-xs flex items-center gap-1.5">
+          <div class="flex items-center gap-3 min-w-0">
+            <button id="btn-leave-game" type="button" class="outline-gold-btn px-3.5 py-2 rounded-xl text-xs flex items-center gap-1.5 shrink-0">
               <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
               </svg>
               Выход
             </button>
-            <div>
-              <h2 id="arena-game-title" class="font-serif text-xl sm:text-2xl font-bold text-ivory leading-none">Игра</h2>
-              <div id="arena-match-subtitle" class="text-[11px] text-muted mt-0.5">Режим</div>
+            <div class="min-w-0">
+              <h2 id="arena-game-title" class="font-serif text-xl sm:text-2xl font-bold text-ivory leading-none truncate">Игра</h2>
+              <div id="arena-match-subtitle" class="text-[11px] text-muted mt-0.5 truncate">Режим</div>
             </div>
           </div>
 
-          <div id="arena-room-badge" class="hidden items-center gap-2 bg-obsidian/80 border border-gold/25 rounded-xl px-3 py-1.5">
-            <span class="text-[10px] uppercase tracking-wider text-muted">Комната</span>
-            <span id="arena-room-code" class="font-mono text-xs font-bold text-gold tracking-widest">-----</span>
+          <div class="flex flex-wrap items-center gap-2">
+            <div id="arena-room-actions" class="hidden items-center gap-2">
+              <button id="btn-propose-game" type="button" class="outline-gold-btn px-3 py-2 rounded-xl text-xs font-medium flex items-center gap-1.5">
+                <span>🎲</span>
+                <span>Другая игра</span>
+              </button>
+              <button id="btn-toggle-room-chat" type="button" class="gold-btn relative px-3.5 py-2 rounded-xl text-xs font-semibold flex items-center gap-1.5">
+                <span>💬</span>
+                <span>Чат</span>
+                <span id="room-chat-badge" class="hidden -top-1.5 -right-1.5 absolute min-w-[18px] h-[18px] px-1 rounded-full bg-rose-500 text-white text-[10px] font-bold flex items-center justify-center shadow">0</span>
+              </button>
+            </div>
+
+            <div id="arena-room-badge" class="hidden items-center gap-2 bg-obsidian/80 border border-gold/25 rounded-xl px-3 py-1.5">
+              <span class="text-[10px] uppercase tracking-wider text-muted">Комната</span>
+              <span id="arena-room-code" class="font-mono text-xs font-bold text-gold tracking-widest">-----</span>
+            </div>
           </div>
         </div>
 
+        <!-- Game-Switch Proposal Banner (Always Visible in Online Match) -->
+        <div id="arena-switch-banner" class="hidden luxury-card rounded-2xl p-3.5 border-gold/60 bg-gold/10"></div>
+
         <!-- Dynamic Game Mount Point -->
         <div id="game-mount" class="w-full"></div>
+
+        <!-- In-Room Real-Time Chat Drawer (Available Across All Online Games) -->
+        <aside id="room-chat-drawer" class="hidden fixed bottom-3 right-3 left-3 sm:left-auto sm:w-96 z-[75] luxury-card rounded-2xl border-gold/45 shadow-2xl flex flex-col max-h-[76dvh] overflow-hidden">
+          <div class="px-4 py-3 bg-obsidian/90 border-b border-gold/20 flex items-center justify-between gap-2 shrink-0">
+            <div class="min-w-0">
+              <div class="flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span>
+                <span id="room-chat-title" class="text-sm font-semibold text-ivory truncate">Чат комнаты</span>
+              </div>
+              <div id="room-chat-sub" class="text-[10px] text-muted truncate">Онлайн-переписка с соперником</div>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button id="chat-propose-game-btn" type="button" title="Предложить сыграть в другую игру" class="outline-gold-btn px-2.5 py-1.5 rounded-lg text-[11px] font-medium">
+                🎲 Игра
+              </button>
+              <button id="btn-close-room-chat" type="button" title="Свернуть чат" class="w-8 h-8 rounded-lg border border-gold/20 text-muted hover:text-ivory flex items-center justify-center text-lg leading-none">
+                &times;
+              </button>
+            </div>
+          </div>
+
+          <div id="chat-switch-inline" class="hidden px-3 py-2.5 bg-gold/10 border-b border-gold/25 shrink-0"></div>
+
+          <div id="room-chat-messages" class="flex-1 overflow-y-auto px-3.5 py-3 space-y-2 min-h-[160px] max-h-[42dvh] sm:max-h-[320px] bg-obsidian/55">
+            <div class="text-xs text-muted text-center py-6">Напишите сопернику — сообщения приходят мгновенно.</div>
+          </div>
+
+          <div class="px-3 pt-2 pb-1 bg-obsidian/80 border-t border-gold/15 flex items-center gap-1.5 overflow-x-auto shrink-0">
+            <button type="button" data-chat-quick="👋 Привет!" class="px-2 py-1 rounded-lg bg-slatecard2 border border-gold/15 text-[11px] text-ivory hover:border-gold/50 shrink-0">👋 Привет!</button>
+            <button type="button" data-chat-quick="🔥" class="px-2 py-1 rounded-lg bg-slatecard2 border border-gold/15 text-[11px] text-ivory hover:border-gold/50 shrink-0">🔥</button>
+            <button type="button" data-chat-quick="😂" class="px-2 py-1 rounded-lg bg-slatecard2 border border-gold/15 text-[11px] text-ivory hover:border-gold/50 shrink-0">😂</button>
+            <button type="button" data-chat-quick="👍 Хороший ход!" class="px-2 py-1 rounded-lg bg-slatecard2 border border-gold/15 text-[11px] text-ivory hover:border-gold/50 shrink-0">👍 Ход!</button>
+            <button type="button" data-chat-quick="❤️" class="px-2 py-1 rounded-lg bg-slatecard2 border border-gold/15 text-[11px] text-ivory hover:border-gold/50 shrink-0">❤️</button>
+            <button type="button" data-chat-quick="GG! Сыграем ещё?" class="px-2 py-1 rounded-lg bg-slatecard2 border border-gold/15 text-[11px] text-ivory hover:border-gold/50 shrink-0">GG!</button>
+          </div>
+
+          <form id="room-chat-form" novalidate class="p-2.5 bg-obsidian/90 flex items-center gap-2 shrink-0">
+            <input id="room-chat-input" type="text" maxlength="240" autocomplete="off" placeholder="Сообщение..." class="luxury-input flex-1 rounded-xl px-3.5 py-2 text-base sm:text-sm" />
+            <button id="room-chat-send" type="submit" class="gold-btn px-3.5 py-2 rounded-xl text-xs uppercase tracking-wider shrink-0">
+              Отпр.
+            </button>
+          </form>
+        </aside>
       </section>
 
     </main>
@@ -1717,6 +1777,15 @@
       dismissedInvites: new Set(),
       joining: false,
       creating: false,
+
+      // Room Chat & Game Switcher
+      roomChatOpen: false,
+      roomChatUnread: 0,
+      roomChatSeenIds: new Set(),
+      roomChatInitialized: false,
+      roomChatLastSendAt: 0,
+      lastSwitchProposalId: null,
+      lastSwitchNoticeId: null,
     };
 
     function clearUserListeners() {
@@ -1739,7 +1808,17 @@
       }
       State.activeRoomCode = null;
       State.activeRoom = null;
+      State.roomChatOpen = false;
+      State.roomChatUnread = 0;
+      State.roomChatSeenIds = new Set();
+      State.roomChatInitialized = false;
+      State.lastSwitchProposalId = null;
+      State.lastSwitchNoticeId = null;
       $('game-mount').innerHTML = '';
+      if ($('room-chat-drawer')) $('room-chat-drawer').classList.add('hidden');
+      if ($('arena-switch-banner')) { $('arena-switch-banner').classList.add('hidden'); $('arena-switch-banner').innerHTML = ''; }
+      if ($('chat-switch-inline')) { $('chat-switch-inline').classList.add('hidden'); $('chat-switch-inline').innerHTML = ''; }
+      if ($('room-chat-badge')) $('room-chat-badge').classList.add('hidden');
     }
 
     /* =====================================================================
@@ -2613,6 +2692,11 @@
           stateJson: JSON.stringify(initialState),
           hostData: '{}',
           guestData: '{}',
+          hostChat: '[]',
+          guestChat: '[]',
+          switchProposal: null,
+          switchSeq: 1,
+          switchNotice: null,
           hostTelemetry: defaultTelemetry(),
           guestTelemetry: defaultTelemetry(),
           createdAt: Date.now(),
@@ -2677,6 +2761,9 @@
     function subscribeToRoom(roomCode) {
       State.activeRoomCode = roomCode;
       let launchedGame = false;
+      let launchedGameType = null;
+      let launchedSwitchSeq = 0;
+      let lastGameSig = '';
 
       State.roomUnsub = DB.listenDoc('rooms', roomCode, (room) => {
         if (!room) {
@@ -2692,11 +2779,17 @@
           if (launchedGame) {
             // Соперник вышел посреди партии: возвращаемся в лобби и ждём нового игрока.
             launchedGame = false;
+            launchedGameType = null;
+            launchedSwitchSeq = 0;
+            lastGameSig = '';
             if (State.activeGameCleanup) {
               try { State.activeGameCleanup(); } catch (_) {}
               State.activeGameCleanup = null;
             }
             State.onRoomUpdate = null;
+            State.roomChatOpen = false;
+            if ($('room-chat-drawer')) $('room-chat-drawer').classList.add('hidden');
+            if ($('arena-switch-banner')) $('arena-switch-banner').classList.add('hidden');
             $('game-mount').innerHTML = '';
             showToast('Соперник покинул комнату — ждём нового игрока', 'info');
           }
@@ -2706,21 +2799,429 @@
           $('lobby-guest-nick').textContent = room.guestNick || 'Ожидаем подключения...';
           switchView('lobby');
         } else {
-          if (!launchedGame) {
+          const curSeq = room.switchSeq || 1;
+          const gameSig = [
+            room.stateJson || '',
+            room.hostData || '',
+            room.guestData || '',
+            room.hostTelemetry || '',
+            room.guestTelemetry || '',
+            room.guestUid || ''
+          ].join('\u0001');
+
+          if (!launchedGame || room.gameType !== launchedGameType || curSeq !== launchedSwitchSeq) {
             launchedGame = true;
+            launchedGameType = room.gameType;
+            launchedSwitchSeq = curSeq;
+            lastGameSig = gameSig;
             launchGameArena({
               gameType: room.gameType,
               mode: 'online',
               room
             });
-          } else if (typeof State.onRoomUpdate === 'function') {
-            State.onRoomUpdate(room);
+          } else if (gameSig !== lastGameSig) {
+            lastGameSig = gameSig;
+            if (typeof State.onRoomUpdate === 'function') {
+              State.onRoomUpdate(room);
+            }
           }
+          syncRoomChatAndSwitchUI(room);
         }
       }, () => {
         showToast('Ошибка синхронизации комнаты', 'error');
       });
     }
+
+    /* =====================================================================
+       11B. IN-ROOM REAL-TIME CHAT & GAME SWITCHER (ALL ONLINE GAMES)
+       ===================================================================== */
+    const SWITCHABLE_GAMES = [
+      { id: 'bricks', icon: '🧱', group: 'duel', desc: 'Физический тетрис + магия' },
+      { id: 'chess', icon: '♟️', group: 'duel', desc: 'Классика, Фишер 960, часы' },
+      { id: 'battleship', icon: '🚢', group: 'duel', desc: 'Флот 10×10 и авто-ореол' },
+      { id: 'connect4', icon: '🟡', group: 'duel', desc: 'Четыре фишки в линию' },
+      { id: 'tictactoe', icon: '❌', group: 'duel', desc: 'Поля 3×3 и 5×5' },
+      { id: 'compat', icon: '💘', group: 'couples', desc: '10 вопросов «А или Б»' },
+      { id: 'deep', icon: '🕯️', group: 'couples', desc: 'Тёплые вопросы друг другу' },
+      { id: 'draw', icon: '🎨', group: 'couples', desc: 'Общий холст и стикеры' },
+    ];
+
+    function parseRoomChatList(raw) {
+      try {
+        const arr = JSON.parse(raw || '[]');
+        return Array.isArray(arr) ? arr : [];
+      } catch (_) {
+        return [];
+      }
+    }
+
+    function getMergedRoomChat(room) {
+      const a = parseRoomChatList(room.hostChat);
+      const b = parseRoomChatList(room.guestChat);
+      return [...a, ...b].sort((x, y) => ((x.ts || 0) - (y.ts || 0)) || String(x.id || '').localeCompare(String(y.id || '')));
+    }
+
+    function formatChatTime(ts) {
+      try {
+        const d = new Date(ts || Date.now());
+        return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+      } catch (_) {
+        return '';
+      }
+    }
+
+    function updateRoomChatBadge() {
+      const badge = $('room-chat-badge');
+      if (!badge) return;
+      if (State.roomChatUnread > 0 && !State.roomChatOpen) {
+        badge.textContent = State.roomChatUnread > 9 ? '9+' : String(State.roomChatUnread);
+        badge.classList.remove('hidden');
+      } else {
+        badge.classList.add('hidden');
+      }
+    }
+
+    function setRoomChatOpen(open) {
+      State.roomChatOpen = !!open;
+      const drawer = $('room-chat-drawer');
+      if (!drawer) return;
+      drawer.classList.toggle('hidden', !State.roomChatOpen);
+      if (State.roomChatOpen) {
+        State.roomChatUnread = 0;
+        updateRoomChatBadge();
+        const box = $('room-chat-messages');
+        if (box) box.scrollTop = box.scrollHeight;
+      }
+    }
+
+    function buildSwitchBannerHtml(prop, isMine, oppNick) {
+      const targetTitle = GAME_META[prop.toGame]?.title || prop.toGame;
+      if (isMine) {
+        return `
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+            <span class="text-ivory">⏳ Вы предложили перейти в <strong class="text-gold">${escapeHtml(targetTitle)}</strong>. Ждём ответа ${escapeHtml(oppNick)}…</span>
+            <button type="button" data-switch-cancel class="outline-gold-btn px-3 py-1.5 rounded-lg text-[11px] shrink-0">Отменить</button>
+          </div>`;
+      }
+      return `
+        <div class="flex flex-wrap items-center justify-between gap-2.5">
+          <div class="text-xs sm:text-sm text-ivory">
+            🎲 <strong>${escapeHtml(prop.fromNick || oppNick)}</strong> предлагает сыграть в <span class="text-gold font-semibold">${escapeHtml(targetTitle)}</span>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button type="button" data-switch-accept class="gold-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold">Перейти</button>
+            <button type="button" data-switch-decline class="outline-gold-btn px-3 py-1.5 rounded-lg text-xs">Отклонить</button>
+          </div>
+        </div>`;
+    }
+
+    function syncRoomChatAndSwitchUI(room) {
+      if (!room || !State.user) return;
+      const meUid = State.user.uid;
+      const isHost = room.hostUid === meUid;
+      const oppNick = isHost ? (room.guestNick || 'Соперник') : (room.hostNick || 'Организатор');
+
+      if ($('room-chat-title')) $('room-chat-title').textContent = `Чат с ${oppNick}`;
+      if ($('room-chat-sub')) $('room-chat-sub').textContent = `Комната ${room.roomCode} • ${GAME_META[room.gameType]?.short || room.gameType}`;
+
+      const msgs = getMergedRoomChat(room);
+      let newlyArrivedFromOpp = [];
+      if (!State.roomChatInitialized) {
+        msgs.forEach((m) => { if (m.id) State.roomChatSeenIds.add(m.id); });
+        State.roomChatInitialized = true;
+      } else {
+        msgs.forEach((m) => {
+          if (m.id && !State.roomChatSeenIds.has(m.id)) {
+            State.roomChatSeenIds.add(m.id);
+            if (m.uid !== meUid) newlyArrivedFromOpp.push(m);
+          }
+        });
+      }
+
+      if (newlyArrivedFromOpp.length > 0) {
+        Sound.invite();
+        if (!State.roomChatOpen) {
+          State.roomChatUnread += newlyArrivedFromOpp.length;
+          const last = newlyArrivedFromOpp[newlyArrivedFromOpp.length - 1];
+          const preview = String(last.text || '').slice(0, 60);
+          showToast(`💬 ${last.nick || oppNick}: ${preview}${String(last.text || '').length > 60 ? '…' : ''}`, 'info');
+        }
+      }
+      updateRoomChatBadge();
+
+      const msgBox = $('room-chat-messages');
+      if (msgBox) {
+        const nearBottom = msgBox.scrollHeight - msgBox.scrollTop - msgBox.clientHeight < 64;
+        if (msgs.length === 0) {
+          msgBox.innerHTML = `<div class="text-xs text-muted text-center py-6">Напишите сопернику — сообщения работают во всех играх комнаты.</div>`;
+        } else {
+          msgBox.innerHTML = msgs.map((m) => {
+            const mine = m.uid === meUid;
+            return `
+              <div class="flex flex-col ${mine ? 'items-end' : 'items-start'}">
+                <div class="max-w-[85%] rounded-2xl px-3 py-2 text-xs sm:text-sm leading-snug break-words ${mine ? 'bg-gold/20 border border-gold/45 text-ivory rounded-br-sm' : 'bg-slatecard2 border border-gold/15 text-ivory rounded-bl-sm'}">
+                  ${!mine ? `<div class="text-[10px] font-semibold text-gold mb-0.5">${escapeHtml(m.nick || oppNick)}</div>` : ''}
+                  <div>${escapeHtml(m.text || '')}</div>
+                  <div class="text-[9px] text-muted mt-0.5 ${mine ? 'text-right' : 'text-left'}">${formatChatTime(m.ts)}</div>
+                </div>
+              </div>`;
+          }).join('');
+        }
+        if (nearBottom || State.roomChatOpen) {
+          msgBox.scrollTop = msgBox.scrollHeight;
+        }
+      }
+
+      if (room.switchNotice && room.switchNotice.id && room.switchNotice.id !== State.lastSwitchNoticeId) {
+        State.lastSwitchNoticeId = room.switchNotice.id;
+        if (!room.switchNotice.forUid || room.switchNotice.forUid === meUid) {
+          showToast(room.switchNotice.text, 'gold');
+        }
+      }
+
+      const prop = room.switchProposal;
+      const validProp = prop && prop.status === 'pending' && GAME_META[prop.toGame] && !GAME_META[prop.toGame].solo;
+      const banner = $('arena-switch-banner');
+      const inlineBanner = $('chat-switch-inline');
+
+      if (validProp) {
+        const isMine = prop.fromUid === meUid;
+        if (!isMine && prop.id && prop.id !== State.lastSwitchProposalId) {
+          State.lastSwitchProposalId = prop.id;
+          Sound.invite();
+          showToast(`🎲 ${prop.fromNick || oppNick} предлагает игру «${GAME_META[prop.toGame].title}»`, 'gold');
+        }
+        const htmlBanner = buildSwitchBannerHtml(prop, isMine, oppNick);
+        if (banner) { banner.innerHTML = htmlBanner; banner.classList.remove('hidden'); }
+        if (inlineBanner) { inlineBanner.innerHTML = htmlBanner; inlineBanner.classList.remove('hidden'); }
+      } else {
+        if (banner) { banner.classList.add('hidden'); banner.innerHTML = ''; }
+        if (inlineBanner) { inlineBanner.classList.add('hidden'); inlineBanner.innerHTML = ''; }
+      }
+    }
+
+    async function sendRoomChatMessage(rawText) {
+      if (!State.user || !State.activeRoomCode || !State.activeRoom) return;
+      const text = String(rawText || '').trim().slice(0, 240);
+      if (!text) return;
+      const now = Date.now();
+      if (now - State.roomChatLastSendAt < 350) return;
+      State.roomChatLastSendAt = now;
+
+      const isHost = State.activeRoom.hostUid === State.user.uid;
+      const field = isHost ? 'hostChat' : 'guestChat';
+      const curList = parseRoomChatList(State.activeRoom[field]);
+      const msg = {
+        id: `${now}_${generateCode(4)}`,
+        uid: State.user.uid,
+        nick: State.user.nickname,
+        text,
+        ts: now
+      };
+      const nextList = [...curList, msg].slice(-60);
+      const serialized = JSON.stringify(nextList);
+
+      State.roomChatSeenIds.add(msg.id);
+      State.activeRoom[field] = serialized;
+      Sound.click();
+      syncRoomChatAndSwitchUI(State.activeRoom);
+
+      try {
+        await DB.updateDocData('rooms', State.activeRoomCode, {
+          [field]: serialized,
+          updatedAt: now
+        });
+      } catch (err) {
+        console.error('sendRoomChatMessage error:', err);
+        showToast('Не удалось отправить сообщение', 'error');
+      }
+    }
+
+    function openSwitchGameModal() {
+      if (!State.user || !State.activeRoomCode || !State.activeRoom) return;
+      const curGame = State.activeRoom.gameType;
+      const renderGroup = (groupId, heading) => {
+        const items = SWITCHABLE_GAMES.filter((g) => g.group === groupId);
+        return `
+          <div class="space-y-2">
+            <div class="text-[11px] uppercase tracking-[0.18em] text-gold font-semibold">${heading}</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              ${items.map((g) => {
+                const isCur = g.id === curGame;
+                return `
+                  <button type="button" data-propose-pick="${g.id}" class="outline-gold-btn w-full text-left px-3.5 py-2.5 rounded-xl flex items-center gap-3 hover:bg-gold/15 ${isCur ? 'border-gold/60 bg-gold/10' : ''}">
+                    <span class="text-xl shrink-0">${g.icon}</span>
+                    <div class="min-w-0 flex-1">
+                      <div class="text-xs sm:text-sm font-semibold text-ivory truncate">${escapeHtml(GAME_META[g.id].title)}</div>
+                      <div class="text-[10px] text-muted truncate">${isCur ? 'Текущая (начать заново)' : escapeHtml(g.desc)}</div>
+                    </div>
+                  </button>`;
+              }).join('')}
+            </div>
+          </div>`;
+      };
+
+      openModal(`
+        <div class="space-y-4">
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <h3 class="font-serif text-2xl font-bold text-ivory">Предложить другую игру</h3>
+              <p class="text-xs text-muted mt-0.5">Если соперник согласится, вы оба сразу перейдёте в выбранную игру в этой же комнате (чат сохранится).</p>
+            </div>
+            <button id="m-sw-close" type="button" class="text-muted hover:text-ivory text-2xl leading-none">&times;</button>
+          </div>
+          ${renderGroup('duel', 'Дуэли')}
+          ${renderGroup('couples', 'Для двоих')}
+        </div>
+      `, { wide: true });
+
+      $('m-sw-close').onclick = closeModal;
+      document.querySelectorAll('[data-propose-pick]').forEach((b) => {
+        b.onclick = async () => {
+          const target = b.dataset.proposePick;
+          closeModal();
+          await proposeGameSwitch(target);
+        };
+      });
+    }
+
+    async function proposeGameSwitch(targetGame) {
+      if (!State.user || !State.activeRoomCode || !State.activeRoom) return;
+      if (!GAME_META[targetGame] || GAME_META[targetGame].solo) return;
+      Sound.click();
+      const proposal = {
+        id: Date.now(),
+        fromUid: State.user.uid,
+        fromNick: State.user.nickname,
+        toGame: targetGame,
+        status: 'pending',
+        createdAt: Date.now()
+      };
+      try {
+        await DB.updateDocData('rooms', State.activeRoomCode, {
+          switchProposal: proposal,
+          updatedAt: Date.now()
+        });
+        showToast(`Предложение перейти в «${GAME_META[targetGame].title}» отправлено`, 'gold');
+      } catch (err) {
+        console.error('proposeGameSwitch error:', err);
+        showToast('Не удалось отправить предложение', 'error');
+      }
+    }
+
+    async function cancelGameSwitch() {
+      if (!State.user || !State.activeRoomCode || !State.activeRoom) return;
+      const prop = State.activeRoom.switchProposal;
+      if (!prop || prop.fromUid !== State.user.uid) return;
+      Sound.click();
+      try {
+        await DB.updateDocData('rooms', State.activeRoomCode, {
+          switchProposal: null,
+          updatedAt: Date.now()
+        });
+      } catch (err) {
+        console.error('cancelGameSwitch error:', err);
+      }
+    }
+
+    async function respondGameSwitch(accept) {
+      if (!State.user || !State.activeRoomCode || !State.activeRoom) return;
+      const prop = State.activeRoom.switchProposal;
+      if (!prop || prop.status !== 'pending' || prop.fromUid === State.user.uid) return;
+      const targetGame = prop.toGame;
+      if (!GAME_META[targetGame] || GAME_META[targetGame].solo) return;
+
+      Sound.click();
+      try {
+        if (!accept) {
+          await DB.updateDocData('rooms', State.activeRoomCode, {
+            switchProposal: null,
+            switchNotice: {
+              id: Date.now(),
+              forUid: prop.fromUid,
+              text: `${State.user.nickname} отклонил(а) переход в «${GAME_META[targetGame].title}»`
+            },
+            updatedAt: Date.now()
+          });
+          showToast('Предложение отклонено', 'info');
+          return;
+        }
+
+        await DB.transact('rooms', State.activeRoomCode, (cur) => {
+          if (!cur || !cur.switchProposal || cur.switchProposal.status !== 'pending') return { result: false };
+          const toGame = cur.switchProposal.toGame;
+          if (!GAME_META[toGame] || GAME_META[toGame].solo) return { result: false };
+          return {
+            write: {
+              gameType: toGame,
+              stateJson: JSON.stringify(buildInitialGameState(toGame)),
+              hostData: '{}',
+              guestData: '{}',
+              hostTelemetry: defaultTelemetry(),
+              guestTelemetry: defaultTelemetry(),
+              switchProposal: null,
+              switchSeq: (cur.switchSeq || 1) + 1,
+              switchNotice: {
+                id: Date.now(),
+                forUid: null,
+                text: `Переходим в «${GAME_META[toGame].title}»!`
+              },
+              updatedAt: Date.now()
+            },
+            result: true
+          };
+        });
+        Sound.win();
+      } catch (err) {
+        console.error('respondGameSwitch error:', err);
+        showToast('Не удалось сменить игру. Проверьте соединение.', 'error');
+      }
+    }
+
+    // Chat & Game Switcher Event Listeners
+    $('btn-toggle-room-chat').addEventListener('click', () => {
+      Sound.click();
+      setRoomChatOpen(!State.roomChatOpen);
+    });
+    $('btn-close-room-chat').addEventListener('click', () => {
+      Sound.click();
+      setRoomChatOpen(false);
+    });
+    $('btn-propose-game').addEventListener('click', () => {
+      Sound.click();
+      openSwitchGameModal();
+    });
+    $('chat-propose-game-btn').addEventListener('click', () => {
+      Sound.click();
+      openSwitchGameModal();
+    });
+    $('room-chat-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const inp = $('room-chat-input');
+      const val = inp.value;
+      if (!val.trim()) return;
+      inp.value = '';
+      await sendRoomChatMessage(val);
+    });
+    document.addEventListener('click', async (e) => {
+      const quick = e.target.closest('[data-chat-quick]');
+      if (quick) {
+        await sendRoomChatMessage(quick.dataset.chatQuick);
+        return;
+      }
+      if (e.target.closest('[data-switch-accept]')) {
+        await respondGameSwitch(true);
+        return;
+      }
+      if (e.target.closest('[data-switch-decline]')) {
+        await respondGameSwitch(false);
+        return;
+      }
+      if (e.target.closest('[data-switch-cancel]')) {
+        await cancelGameSwitch();
+        return;
+      }
+    });
 
     async function expireInvitesForRoom(code) {
       const stale = State.invites.filter((i) => i.roomCode === code && i.status === 'pending');
@@ -2747,6 +3248,9 @@
             stateJson: JSON.stringify(buildInitialGameState(room.gameType)),
             hostData: '{}',
             guestData: '{}',
+            guestChat: '[]',
+            switchProposal: null,
+            switchNotice: null,
             hostTelemetry: defaultTelemetry(),
             guestTelemetry: defaultTelemetry(),
             updatedAt: Date.now()
@@ -2883,13 +3387,25 @@
           : 'Одиночная партия против ИИ'));
 
       const badge = $('arena-room-badge');
+      const roomActions = $('arena-room-actions');
       if (isOnline) {
         badge.classList.remove('hidden');
         badge.classList.add('flex');
         $('arena-room-code').textContent = room.roomCode;
+        if (roomActions) {
+          roomActions.classList.remove('hidden');
+          roomActions.classList.add('flex');
+        }
+        syncRoomChatAndSwitchUI(room);
       } else {
         badge.classList.add('hidden');
         badge.classList.remove('flex');
+        if (roomActions) {
+          roomActions.classList.add('hidden');
+          roomActions.classList.remove('flex');
+        }
+        setRoomChatOpen(false);
+        if ($('arena-switch-banner')) $('arena-switch-banner').classList.add('hidden');
       }
 
       const mount = $('game-mount');
