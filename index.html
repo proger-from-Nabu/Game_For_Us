@@ -384,17 +384,22 @@
           <div class="relative flex justify-center text-xs"><span class="px-3 bg-slatecard text-muted uppercase tracking-widest">или</span></div>
         </div>
 
-        <button id="btn-guest-login" type="button" class="outline-gold-btn w-full py-3 rounded-xl text-sm font-medium flex items-center justify-center gap-2">
-          <svg class="w-4 h-4 text-gold" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
-          </svg>
-          Быстрый вход (Гость)
-        </button>
+        <div class="space-y-2.5">
+          <button id="btn-guest-login" type="button" class="outline-gold-btn w-full py-3 rounded-xl text-sm font-medium flex items-center justify-center gap-2">
+            <svg class="w-4 h-4 text-gold" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+            </svg>
+            Войти как гость (онлайн)
+          </button>
+
+          <button id="btn-offline-login" type="button" class="w-full py-2.5 rounded-xl text-xs font-medium text-muted hover:text-ivory bg-obsidian/60 border border-gold/15 hover:border-gold/35 transition-colors">
+            Играть оффлайн (без интернета)
+          </button>
+        </div>
 
         <p id="auth-storage-status" class="text-[11px] text-muted text-center mt-5 leading-relaxed">
           Подключение к серверу Дуэльного Клуба...
         </p>
-        <button type="button" data-open-firebase-setup class="outline-gold-btn px-3 py-2 rounded-lg text-xs w-full mt-3">Подключить онлайн (Firebase)</button>
       </div>
     </div>
   </section>
@@ -962,8 +967,8 @@
   <script defer src="battleship.js"></script>
   <script defer src="knowledge.js"></script>
   <script type="module">
-    let initializeApp, getAuth, signInAnonymously, signInWithCustomToken, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut;
-    let getFirestore, doc, getDoc, setDoc, updateDoc, deleteDoc, collection, onSnapshot, getDocs, runTransaction;
+    let initializeApp, getAuth, signInAnonymously, signInWithCustomToken, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged;
+    let getFirestore, doc, getDoc, setDoc, updateDoc, deleteDoc, collection, onSnapshot, getDocs, runTransaction, query, where;
     async function ensureFirebaseSdk() {
       if (initializeApp) return;
       const appMod = await import("https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js");
@@ -976,6 +981,7 @@
       createUserWithEmailAndPassword = authMod.createUserWithEmailAndPassword;
       signInWithEmailAndPassword = authMod.signInWithEmailAndPassword;
       signOut = authMod.signOut;
+      onAuthStateChanged = authMod.onAuthStateChanged;
       getFirestore = fsMod.getFirestore;
       doc = fsMod.doc;
       getDoc = fsMod.getDoc;
@@ -986,6 +992,8 @@
       onSnapshot = fsMod.onSnapshot;
       getDocs = fsMod.getDocs;
       runTransaction = fsMod.runTransaction;
+      query = fsMod.query;
+      where = fsMod.where;
     }
 
     /* =====================================================================
@@ -1260,23 +1268,14 @@
        ===================================================================== */
     // Вставьте сюда ваш объект firebaseConfig из Firebase Console, чтобы онлайн работал сразу у всех друзей:
     const FIREBASE_CONFIG = {
-
-  apiKey: "AIzaSyASZ9pTwUVbh4a9768IpFEsqvV01xVIlWA",
-
-  authDomain: "gameforus-e53bc.firebaseapp.com",
-
-  projectId: "gameforus-e53bc",
-
-  storageBucket: "gameforus-e53bc.firebasestorage.app",
-
-  messagingSenderId: "861280199330",
-
-  appId: "1:861280199330:web:e8587351404c860dceedfb",
-
-  measurementId: "G-E0E4LTS2JD"
-
-};
-
+      apiKey: "AIzaSyASZ9pTwUVbh4a9768IpFEsqvV01xVIlWA",
+      authDomain: "gameforus-e53bc.firebaseapp.com",
+      projectId: "gameforus-e53bc",
+      storageBucket: "gameforus-e53bc.firebasestorage.app",
+      messagingSenderId: "861280199330",
+      appId: "1:861280199330:web:e8587351404c860dceedfb",
+      measurementId: "G-E0E4LTS2JD"
+    };
     const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
     let firebaseConfig = FIREBASE_CONFIG;
     try {
@@ -1473,6 +1472,37 @@
           }
         );
       },
+      listenUserScoped(colName, uid, onData, onErr) {
+        if (useMockDb) {
+          return this.listenCollection(colName, onData, onErr);
+        }
+        if (!fbAuth.currentUser || !uid) return () => {};
+        const fromMap = new Map();
+        const toMap = new Map();
+        const emit = () => {
+          const merged = new Map([...fromMap, ...toMap]);
+          onData(Array.from(merged.values()));
+        };
+        const qFrom = query(this.colPath(colName), where('fromUid', '==', uid));
+        const qTo = query(this.colPath(colName), where('toUid', '==', uid));
+        const uFrom = onSnapshot(qFrom, (snap) => {
+          fromMap.clear();
+          snap.docs.forEach((d) => fromMap.set(d.id, { id: d.id, ...d.data() }));
+          emit();
+        }, (err) => {
+          console.error(`Firestore scoped snapshot error [${colName}:from]:`, err);
+          if (onErr) onErr(err);
+        });
+        const uTo = onSnapshot(qTo, (snap) => {
+          toMap.clear();
+          snap.docs.forEach((d) => toMap.set(d.id, { id: d.id, ...d.data() }));
+          emit();
+        }, (err) => {
+          console.error(`Firestore scoped snapshot error [${colName}:to]:`, err);
+          if (onErr) onErr(err);
+        });
+        return () => { uFrom(); uTo(); };
+      },
       listenDoc(colName, docId, onData, onErr) {
         if (useMockDb) {
           const key = `${colName}/${docId}`;
@@ -1556,11 +1586,12 @@
       document.querySelectorAll('[data-local-banner]').forEach((el) => el.classList.toggle('hidden', !useMockDb));
     }
 
+    let manualAuthInProgress = false;
     async function initBackend() {
       const statusEl = $('auth-storage-status');
       if (!firebaseConfig) {
         enableLocalMode();
-        statusEl.textContent = 'Локальный режим: друзья и комнаты работают между вкладками этого браузера. Для игры с друзьями на других устройствах нажмите «Подключить онлайн» ниже.';
+        statusEl.textContent = 'Оффлайн-режим готов. Для онлайн-дуэлей настройте Firebase.';
         return;
       }
       try {
@@ -1569,27 +1600,30 @@
         fbAuth = getAuth(fbApp);
         fbDb = getFirestore(fbApp);
 
-        // RULE 3: Authenticate FIRST (custom token priority, then anonymous fallback)
         if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
           await signInWithCustomToken(fbAuth, __initial_auth_token);
-        } else {
-          await signInAnonymously(fbAuth);
         }
 
-        statusEl.textContent = 'Синхронизация с Дуэльным Клубом активна • Реальное время';
+        statusEl.textContent = 'Онлайн-сервер Дуэльного Клуба подключён • Реальное время';
 
-        // Pre-fill existing nickname if this authenticated user already created a profile
-        if (fbAuth.currentUser) {
-          const existing = await DB.getDocData('users', fbAuth.currentUser.uid);
-          if (existing && existing.nickname) {
-            $('auth-nickname').value = existing.nickname;
-            if (existing.email) $('auth-email').value = existing.email;
+        // Автовход: если пользователь уже авторизовывался ранее, сразу открываем клуб
+        onAuthStateChanged(fbAuth, async (fbUser) => {
+          if (!fbUser || manualAuthInProgress || State.user || useMockDb) return;
+          try {
+            const existing = await DB.getDocData('users', fbUser.uid);
+            if (existing && existing.nickname) {
+              State.user = { ...existing, uid: fbUser.uid };
+              enterAppShell();
+              refreshLocalBanners();
+            }
+          } catch (e) {
+            console.warn('Auto-login profile load skipped:', e);
           }
-        }
+        });
       } catch (err) {
         console.warn('Firebase init error, falling back to local mode:', err);
         enableLocalMode();
-        statusEl.textContent = 'Не удалось подключиться к Firebase (' + ((err && (err.code || err.message)) || 'ошибка') + '). Работает локальный режим — проверьте настройки через «Подключить онлайн».';
+        statusEl.textContent = 'Нет связи с сервером Firebase — доступен оффлайн-режим.';
       }
     }
 
@@ -1663,54 +1697,54 @@
       box.classList.remove('hidden');
     }
 
+    function mapAuthError(err) {
+      const code = err && err.code;
+      if (code === 'auth/invalid-credential' || code === 'auth/wrong-password' || code === 'auth/user-not-found') {
+        return 'Неверный email или пароль.';
+      }
+      if (code === 'auth/email-already-in-use') {
+        return 'Этот email уже зарегистрирован. Перейдите во вкладку «Вход».';
+      }
+      if (code === 'auth/invalid-email') {
+        return 'Некорректный формат электронной почты.';
+      }
+      if (code === 'auth/weak-password') {
+        return 'Пароль слишком простой (минимум 6 символов).';
+      }
+      if (code === 'auth/too-many-requests') {
+        return 'Слишком много попыток входа. Подождите немного и попробуйте снова.';
+      }
+      if (code === 'auth/operation-not-allowed') {
+        return 'Вход по Email/Password не включён в Firebase Console (Authentication → Sign-in method).';
+      }
+      if (code === 'auth/network-request-failed') {
+        return 'Нет соединения с интернетом. Вы можете нажать «Играть оффлайн».';
+      }
+      return 'Не удалось выполнить вход. Проверьте данные и соединение.';
+    }
+
     async function ensureAuthenticatedUid(email = '', password = '', mode = 'guest') {
-      if (useMockDb) {
-        // Один и тот же e-mail всегда даёт один и тот же профиль; гость хранит свой id в браузере
-        if (email) {
-          let h = 5381; const e = email.trim().toLowerCase();
-          for (let i = 0; i < e.length; i++) h = ((h << 5) + h + e.charCodeAt(i)) >>> 0;
-          return 'local-' + h.toString(36);
-        }
+      if (mode === 'offline' || useMockDb) {
+        enableLocalMode();
         try {
           let g = localStorage.getItem('dv_guest_uid');
           if (!g) { g = 'local-g' + generateCode(8); localStorage.setItem('dv_guest_uid', g); }
           return g;
         } catch (_) { return 'local-g' + generateCode(8); }
       }
-      // If a custom token is active in the environment, keep that authorized session so Firestore rules always pass
+
+      if (!fbAuth) throw { code: 'auth/network-request-failed' };
       const hasCustomToken = typeof __initial_auth_token !== 'undefined' && !!__initial_auth_token;
 
-      if (!hasCustomToken && mode !== 'guest' && email && password) {
-        try {
-          if (mode === 'register') {
-            const cred = await createUserWithEmailAndPassword(fbAuth, email, password);
-            return cred.user.uid;
-          } else {
-            const cred = await signInWithEmailAndPassword(fbAuth, email, password);
-            return cred.user.uid;
-          }
-        } catch (err) {
-          // Graceful fallback if Email/Password provider is restricted or disabled in sandbox
-          const fallbackCodes = [
-            'auth/operation-not-allowed',
-            'auth/admin-restricted-operation',
-            'auth/configuration-not-found',
-            'auth/invalid-credential'
-          ];
-          if (err.code === 'auth/email-already-in-use' && mode === 'register') {
-            try {
-              const cred = await signInWithEmailAndPassword(fbAuth, email, password);
-              return cred.user.uid;
-            } catch (_) {
-              // Fall through to current anonymous user if password differs in sandbox demo
-            }
-          }
-          if (!fallbackCodes.includes(err.code) && err.code !== 'auth/email-already-in-use') {
-            console.warn('Auth fallback triggered for code:', err.code);
-          }
-        }
+      if (mode === 'register') {
+        const cred = await createUserWithEmailAndPassword(fbAuth, email, password);
+        return cred.user.uid;
       }
-
+      if (mode === 'login') {
+        const cred = await signInWithEmailAndPassword(fbAuth, email, password);
+        return cred.user.uid;
+      }
+      // Online Guest (Anonymous Auth)
       if (!fbAuth.currentUser) {
         if (hasCustomToken) {
           await signInWithCustomToken(fbAuth, __initial_auth_token);
@@ -1724,39 +1758,29 @@
     async function completeSignIn({ nickname, email, mode, password }) {
       const btn = $('auth-submit-btn');
       const guestBtn = $('btn-guest-login');
+      const offBtn = $('btn-offline-login');
       btn.disabled = true;
       guestBtn.disabled = true;
+      if (offBtn) offBtn.disabled = true;
       $('auth-error').classList.add('hidden');
+      manualAuthInProgress = true;
 
       try {
+        if (mode !== 'offline' && fbAuth) useMockDb = false;
         const uid = await ensureAuthenticatedUid(email, password, mode);
         let profile = await DB.getDocData('users', uid);
 
-        if (mode === 'login' && !profile) {
-          // Check if a profile with this email exists in users collection
-          const all = await DB.getAll('users');
-          const byEmail = all.find((u) => u.email && email && u.email.toLowerCase() === email.toLowerCase());
-          const derivedNick = byEmail?.nickname || (email ? email.split('@')[0].slice(0, 18) : `Игрок_${generateCode(3)}`);
+        if (!profile) {
+          const derivedNick = (nickname || '').trim() || (email ? email.split('@')[0].slice(0, 18) : `Гость_${generateCode(3)}`);
           profile = {
             uid,
-            nickname: derivedNick,
-            email: email || '',
-            friendCode: byEmail?.friendCode || await makeUniqueFriendCode(),
-            updatedAt: Date.now()
-          };
-          await DB.setDocData('users', uid, profile);
-        } else if (!profile) {
-          const cleanNick = ((nickname || '').trim() || `Гость_${generateCode(3)}`).slice(0, 20);
-          profile = {
-            uid,
-            nickname: cleanNick,
+            nickname: derivedNick.slice(0, 20),
             email: email || '',
             friendCode: await makeUniqueFriendCode(),
             updatedAt: Date.now()
           };
           await DB.setDocData('users', uid, profile);
         } else {
-          // Update nickname if explicitly entered on registration
           const updatedNick = (mode === 'register' && nickname && nickname.trim())
             ? nickname.trim().slice(0, 20)
             : profile.nickname;
@@ -1774,13 +1798,17 @@
         State.user = profile;
         enterAppShell();
         refreshLocalBanners();
-        showToast(`Добро пожаловать в клуб, ${profile.nickname}!`, 'gold');
+        showToast(mode === 'offline'
+          ? `Оффлайн-режим: добро пожаловать, ${profile.nickname}!`
+          : `Добро пожаловать в клуб, ${profile.nickname}!`, 'gold');
       } catch (err) {
         console.error(err);
-        showAuthError('Не удалось выполнить вход. Проверьте подключение и попробуйте снова.');
+        showAuthError(mapAuthError(err));
       } finally {
+        manualAuthInProgress = false;
         btn.disabled = false;
         guestBtn.disabled = false;
+        if (offBtn) offBtn.disabled = false;
       }
     }
 
@@ -1814,6 +1842,13 @@
       await completeSignIn({ nickname: randNick, email: '', password: '', mode: 'guest' });
     });
 
+    $('btn-offline-login').addEventListener('click', async () => {
+      Sound.click();
+      const nickInput = $('auth-nickname').value.trim();
+      const randNick = nickInput || `Игрок_${generateCode(2)}`;
+      await completeSignIn({ nickname: randNick, email: '', password: '', mode: 'offline' });
+    });
+
     function enterAppShell() {
       $('auth-screen').classList.add('hidden');
       $('app-shell').classList.remove('hidden');
@@ -1836,6 +1871,10 @@
       clearRoomAndGame();
       clearUserListeners();
       State.user = null;
+      if (!useMockDb && fbAuth && fbAuth.currentUser) {
+        try { await signOut(fbAuth); } catch (_) {}
+      }
+      if (fbAuth) useMockDb = false;
       $('live-invite-banner').classList.add('hidden');
       $('app-shell').classList.add('hidden');
       $('auth-screen').classList.remove('hidden');
@@ -1965,14 +2004,14 @@
         renderFriendsUI();
       });
 
-      // Friend requests (filtered in memory per RULE 2)
-      const u2 = DB.listenCollection('friendRequests', (reqs) => {
+      // Friend requests (scoped by participant uid to satisfy strict Firestore Rules)
+      const u2 = DB.listenUserScoped('friendRequests', State.user.uid, (reqs) => {
         State.friendRequests = reqs;
         renderFriendsUI();
       });
 
-      // Game invites (filtered in memory per RULE 2)
-      const u3 = DB.listenCollection('invites', (invs) => {
+      // Game invites (scoped by participant uid to satisfy strict Firestore Rules)
+      const u3 = DB.listenUserScoped('invites', State.user.uid, (invs) => {
         State.invites = invs;
         renderInvitesUI();
       });
