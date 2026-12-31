@@ -51,6 +51,9 @@
       --gold-dark: #B8942E;
       --ivory: #F3EFE6;
     }
+    dialog.dv-dialog:not([open]) {
+      display: none !important;
+    }
     dialog.dv-dialog {
       padding: 0;
       border: none;
@@ -59,6 +62,25 @@
       max-width: min(92vw, 28rem);
       width: 100%;
       overflow: visible;
+    }
+    dialog.dv-dialog.dv-fallback-open {
+      display: flex !important;
+      position: fixed;
+      inset: 0;
+      z-index: 95;
+      max-width: none;
+      width: 100%;
+      height: 100%;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      background: rgba(5, 4, 10, 0.78);
+    }
+    dialog.dv-dialog.dv-fallback-open > #modal-box {
+      max-width: min(92vw, 28rem);
+    }
+    dialog.dv-dialog.dv-dialog-wide.dv-fallback-open > #modal-box {
+      max-width: min(94vw, 42rem);
     }
     dialog.dv-dialog.dv-dialog-wide {
       max-width: min(94vw, 42rem);
@@ -79,7 +101,7 @@
       box-sizing: border-box;
       -webkit-tap-highlight-color: transparent;
     }
-    button, [role="button"] { cursor: pointer; }
+    button, [role="button"], a { cursor: pointer; touch-action: manipulation; }
     button:disabled { cursor: not-allowed; }
 
     html, body {
@@ -119,10 +141,12 @@
       box-shadow: 0 18px 40px -18px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(243, 239, 230, 0.04);
       transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
     }
-    .luxury-card-hover:hover {
-      border-color: rgba(212, 175, 55, 0.45);
-      box-shadow: 0 22px 46px -14px rgba(0, 0, 0, 0.85), 0 0 24px -8px rgba(212, 175, 55, 0.16);
-      transform: translateY(-2px);
+    @media (hover: hover) {
+      .luxury-card-hover:hover {
+        border-color: rgba(212, 175, 55, 0.45);
+        box-shadow: 0 22px 46px -14px rgba(0, 0, 0, 0.85), 0 0 24px -8px rgba(212, 175, 55, 0.16);
+        transform: translateY(-2px);
+      }
     }
 
     .gold-btn {
@@ -132,10 +156,12 @@
       box-shadow: 0 6px 20px -6px rgba(212, 175, 55, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.35);
       transition: all 0.2s ease;
     }
-    .gold-btn:hover:not(:disabled) {
-      filter: brightness(1.08);
-      transform: translateY(-1px);
-      box-shadow: 0 10px 24px -6px rgba(212, 175, 55, 0.55);
+    @media (hover: hover) {
+      .gold-btn:hover:not(:disabled) {
+        filter: brightness(1.08);
+        transform: translateY(-1px);
+        box-shadow: 0 10px 24px -6px rgba(212, 175, 55, 0.55);
+      }
     }
     .gold-btn:active:not(:disabled) {
       transform: translateY(0px) scale(0.98);
@@ -151,9 +177,11 @@
       color: #F3EFE6;
       transition: all 0.2s ease;
     }
-    .outline-gold-btn:hover:not(:disabled) {
-      background: rgba(212, 175, 55, 0.15);
-      border-color: rgba(212, 175, 55, 0.65);
+    @media (hover: hover) {
+      .outline-gold-btn:hover:not(:disabled) {
+        background: rgba(212, 175, 55, 0.15);
+        border-color: rgba(212, 175, 55, 0.65);
+      }
     }
     .outline-gold-btn:active:not(:disabled) {
       transform: scale(0.98);
@@ -348,15 +376,15 @@
       <div class="luxury-card rounded-2xl p-6 sm:p-8">
         <!-- Auth Mode Switcher -->
         <div class="grid grid-cols-2 gap-1 p-1 rounded-xl bg-obsidian/80 border border-gold/15 mb-6">
-          <button id="auth-tab-register" class="py-2.5 rounded-lg text-sm font-medium transition-all bg-gold text-obsidian">
+          <button id="auth-tab-register" type="button" class="py-2.5 rounded-lg text-sm font-medium transition-all bg-gold text-obsidian">
             Регистрация
           </button>
-          <button id="auth-tab-login" class="py-2.5 rounded-lg text-sm font-medium transition-all text-muted hover:text-ivory">
+          <button id="auth-tab-login" type="button" class="py-2.5 rounded-lg text-sm font-medium transition-all text-muted hover:text-ivory">
             Вход
           </button>
         </div>
 
-        <form id="auth-form" class="space-y-4">
+        <form id="auth-form" novalidate class="space-y-4">
           <div id="auth-nickname-wrap">
             <label class="block text-xs uppercase tracking-wider text-muted mb-1.5">Никнейм в клубе</label>
             <input id="auth-nickname" type="text" maxlength="20" autocomplete="username" placeholder="Например, Архитектор" class="luxury-input w-full rounded-xl px-4 py-3 text-sm" />
@@ -816,7 +844,7 @@
             <!-- Search & Add Friend -->
             <div class="luxury-card rounded-2xl p-6 space-y-4">
               <h3 class="font-serif text-xl font-bold text-ivory">Найти и добавить друга</h3>
-              <form id="friend-search-form" class="space-y-3">
+              <form id="friend-search-form" novalidate class="space-y-3">
                 <input id="friend-search-input" type="text" placeholder="Никнейм или код (#K7M2)" class="luxury-input w-full rounded-xl px-4 py-3 text-sm" />
                 <button type="submit" class="gold-btn w-full py-2.5 rounded-xl text-xs uppercase tracking-wider">
                   Найти игрока
@@ -968,12 +996,14 @@
   <script defer src="knowledge.js"></script>
   <script type="module">
     let initializeApp, getAuth, signInAnonymously, signInWithCustomToken, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged;
-    let getFirestore, doc, getDoc, setDoc, updateDoc, deleteDoc, collection, onSnapshot, getDocs, runTransaction, query, where;
+    let getFirestore, initializeFirestore, doc, getDoc, setDoc, updateDoc, deleteDoc, collection, onSnapshot, getDocs, runTransaction, query, where;
     async function ensureFirebaseSdk() {
       if (initializeApp) return;
-      const appMod = await import("https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js");
-      const authMod = await import("https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js");
-      const fsMod = await import("https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js");
+      const [appMod, authMod, fsMod] = await Promise.all([
+        import("https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js"),
+        import("https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js"),
+        import("https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js")
+      ]);
       initializeApp = appMod.initializeApp;
       getAuth = authMod.getAuth;
       signInAnonymously = authMod.signInAnonymously;
@@ -983,6 +1013,7 @@
       signOut = authMod.signOut;
       onAuthStateChanged = authMod.onAuthStateChanged;
       getFirestore = fsMod.getFirestore;
+      initializeFirestore = fsMod.initializeFirestore;
       doc = fsMod.doc;
       getDoc = fsMod.getDoc;
       setDoc = fsMod.setDoc;
@@ -1234,11 +1265,20 @@
     function openModal(htmlContent, opts = {}) {
       appDialog.classList.toggle('dv-dialog-wide', !!opts.wide);
       $('modal-box').innerHTML = htmlContent;
-      if (!appDialog.open) appDialog.showModal();
+      if (typeof appDialog.showModal === 'function') {
+        if (!appDialog.open) appDialog.showModal();
+      } else {
+        appDialog.setAttribute('open', '');
+        appDialog.classList.add('dv-fallback-open');
+      }
     }
     function closeModal() {
-      if (appDialog.open) appDialog.close();
-      appDialog.classList.remove('dv-dialog-wide');
+      if (typeof appDialog.close === 'function') {
+        if (appDialog.open) appDialog.close();
+      } else {
+        appDialog.removeAttribute('open');
+      }
+      appDialog.classList.remove('dv-dialog-wide', 'dv-fallback-open');
       $('modal-box').innerHTML = '';
     }
     appDialog.addEventListener('click', (e) => {
@@ -1434,13 +1474,26 @@
             return out.result;
           });
         } catch (err) {
-          // Если транзакции запрещены правилами/сетью — обычное чтение + запись, чтобы функция не «молчала»
+          // Если транзакция/чтение несуществующего документа отклонены правилами (resource == null) — пробуем безопасный фолбэк
           console.warn('transact fallback to get+set:', err && err.code);
-          const snap = await getDoc(ref);
-          const cur = snap.exists() ? snap.data() : null;
+          let cur = null;
+          let readDenied = false;
+          try {
+            const snap = await getDoc(ref);
+            cur = snap.exists() ? snap.data() : null;
+          } catch (readErr) {
+            if (readErr && readErr.code === 'permission-denied') {
+              readDenied = true;
+            } else {
+              throw readErr;
+            }
+          }
           const out = fn(cur) || {};
           if (out.write) {
-            if (cur) await updateDoc(ref, out.write); else await setDoc(ref, out.write);
+            if (cur) await updateDoc(ref, out.write);
+            else await setDoc(ref, out.write);
+          } else if (readDenied) {
+            throw err;
           }
           return out.result;
         }
@@ -1587,7 +1640,16 @@
     }
 
     let manualAuthInProgress = false;
+    let backendReadyPromise = null;
+    function withTimeout(promise, ms = 14000, label = 'Превышено время ожидания сервера') {
+      return Promise.race([
+        promise,
+        new Promise((_, reject) => setTimeout(() => reject({ code: 'auth/network-request-failed', message: label }), ms))
+      ]);
+    }
     async function initBackend() {
+      if (backendReadyPromise) return backendReadyPromise;
+      backendReadyPromise = (async () => {
       const statusEl = $('auth-storage-status');
       if (!firebaseConfig) {
         enableLocalMode();
@@ -1595,10 +1657,14 @@
         return;
       }
       try {
-        await ensureFirebaseSdk();
+        await withTimeout(ensureFirebaseSdk(), 15000, 'Не удалось загрузить Firebase SDK');
         fbApp = initializeApp(firebaseConfig);
         fbAuth = getAuth(fbApp);
-        fbDb = getFirestore(fbApp);
+        try {
+          fbDb = initializeFirestore(fbApp, { experimentalAutoDetectLongPolling: true });
+        } catch (_) {
+          fbDb = getFirestore(fbApp);
+        }
 
         if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
           await signInWithCustomToken(fbAuth, __initial_auth_token);
@@ -1625,6 +1691,8 @@
         enableLocalMode();
         statusEl.textContent = 'Нет связи с сервером Firebase — доступен оффлайн-режим.';
       }
+      })();
+      return backendReadyPromise;
     }
 
     /* =====================================================================
@@ -1720,7 +1788,10 @@
       if (code === 'auth/network-request-failed') {
         return 'Нет соединения с интернетом. Вы можете нажать «Играть оффлайн».';
       }
-      return 'Не удалось выполнить вход. Проверьте данные и соединение.';
+      if (code === 'permission-denied') {
+        return 'Доступ к базе данных отклонён правилами Firestore.';
+      }
+      return `Не удалось выполнить вход${code ? ` (${code})` : ''}. Проверьте данные и соединение.`;
     }
 
     async function ensureAuthenticatedUid(email = '', password = '', mode = 'guest') {
@@ -1766,9 +1837,12 @@
       manualAuthInProgress = true;
 
       try {
-        if (mode !== 'offline' && fbAuth) useMockDb = false;
-        const uid = await ensureAuthenticatedUid(email, password, mode);
-        let profile = await DB.getDocData('users', uid);
+        if (mode !== 'offline') {
+          await initBackend();
+          if (fbAuth) useMockDb = false;
+        }
+        const uid = await withTimeout(ensureAuthenticatedUid(email, password, mode), 14000);
+        let profile = await withTimeout(DB.getDocData('users', uid), 14000);
 
         if (!profile) {
           const derivedNick = (nickname || '').trim() || (email ? email.split('@')[0].slice(0, 18) : `Гость_${generateCode(3)}`);
@@ -2265,10 +2339,12 @@
     // Event delegation for friend buttons
     document.addEventListener('click', async (e) => {
       if (!State.user) return;
+      let busyBtn = null;
       try {
         const sendBtn = e.target.closest('[data-send-friend]');
         if (sendBtn) {
           Sound.click();
+          busyBtn = sendBtn;
           sendBtn.disabled = true;
           await sendFriendRequest(sendBtn.dataset.sendFriend);
           return;
@@ -2276,6 +2352,7 @@
         const accBtn = e.target.closest('[data-accept-req]');
         if (accBtn) {
           Sound.click();
+          busyBtn = accBtn;
           accBtn.disabled = true;
           await respondToFriendRequest(accBtn.dataset.acceptReq, 'accepted');
           return;
@@ -2283,6 +2360,7 @@
         const decBtn = e.target.closest('[data-decline-req]');
         if (decBtn) {
           Sound.click();
+          busyBtn = decBtn;
           decBtn.disabled = true;
           await respondToFriendRequest(decBtn.dataset.declineReq, 'declined');
           return;
@@ -2290,6 +2368,7 @@
         const cancelBtn = e.target.closest('[data-cancel-req]');
         if (cancelBtn) {
           Sound.click();
+          busyBtn = cancelBtn;
           cancelBtn.disabled = true;
           await cancelFriendRequest(cancelBtn.dataset.cancelReq);
           return;
@@ -2308,7 +2387,10 @@
         }
       } catch (err) {
         console.error(err);
-        showToast('Не удалось выполнить действие. Проверьте соединение.', 'error');
+        const code = err && err.code ? ` (${err.code})` : '';
+        showToast(`Не удалось выполнить действие${code}. Проверьте соединение.`, 'error');
+      } finally {
+        if (busyBtn && busyBtn.isConnected) busyBtn.disabled = false;
       }
     });
 
@@ -2348,7 +2430,7 @@
 
     async function sendGameInvite(toUid, toNick, gameType, roomCode) {
       if (!State.user || !toUid || toUid === State.user.uid) return;
-      const invId = `inv_${roomCode}_${toUid}`;
+      const invId = `inv_${roomCode}_${State.user.uid}_${toUid}`;
       const res = await DB.transact('invites', invId, (cur) => {
         if (cur && cur.status === 'pending' && Date.now() - (cur.createdAt || 0) < 30 * 60 * 1000) {
           return { result: 'dup' };
@@ -3905,7 +3987,10 @@
       };
     }
 
-    window.addEventListener('load', () => {
+    let appBooted = false;
+    function bootApp() {
+      if (appBooted) return;
+      appBooted = true;
       const sharedCtx = {
         Sound, DB, State, escapeHtml, showToast, openModal, closeModal, openConfirmModal,
         leaveCurrentRoom, clearRoomAndGame, launchGameArena, switchView,
@@ -3915,7 +4000,22 @@
       if (window.DuelBattleship) window.DuelBattleship.init(sharedCtx);
       if (window.DuelKnowledge) window.DuelKnowledge.init(sharedCtx);
       initBackend();
-    });
+    }
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', bootApp, { once: true });
+    } else {
+      bootApp();
+    }
+    window.addEventListener('load', () => {
+      const sharedCtx = {
+        Sound, DB, State, escapeHtml, showToast, openModal, closeModal, openConfirmModal,
+        leaveCurrentRoom, clearRoomAndGame, launchGameArena, switchView,
+        defaultTelemetry, buildInitialGameState
+      };
+      if (window.DuelBricks) window.DuelBricks.init(sharedCtx);
+      if (window.DuelBattleship) window.DuelBattleship.init(sharedCtx);
+      if (window.DuelKnowledge) window.DuelKnowledge.init(sharedCtx);
+    }, { once: true });
   </script>
 </body>
 </html>
