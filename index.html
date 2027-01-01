@@ -728,6 +728,32 @@
             </div>
           </article>
 
+          <!-- Card 6: Duel Grand Prix (Racing) -->
+          <article class="luxury-card luxury-card-hover rounded-2xl p-6 flex flex-col justify-between gap-5 relative overflow-hidden">
+            <div class="absolute -right-8 -top-8 w-36 h-36 rounded-full bg-emerald-400/10 blur-2xl pointer-events-none"></div>
+            <div>
+              <div class="flex items-start justify-between gap-4 mb-4">
+                <div class="w-13 h-13 p-3 rounded-2xl bg-obsidian/90 border border-gold/30 text-2xl leading-none flex items-center justify-center">🏎️</div>
+                <span class="px-3 py-1 rounded-full text-[11px] font-medium bg-gold/15 text-gold border border-gold/30">
+                  Аркада • Дрифт + Нитро
+                </span>
+              </div>
+              <h3 class="font-serif text-2xl font-bold text-ivory mb-1.5">Клубное Гран-при</h3>
+              <p class="text-sm text-muted leading-relaxed">
+                Кольцевые гонки с дрифтом, нитро и ускорителями на 3 трассах: Золотой Спидвей, Ночное Монако и Горный Серпантин.
+              </p>
+              <div class="flex flex-wrap gap-2 mt-4 text-[11px] text-muted">
+                <span class="px-2.5 py-1 rounded-lg bg-obsidian/70 border border-gold/15">3 трассы • 3 болида</span>
+                <span class="px-2.5 py-1 rounded-lg bg-obsidian/70 border border-gold/15">Онлайн / 2P / ИИ</span>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-2 border-t border-gold/10">
+              <button data-create-room="racing" class="gold-btn py-2.5 px-3 rounded-xl text-[11px] uppercase tracking-wider">Онлайн</button>
+              <button data-solo-game="racing" class="outline-gold-btn py-2.5 px-3 rounded-xl text-[11px] uppercase tracking-wider">Против ИИ</button>
+              <button data-ai-game="racing" class="outline-gold-btn py-2.5 px-3 rounded-xl text-[11px] uppercase tracking-wider">Вдвоём (ПК)</button>
+            </div>
+          </article>
+
         </div>
 
           <!-- ===== KNOWLEDGE & LIFE ===== -->
@@ -1054,6 +1080,7 @@
   <script defer src="bricks.js"></script>
   <script defer src="battleship.js"></script>
   <script defer src="knowledge.js"></script>
+  <script defer src="racing.js"></script>
   <script type="module">
     let initializeApp, getAuth, signInAnonymously, signInWithCustomToken, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged;
     let getFirestore, initializeFirestore, doc, getDoc, setDoc, updateDoc, deleteDoc, collection, onSnapshot, getDocs, runTransaction, query, where;
@@ -1096,6 +1123,7 @@
       connect4: { title: 'Четыре в ряд', short: '4 в ряд' },
       tictactoe: { title: 'Крестики-нолики', short: 'Крестики-нолики' },
       chess: { title: 'Шахматы', short: 'Шахматы' },
+      racing: { title: 'Клубное Гран-при', short: 'Гонки' },
       compat: { title: 'Узнай меня', short: 'Узнай меня' },
       deep: { title: 'Вопросы по душам', short: 'По душам' },
       draw: { title: 'Холст для двоих', short: 'Холст' },
@@ -2661,6 +2689,7 @@
         };
       }
       if (gameType === 'chess' && window.DuelChess) return window.DuelChess.starter();
+      if (gameType === 'racing' && window.DuelRacing) return window.DuelRacing.starter();
       return {};
     }
 
@@ -2838,6 +2867,7 @@
     const SWITCHABLE_GAMES = [
       { id: 'bricks', icon: '🧱', group: 'duel', desc: 'Физический тетрис + магия' },
       { id: 'chess', icon: '♟️', group: 'duel', desc: 'Классика, Фишер 960, часы' },
+      { id: 'racing', icon: '🏎️', group: 'duel', desc: 'Дрифт, нитро и 3 трассы' },
       { id: 'battleship', icon: '🚢', group: 'duel', desc: 'Флот 10×10 и авто-ореол' },
       { id: 'connect4', icon: '🟡', group: 'duel', desc: 'Четыре фишки в линию' },
       { id: 'tictactoe', icon: '❌', group: 'duel', desc: 'Поля 3×3 и 5×5' },
@@ -3372,16 +3402,21 @@
         : 'Тёмный Маг';
       const oppNick = isOnline
         ? (myRole === 'host' ? (room.guestNick || 'Соперник') : (room.hostNick || 'Организатор'))
-        : (gameType === 'bricks' ? (isAiDuel ? `${bricksRivalName} (ИИ)` : 'Академия (Соло)') : (gameType === 'chess' ? (isAiDuel ? 'Клуб' : 'Соперник за этим экраном') : 'ИИ Дуэлянт'));
+        : (gameType === 'bricks' ? (isAiDuel ? `${bricksRivalName} (ИИ)` : 'Академия (Соло)')
+          : gameType === 'chess' ? (isAiDuel ? 'Клуб' : 'Соперник за этим экраном')
+          : gameType === 'racing' ? (isAiDuel ? 'Игрок 2 (Стрелки)' : '3 бота Гран-при')
+          : 'ИИ Дуэлянт');
 
       $('arena-match-subtitle').textContent = KNOWLEDGE_GAMES.includes(gameType)
         ? 'Знания, тренировки и полезные лайфхаки'
         : COUPLE_GAMES.includes(gameType)
         ? (isOnline ? `Вместе с ${oppNick}` : 'Личный блокнот')
         : isOnline
-        ? (gameType === 'chess' ? `Партия против ${oppNick}` : `Онлайн-дуэль по очкам против ${oppNick}`)
+        ? (gameType === 'chess' ? `Партия против ${oppNick}` : gameType === 'racing' ? `Онлайн-заезд против ${oppNick}` : `Онлайн-дуэль по очкам против ${oppNick}`)
         : (gameType === 'chess'
           ? (isAiDuel ? 'Партия против клуба. Z или кнопка отменяют ваш ход вместе с ответом.' : 'Оба за этим экраном. Z отменяет последний полуход.')
+          : gameType === 'racing'
+          ? (isAiDuel ? 'Заезд вдвоём за одним экраном: WASD против Стрелок' : 'Одиночный заезд против 3 ботов • Дрифт заряжает нитро')
           : (gameType === 'bricks'
           ? (isAiDuel ? `Соревнование по очкам против ${oppNick}` : 'Академия Волшебников • 99 кирпичей, заклинания и задания')
           : 'Одиночная партия против ИИ'));
@@ -3429,6 +3464,12 @@
             isOnline, isAi: isAiDuel, myRole, room, oppNick,
             $, Sound, DB, State, escapeHtml, showToast
           });
+        }
+      } else if (gameType === 'racing') {
+        if (!window.DuelRacing) {
+          mount.innerHTML = '<div class="luxury-card rounded-2xl p-6 text-sm text-red-200">Модуль racing.js не загрузился. Обновите страницу.</div>';
+        } else {
+          window.DuelRacing.mount(mount, { isOnline, isLocal2P: isAiDuel, myRole, room, oppNick });
         }
       } else if (gameType === 'compat') {
         mountCompatGame(mount, { isOnline, myRole, room, oppNick });
@@ -4515,6 +4556,7 @@
       if (window.DuelBricks) window.DuelBricks.init(sharedCtx);
       if (window.DuelBattleship) window.DuelBattleship.init(sharedCtx);
       if (window.DuelKnowledge) window.DuelKnowledge.init(sharedCtx);
+      if (window.DuelRacing) window.DuelRacing.init(sharedCtx);
       initBackend();
     }
     if (document.readyState === 'loading') {
@@ -4531,6 +4573,7 @@
       if (window.DuelBricks) window.DuelBricks.init(sharedCtx);
       if (window.DuelBattleship) window.DuelBattleship.init(sharedCtx);
       if (window.DuelKnowledge) window.DuelKnowledge.init(sharedCtx);
+      if (window.DuelRacing) window.DuelRacing.init(sharedCtx);
     }, { once: true });
   </script>
 </body>
