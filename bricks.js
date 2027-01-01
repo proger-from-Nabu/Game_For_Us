@@ -23,15 +23,11 @@
      ===================================================================== */
   const ACADEMY_CATALOG = {
     spells: [
-      { id: 'platform', icon: '🏰', name: 'Лакомый кусочек', school: 'Строительство', desc: 'Создаёт в воздухе неподвижную платформу-опору, с которой можно продолжить стройку, если башня зашаталась.', manaCost: 1, unlockPrice: 0, upgradeBase: 140, reqLevel: 1, effect: (l) => l <= 1 ? 'небольшая платформа в воздухе (2 бл.)' : (l === 2 ? 'длинная платформа (в 2.5× длиннее — 5 бл.)' : 'замковая крыша с башенкой (5.5 бл.)') },
-      { id: 'lightning', icon: '⚡', name: 'Молния', school: 'Буря', desc: 'Испепеляет неудобный кирпич башни или падающую фигуру. При появлении босса открывается отдельная кнопка молнии по боссу.', manaCost: 1, unlockPrice: 0, upgradeBase: 110, effect: (l) => l <= 1 ? 'базовый удар молнии' : (l === 2 ? 'шанс 25% сохранить ману' : 'шанс 45% сохранить ману') },
-      { id: 'cement', icon: '🧱', name: 'Окаменение', school: 'Строительство', desc: 'Превращает падающий блок в неподвижный камень при касании — держит даже выступы на краю крыши.', manaCost: 1, unlockPrice: 0, upgradeBase: 95, reqLevel: 1, effect: (l) => l <= 1 ? 'каменеет падающая фигура' : (l === 2 ? 'она и кладка под ней — до 3 фигур' : 'до 6 фигур вокруг посадки') },
-      { id: 'gold', icon: '🪙', name: 'Золотая фигура', school: 'Алхимия', desc: 'Превращает падающую фигуру в чистое золото (снимает лёд!). При укладке приносит много монет.', manaCost: 1, unlockPrice: 0, upgradeBase: 120, reqLevel: 1, effect: (l) => l <= 1 ? 'золотой блок: +50 🪙 при укладке' : (l === 2 ? 'золотой блок: +85 🪙 при укладке' : 'золотой блок: +125 🪙 и +100 очков') },
-      { id: 'transform', icon: '🔮', name: 'Трансформация', school: 'Оккультизм', desc: 'Меняет форму падающей фигуры и накладывает случайный эффект — от золотой или каменной фигуры до коварного сюрприза.', manaCost: 1, unlockPrice: 0, upgradeBase: 135, reqLevel: 1, effect: (l) => l <= 1 ? 'смена формы • 55% удачного эффекта' : (l === 2 ? 'смена формы • 75% удачного эффекта' : 'смена формы • 90% удачного эффекта') },
-      { id: 'vine', icon: '🌿', name: 'Плющ', school: 'Природа', desc: 'Оплетает верхние кирпичи лианами и скрепляет башню.', manaCost: 1, unlockPrice: 0, upgradeBase: 100, effect: (l) => l <= 1 ? '3 связки, дальность 3.4 бл.' : (l === 2 ? '5 связок, дальность 4.0 бл.' : '7 связок, дальность 4.6 бл.') },
-      { id: 'balloons', icon: '🎈', name: 'Шары', school: 'Воздух', desc: 'Замедляет падение и стабилизирует укладку блоков.', manaCost: 1, unlockPrice: 90, upgradeBase: 110, effect: (l) => `замедление ${(8 + l * 3).toFixed(0)} с` },
-      { id: 'trowel', icon: '🔨', name: 'Мастерок', school: 'Строительство', desc: 'Гасит дрожь верхних блоков и выравнивает шатающуюся башню.', manaCost: 1, unlockPrice: 140, upgradeBase: 120, reqLevel: 2, effect: (l) => `${5 + l * 3} верхних блоков, ${4 + l * 2} с стабилизации` },
-      { id: 'shield', icon: '🛡️', name: 'Купол', school: 'Защита', desc: 'Защитный купол: гасит ветер и отражает проклятия боссов.', manaCost: 1, unlockPrice: 220, upgradeBase: 140, reqTrophy: 'trophy_cloudy', effect: (l) => `купол на ${7 + l * 3} с` },
+      { id: 'lightning', icon: '⚡', name: 'Молния', school: 'Основология', desc: 'Убирает неудачно поставленную фигуру с башни (или падающую). Без уровней прокачки.', manaCost: 1, unlockPrice: 0, maxLevel: 1, upgradeCosts: [], reqLesson: 1, effect: () => 'уничтожает 1 фигуру (без улучшений)' },
+      { id: 'cement', icon: '🧱', name: 'Окаменение', school: 'Гравитрюки', desc: 'Превращает падающую фигуру и соседние блоки в неподвижный камень при касании.', manaCost: 1, unlockPrice: 0, maxLevel: 4, upgradeCosts: [140, 260, 420], reqLesson: 2, effect: (l) => l <= 1 ? 'каменеет 1 фигура' : (l === 2 ? 'каменеют до 3 фигур' : (l === 3 ? 'каменеют до 7 фигур' : 'каменеет ВСЯ башня!')) },
+      { id: 'gold', icon: '🪙', name: 'Золотая фигура', school: 'Эконометрия', desc: 'Превращает падающую фигуру в драгоценную (снимает лёд!). Чем выше уровень, тем дороже камень.', manaCost: 1, unlockPrice: 0, maxLevel: 3, upgradeCosts: [160, 320], reqLesson: 3, effect: (l) => l <= 1 ? 'Золото (+50 🪙)' : (l === 2 ? 'Изумруд зелёный (+90 🪙)' : 'Сапфир красный (+140 🪙, +100 очк.)') },
+      { id: 'platform', icon: '🏰', name: 'Лакомый кусочек', school: 'Архитектация', desc: 'Создаёт в воздухе неподвижную платформу-опору, чтобы продолжить стройку при сильном крене.', manaCost: 1, unlockPrice: 0, maxLevel: 3, upgradeCosts: [150, 290], reqLesson: 4, effect: (l) => l <= 1 ? 'короткая опора (2 бл.)' : (l === 2 ? 'длинная платформа (5 бл.)' : 'замковая крыша с башенкой (5.5 бл.)') },
+      { id: 'transform', icon: '🔮', name: 'Трансформация', school: 'Оккультизм', desc: 'Меняет форму и размер фигуры: супер-мелкая, большая, окаменевшая, обычная другая или драгоценная (по уровню «Золотой фигуры»).', manaCost: 1, unlockPrice: 0, maxLevel: 4, upgradeCosts: [150, 270, 410], reqLesson: 5, effect: (l) => l <= 1 ? 'шанс удачи 45%' : (l === 2 ? 'шанс удачи 62%' : (l === 3 ? 'шанс удачи 78%' : 'шанс удачи 92%')) },
     ],
     wands: [
       { id: 'apprentice', name: 'Посох ученика', desc: 'Надёжный деревянный посох с голубым кристаллом.', price: 0, color: '#38BDF8', wood: '#78350F', slots: 3, manaBonus: 0, orbRateMult: 1, coinMult: 1, windResist: 0, freeLightning: 0, iceResist: false, perk: '' },
@@ -245,8 +241,8 @@
     return LESSON1_TASKS;
   }
 
-  const MAX_SPELL_LEVEL = 3;
-  const DEFAULT_SPELL_ORDER = ['lightning', 'platform', 'cement', 'gold', 'transform', 'vine', 'balloons', 'trowel', 'shield'];
+  const MAX_SPELL_LEVEL = 4;
+  const DEFAULT_SPELL_ORDER = ['lightning', 'cement', 'gold', 'platform', 'transform'];
 
   function defaultAcademy() {
     return {
@@ -255,7 +251,7 @@
       xp: 0,
       bestScore: 0,
       bestHeight: 0,
-      spells: { platform: 1, lightning: 1, cement: 1, gold: 1, transform: 1, vine: 1, balloons: 0, trowel: 0, shield: 0 },
+      spells: { lightning: 1, cement: 0, gold: 0, platform: 0, transform: 0 },
       ownedWands: ['apprentice'],
       equippedWand: 'apprentice',
       ownedRobes: ['green'],
@@ -311,10 +307,14 @@
     if (!State.user) return null;
     const base = defaultAcademy();
     const a = State.user.academy || (State.user.academy = base);
-    a.spells = { ...base.spells, ...(a.spells || {}) };
-    Object.keys(a.spells).forEach((k) => {
-      a.spells[k] = Math.min(MAX_SPELL_LEVEL, Math.max(0, a.spells[k] || 0));
-    });
+    const rawSp = a.spells || {};
+    a.spells = {
+      lightning: 1,
+      cement: Math.min(4, Math.max(0, Number(rawSp.cement) || 0)),
+      gold: Math.min(3, Math.max(0, Number(rawSp.gold) || 0)),
+      platform: Math.min(3, Math.max(0, Number(rawSp.platform) || 0)),
+      transform: Math.min(4, Math.max(0, Number(rawSp.transform) || 0)),
+    };
     const up = { ...base.upgrades, ...(a.upgrades || {}) };
     if (up.regen && !up.orbLuck) up.orbLuck = Math.min(5, up.regen);
     up.hearts = Math.min(2, Math.max(0, up.hearts || 0));
@@ -343,8 +343,6 @@
     cp.lesson6Done = Array.isArray(cp.lesson6Done) ? cp.lesson6Done : [];
     cp.lesson7Done = Array.isArray(cp.lesson7Done) ? cp.lesson7Done : [];
     cp.currentLesson = Math.max(1, Math.min(7, Number(cp.currentLesson) || 1));
-    if (!a.spells.gold) a.spells.gold = 1;
-    if (!a.spells.transform) a.spells.transform = 1;
     a.campaign = cp;
     a.selectedRival = a.selectedRival || 'cloudy';
     a.ownedWands = Array.isArray(a.ownedWands) && a.ownedWands.length ? a.ownedWands : ['apprentice'];
@@ -374,6 +372,27 @@
 
   function getWand(prof) {
     return ACADEMY_CATALOG.wands.find((w) => w.id === prof.equippedWand) || ACADEMY_CATALOG.wands[0];
+  }
+  function getSpellCfg(id) {
+    return ACADEMY_CATALOG.spells.find((s) => s.id === id) || ACADEMY_CATALOG.spells[0];
+  }
+  function getSpellMaxLv(id) {
+    const sp = getSpellCfg(id);
+    return sp ? (sp.maxLevel || 3) : 3;
+  }
+  function isLessonUnlocked(prof, lessonId) {
+    if (lessonId <= 1) return true;
+    const cp = prof.campaign || {};
+    const comp = Array.isArray(cp.completedLessons) ? cp.completedLessons : [];
+    if (lessonId <= 5) return comp.includes(lessonId - 1);
+    if (lessonId === 6) return comp.includes(5) || comp.includes(1);
+    if (lessonId === 7) return comp.includes(5) || comp.includes(2);
+    return false;
+  }
+  function getGemMetaByGoldLv(goldLv) {
+    if (goldLv >= 3) return { mode: 'sapphire', label: 'Сапфир', coins: 140, bonusScore: 100, color: '#EF4444' };
+    if (goldLv === 2) return { mode: 'emerald', label: 'Изумруд', coins: 90, bonusScore: 40, color: '#22C55E' };
+    return { mode: 'gold', label: 'Золото', coins: 50, bonusScore: 0, color: '#FACC15' };
   }
   function getMaxLives(prof) {
     return ACADEMY_UPGRADES.hearts.val(prof.upgrades.hearts || 0);
@@ -926,7 +945,9 @@
     }
 
     function getPieceBlockSize(mode) {
-      return (mode === 'giant' || mode === 'giant_cement') ? BLOCK_SIZE * 1.35 : BLOCK_SIZE;
+      if (mode === 'giant' || mode === 'giant_cement') return BLOCK_SIZE * 1.35;
+      if (mode === 'tiny' || mode === 'tiny_cement') return BLOCK_SIZE * 0.68;
+      return BLOCK_SIZE;
     }
 
     function getPieceWorldBlocks(x, y, shapeKey, angleIndex, mode = 'normal') {
@@ -1077,8 +1098,8 @@
       );
 
       const isIce = mode === 'ice';
-      const isCement = mode === 'cement' || mode === 'giant_cement';
-      const isGold = mode === 'gold';
+      const isCement = mode === 'cement' || mode === 'giant_cement' || mode === 'tiny_cement';
+      const isGold = mode === 'gold' || mode === 'emerald' || mode === 'sapphire';
       const isGiant = mode === 'giant' || mode === 'giant_cement';
       const isRuby = mode === 'ruby';
       const cementLv = Math.max(1, prof.spells.cement || 1);
@@ -1121,13 +1142,14 @@
         stabilityBonus += 10;
       }
       if (isGold) {
-        const rawGold = goldLv <= 1 ? 50 : (goldLv === 2 ? 85 : 125);
-        const goldCoins = Math.round(rawGold * (getWand(prof).coinMult || 1));
+        const gmLv = mode === 'sapphire' ? 3 : (mode === 'emerald' ? 2 : 1);
+        const gm = getGemMetaByGoldLv(gmLv);
+        const goldCoins = Math.round(gm.coins * (getWand(prof).coinMult || 1));
         addRunCoins(goldCoins);
-        if (goldLv >= 3) rubyBonus += 100;
+        if (gm.bonusScore > 0) rubyBonus += gm.bonusScore;
         runStats.goldPlaced += 1;
-        addFloatingText(compound.position.x, compound.position.y - 20, goldLv >= 3 ? `+${goldCoins}🪙 +100 очк.` : `+${goldCoins}🪙 Золото!`, '#FDE047');
-        spawnParticles(compound.position.x, compound.position.y, '#FACC15', 18, 3.4);
+        addFloatingText(compound.position.x, compound.position.y - 20, gm.bonusScore > 0 ? `+${goldCoins}🪙 +${gm.bonusScore} очк. ${gm.label}!` : `+${goldCoins}🪙 ${gm.label}!`, gm.color);
+        spawnParticles(compound.position.x, compound.position.y, gm.color, 18, 3.4);
         Sound.win();
       } else if (isRuby) {
         rubyBonus += 300;
@@ -1243,19 +1265,20 @@
         triggerWizardCast('#FACC15');
         if (activePiece) {
           const wasIce = activePiece.mode === 'ice';
-          activePiece.mode = 'gold';
+          const gm = getGemMetaByGoldLv(lv);
+          activePiece.mode = gm.mode;
           activePiece.goldLv = lv;
-          spawnParticles(activePiece.x, activePiece.y, '#FACC15', 18, 3.0);
+          spawnParticles(activePiece.x, activePiece.y, gm.color, 18, 3.0);
           if (wasIce) {
             runStats.iceToGold += 1;
             if (!hasRival && getActiveLessonId() === 3) {
               prof.campaign.lesson3IceToGold = (prof.campaign.lesson3IceToGold || 0) + 1;
               saveAcademyProfile();
             }
-            addFloatingText(activePiece.x, activePiece.y - 16, '🪙 Лёд → Золото!', '#FEF08A');
-            showModifierBanner('🪙 Ледяная фигура превращена в золото!', 'bonus');
+            addFloatingText(activePiece.x, activePiece.y - 16, `🪙 Лёд → ${gm.label}!`, gm.color);
+            showModifierBanner(`🪙 Ледяная фигура превращена в ${gm.label.toLowerCase()}!`, 'bonus');
           } else {
-            addFloatingText(0, cameraY - 360, '🪙 Золотая фигура!', '#FDE047');
+            addFloatingText(0, cameraY - 360, `🪙 ${gm.label}!`, gm.color);
           }
         } else {
           nextSpecialMode = 'gold';
@@ -1286,29 +1309,33 @@
           const newShape = otherShapes[Math.floor(Math.random() * otherShapes.length)];
           activePiece.shapeKey = newShape;
           activePiece.angleIndex = 0;
-          const luckChance = lv <= 1 ? 0.55 : (lv === 2 ? 0.75 : 0.90);
+          const luckChance = lv <= 1 ? 0.45 : (lv === 2 ? 0.62 : (lv === 3 ? 0.78 : 0.92));
           const isLucky = Math.random() < luckChance;
+          const gLv = Math.max(1, prof.spells.gold || 1);
+          const gm = getGemMetaByGoldLv(gLv);
           if (isLucky) {
             const roll = Math.random();
-            if (roll < 0.30) {
+            if (roll < 0.22) {
+              activePiece.mode = 'tiny';
+              addFloatingText(activePiece.x, activePiece.y - 16, '🔮 Супер-мелкая!', '#A5F3FC');
+              showModifierBanner('🔮 Трансформация: супер-мелкая фигура!', 'bonus');
+            } else if (roll < 0.44) {
               activePiece.mode = 'giant_cement';
               addFloatingText(activePiece.x, activePiece.y - 16, '🔮 Большой камень!', '#E2E8F0');
               showModifierBanner('🔮 Трансформация: большая окаменевшая фигура!', 'bonus');
-            } else if (roll < 0.58) {
-              activePiece.mode = 'gold';
-              activePiece.goldLv = lv;
-              addFloatingText(activePiece.x, activePiece.y - 16, '🔮 Золотая фигура!', '#FDE047');
-              showModifierBanner('🔮 Трансформация: фигура стала золотой!', 'bonus');
-            } else if (roll < 0.80) {
+            } else if (roll < 0.64) {
+              activePiece.mode = gm.mode;
+              activePiece.goldLv = gLv;
+              addFloatingText(activePiece.x, activePiece.y - 16, `🔮 ${gm.label}!`, gm.color);
+              showModifierBanner(`🔮 Трансформация: фигура стала драгоценной (${gm.label})!`, 'bonus');
+            } else if (roll < 0.84) {
               activePiece.mode = 'cement';
               addFloatingText(activePiece.x, activePiece.y - 16, '🔮 Окаменение!', '#CBD5E1');
               showModifierBanner('🔮 Трансформация: окаменевшая фигура!', 'bonus');
             } else {
-              activePiece.shapeKey = 'O';
               activePiece.mode = 'normal';
-              activePiece.armedVine = true;
-              addFloatingText(activePiece.x, activePiece.y - 16, '🔮 Удобный блок + Плющ!', '#86EFAC');
-              showModifierBanner('🔮 Трансформация: устойчивый квадрат с плющом!', 'bonus');
+              addFloatingText(activePiece.x, activePiece.y - 16, '🔮 Новая форма!', '#E9D5FF');
+              showModifierBanner('🔮 Трансформация: фигура сменила форму!', 'bonus');
             }
             Sound.win();
           } else {
@@ -1970,24 +1997,28 @@
         if (meta.trophy) grantTrophy(prof, meta.trophy);
         if (lessonId === 1) {
           cp.currentLesson = 2;
+          if (!prof.spells.cement) prof.spells.cement = 1;
           tierBannerText = '🎓 Магистр Основологии!';
-          tierBannerSub = `Все 6 звёзд собраны • +${meta.rewardCoins}🪙 • Открыт Урок 2 «Гравитрюки»!`;
-          showToast('🎓 Урок 1 пройден! Переходим к Уроку 2 «Гравитрюки»!', 'gold');
+          tierBannerSub = `Все 6 звёзд • +${meta.rewardCoins}🪙 • Открыты Урок 2, Окаменение и Резвый Роман!`;
+          showToast('🎓 Урок 1 пройден! Открыта башня Урока 2 «Гравитрюки» и заклинание Окаменение!', 'gold');
         } else if (lessonId === 2) {
           cp.currentLesson = 3;
+          if (!prof.spells.gold) prof.spells.gold = 1;
           tierBannerText = '🎓 Магистр Гравитрюков!';
-          tierBannerSub = `Все 7 звёзд собраны • +${meta.rewardCoins}🪙 • Открыт Урок 3 «Эконометрия»!`;
-          showToast('🎓 Урок 2 пройден! Переходим к Уроку 3 «Эконометрия»!', 'gold');
+          tierBannerSub = `Все 7 звёзд • +${meta.rewardCoins}🪙 • Открыты Урок 3, Золотая фигура и Ледяной Леонид!`;
+          showToast('🎓 Урок 2 пройден! Открыта башня Урока 3 «Эконометрия» и Золотая фигура!', 'gold');
         } else if (lessonId === 3) {
           cp.currentLesson = 4;
+          if (!prof.spells.platform) prof.spells.platform = 1;
           tierBannerText = '🎓 Магистр Эконометрии!';
-          tierBannerSub = `Все 9 звёзд собраны • +${meta.rewardCoins}🪙 • Открыт Урок 4 «Архитектация»!`;
-          showToast('🎓 Урок 3 пройден! Переходим к Уроку 4 «Архитектация»!', 'gold');
+          tierBannerSub = `Все 9 звёзд • +${meta.rewardCoins}🪙 • Открыты Урок 4, Лакомый кусочек и Скрытный Сергей!`;
+          showToast('🎓 Урок 3 пройден! Открыта башня Урока 4 «Архитектация» и Лакомый кусочек!', 'gold');
         } else if (lessonId === 4) {
           cp.currentLesson = 5;
+          if (!prof.spells.transform) prof.spells.transform = 1;
           tierBannerText = '🎓 Магистр Архитектации!';
-          tierBannerSub = `Все 10 звёзд собраны • +${meta.rewardCoins}🪙 • Открыт Урок 5 «Оккультизм»!`;
-          showToast('🎓 Урок 4 пройден! Переходим к Уроку 5 «Оккультизм»!', 'gold');
+          tierBannerSub = `Все 10 звёзд • +${meta.rewardCoins}🪙 • Открыты Урок 5, Трансформация и Яков Ястреб!`;
+          showToast('🎓 Урок 4 пройден! Открыта башня Урока 5 «Оккультизм» и Трансформация!', 'gold');
         } else if (lessonId === 5) {
           cp.currentLesson = 6;
           tierBannerText = '🎓 Выпускник Академии!';
@@ -2102,8 +2133,11 @@
           const lTasks = les.ready ? getLessonTasks(les.id) : [];
           const lDone = les.ready ? getLessonDoneList(les.id).length : 0;
           let action;
+          const unlocked = isLessonUnlocked(prof, les.id);
           if (!les.ready) {
             action = `<span class="text-[11px] text-muted shrink-0">🔒 Скоро</span>`;
+          } else if (!unlocked) {
+            action = `<span class="text-[11px] text-amber-300 shrink-0 text-right max-w-[130px]">🔒 Заполни диплом Урока ${les.id <= 5 ? les.id - 1 : 5}</span>`;
           } else if (isSelected) {
             action = `<div class="text-right shrink-0 space-y-0.5">
               <div class="text-[11px] font-bold ${done ? 'text-emerald-300' : 'text-gold'}">${done ? '🎓 Пройден' : 'Активный'}</div>
@@ -2145,9 +2179,11 @@
           <p class="text-[11px] text-muted leading-relaxed">Каждое заклинание тратит 1 ману. В бою доступно 1 активное заклинание — все открытые здесь заклинания попадают в летающие сферы и меняются при их подборе!</p>
           ${ACADEMY_CATALOG.spells.map((sp) => {
             const lv = prof.spells[sp.id] || 0;
-            const isMax = lv >= MAX_SPELL_LEVEL;
-            const lock = lv === 0 ? lockReason(prof, sp) : null;
-            const price = lv === 0 ? sp.unlockPrice : sp.upgradeBase * lv;
+            const maxLv = sp.maxLevel || 1;
+            const isMax = lv >= maxLv;
+            const lessonLocked = sp.reqLesson && !isLessonUnlocked(prof, sp.reqLesson);
+            const lock = lv === 0 && lessonLocked ? `Откроется в Уроке ${sp.reqLesson}` : null;
+            const price = lv === 0 ? (sp.unlockPrice || 0) : ((sp.upgradeCosts && sp.upgradeCosts[lv - 1]) || 999);
             const slot = loadout.indexOf(sp.id);
             const cur = lv > 0 ? sp.effect(lv) : null;
             const next = !isMax ? sp.effect(lv + 1) : null;
@@ -2161,7 +2197,7 @@
                   <span class="text-2xl shrink-0">${sp.icon}</span>
                   <div class="min-w-0 space-y-1">
                     <div class="text-sm font-bold text-ivory flex flex-wrap items-center gap-2">${escapeHtml(sp.name)}
-                      <span class="flex gap-0.5">${pips(lv, MAX_SPELL_LEVEL)}</span></div>
+                      <span class="flex gap-0.5">${pips(lv, maxLv)}</span></div>
                     <div class="text-[11px] text-muted leading-snug">${escapeHtml(sp.desc)}</div>
                     <div class="flex flex-wrap gap-1.5">
                       ${chip(`Школа: ${escapeHtml(sp.school)}`)}
@@ -2382,9 +2418,11 @@
       function handleAct(act, id) {
         if (act === 'buy-spell') {
           const sp = ACADEMY_CATALOG.spells.find((x) => x.id === id);
+          if (!sp) return;
           const lv = prof.spells[id] || 0;
-          const price = lv === 0 ? sp.unlockPrice : sp.upgradeBase * lv;
-          if (!sp || lv >= MAX_SPELL_LEVEL || prof.coins < price || (lv === 0 && lockReason(prof, sp))) return;
+          const maxLv = sp.maxLevel || 1;
+          const price = lv === 0 ? (sp.unlockPrice || 0) : ((sp.upgradeCosts && sp.upgradeCosts[lv - 1]) || 999);
+          if (lv >= maxLv || prof.coins < price || (lv === 0 && sp.reqLesson && !isLessonUnlocked(prof, sp.reqLesson))) return;
           prof.coins -= price;
           prof.spells[id] = lv + 1;
           if (lv === 0) {
@@ -2455,7 +2493,10 @@
         } else if (act === 'select-lesson') {
           const lid = Number(id);
           const les = ACADEMY_LESSONS.find((l) => l.id === lid && l.ready);
-          if (!les) return;
+          if (!les || !isLessonUnlocked(prof, lid)) {
+            showToast('Сначала заполните диплом предыдущего урока звёздами!', 'info');
+            return;
+          }
           prof.campaign.currentLesson = lid;
           lastMissionsHtml = '';
           if (lid === 2 && !prof.campaign.lesson2IntroDone && gameStatus === 'playing') {
@@ -3494,12 +3535,21 @@
     // BOSSES (АКТИВНЫ 3 БОССА: РЕЗВЫЙ РОМАН, БОЛЬШОЙ БОРИС, СНЕЖНЫЙ ЛЕОНИД)
     // Невидимый Сергей и Ястреб Яков будут добавлены в следующем обновлении
     // =====================================================================
-    const ACTIVE_BOSS_IDS = ['roman', 'boris', 'leonid'];
+    const ACTIVE_BOSS_IDS = ['boris', 'roman', 'leonid', 'sergey', 'yakov'];
     const NAMED_BOSSES = {
-      roman: { name: 'Резвый Роман', line: 'ускоряет движение фигур', trick: 'fast', hood: '#65A30D', robe: '#3F6212', staff: 'wood', badge: '⏩' },
       boris: { name: 'Большой Борис', line: 'увеличивает падающие фигуры', trick: 'giant', hood: '#16A34A', robe: '#14532D', staff: 'fork', badge: '🪨' },
-      leonid: { name: 'Снежный Леонид', line: 'делает фигуры ледяными', trick: 'ice', hood: '#3B82F6', robe: '#1D4ED8', staff: 'candy', badge: '❄️' }
+      roman: { name: 'Резвый Роман', line: 'ускоряет движение фигур', trick: 'fast', hood: '#65A30D', robe: '#3F6212', staff: 'wood', badge: '⏩' },
+      leonid: { name: 'Ледяной Леонид', line: 'делает фигуры ледяными', trick: 'ice', hood: '#3B82F6', robe: '#1D4ED8', staff: 'candy', badge: '❄️' },
+      sergey: { name: 'Скрытный Сергей', line: 'прячет падающие фигуры в тумане', trick: 'fog', hood: '#6D28D9', robe: '#4C1D95', staff: 'wood', badge: '👻' },
+      yakov: { name: 'Яков Ястреб', line: 'натравливает птиц на фигуры', trick: 'hawk', hood: '#B45309', robe: '#78350F', staff: 'fork', badge: '🦅' }
     };
+    function getBossPoolForLesson(lid) {
+      if (lid <= 1) return ['boris'];
+      if (lid === 2) return ['boris', 'roman'];
+      if (lid === 3) return ['boris', 'roman', 'leonid'];
+      if (lid === 4) return ['boris', 'roman', 'leonid', 'sergey'];
+      return ['boris', 'roman', 'leonid', 'sergey', 'yakov'];
+    }
 
     function maybeNamedBoss() {
       if (activeBoss.state !== 'idle' || bossQueue.length > 0) return;
@@ -3511,7 +3561,8 @@
       const forceLeonidFirst = !hasRival && curLid === 3 && firstBossOfRun && !prof.campaign.lesson3Done.includes('l3_ice_to_gold');
       const preferRomanL7 = !hasRival && curLid === 7 && !prof.campaign.lesson7Done.includes('l7_roman20') && (firstBossOfRun || Math.random() < 0.72);
       firstBossOfRun = false;
-      const id = forceBorisFirst ? 'boris' : (forceLeonidFirst ? 'leonid' : (preferRomanL7 ? 'roman' : ACTIVE_BOSS_IDS[Math.floor(Math.random() * ACTIVE_BOSS_IDS.length)]));
+      const bossPool = getBossPoolForLesson(curLid);
+      const id = forceBorisFirst ? 'boris' : (forceLeonidFirst ? 'leonid' : (preferRomanL7 ? 'roman' : bossPool[Math.floor(Math.random() * bossPool.length)]));
       lastBossId = id;
       bossAppearCount += 1;
 
@@ -3579,6 +3630,13 @@
         activePiece.mode = 'ice';
         snowTimer = Math.max(snowTimer, 9);
         addFloatingText(activePiece.x, activePiece.y, '❄️ Снежный Леонид!', '#BAE6FD');
+      } else if (job.trick === 'fog') {
+        activePiece.fog = true;
+        activePiece.fogAge = 0;
+        addFloatingText(activePiece.x, activePiece.y, '👻 Скрытный Сергей!', '#DDD6FE');
+      } else if (job.trick === 'hawk') {
+        launchHawks(1);
+        addFloatingText(activePiece.x, activePiece.y, '🦅 Яков Ястреб!', '#FDE68A');
       }
     }
 
@@ -3622,7 +3680,19 @@
       Matter.Body.setVelocity(origin, { x: 0, y: 0 });
       Matter.Body.setAngularVelocity(origin, 0);
       Matter.Body.setStatic(origin, true);
-      const want = level <= 1 ? 0 : level === 2 ? 2 : 5;
+      if (level >= 4) {
+        // Уровень 4: каменеет ВСЯ башня!
+        settledBodies.forEach((b) => {
+          if (b === origin || b.isStatic) return;
+          b.brickMode = 'cement';
+          Matter.Body.setVelocity(b, { x: 0, y: 0 });
+          Matter.Body.setAngularVelocity(b, 0);
+          Matter.Body.setStatic(b, true);
+        });
+        return;
+      }
+      // Ур.1 -> 1 (только сама фигура), Ур.2 -> 3 (+2 соседа), Ур.3 -> 7 (+6 соседей)
+      const want = level <= 1 ? 0 : (level === 2 ? 2 : 6);
       const near = settledBodies
         .filter((b) => b !== origin && !b.isStatic)
         .map((b) => ({
@@ -4160,22 +4230,26 @@
         ctx.fillStyle = 'rgba(255, 255, 255, 0.65)';
         ctx.beginPath(); ctx.moveTo(-s / 2 + 3, -s / 2 + 3); ctx.lineTo(s / 2 - 5, -s / 2 + 3); ctx.lineTo(-s / 2 + 3, s / 2 - 5); ctx.closePath(); ctx.fill();
         ctx.strokeStyle = '#0284C7'; ctx.lineWidth = 1.6; ctx.strokeRect(-s / 2 + 0.8, -s / 2 + 0.8, s - 1.6, s - 1.6);
-      } else if (mode === 'cement' || mode === 'giant_cement') {
+      } else if (mode === 'cement' || mode === 'giant_cement' || mode === 'tiny_cement') {
         ctx.fillStyle = '#94A3B8';
         ctx.beginPath(); ctx.roundRect(-s / 2, -s / 2, s, s, 2.5); ctx.fill();
         ctx.fillStyle = '#CBD5E1';
         ctx.fillRect(-s / 2 + 2, -s / 2 + 2, s - 4, 4);
         ctx.strokeStyle = '#1E293B'; ctx.lineWidth = 1.8; ctx.strokeRect(-s / 2, -s / 2, s, s);
-      } else if (mode === 'gold') {
+      } else if (mode === 'gold' || mode === 'emerald' || mode === 'sapphire') {
+        const cTop = mode === 'emerald' ? '#BBF7D0' : (mode === 'sapphire' ? '#FECACA' : '#FEF08A');
+        const cMid = mode === 'emerald' ? '#22C55E' : (mode === 'sapphire' ? '#EF4444' : '#FACC15');
+        const cBot = mode === 'emerald' ? '#15803D' : (mode === 'sapphire' ? '#991B1B' : '#B45309');
+        const cStr = mode === 'emerald' ? '#052E16' : (mode === 'sapphire' ? '#450A0A' : '#78350F');
         const gg = ctx.createLinearGradient(-s / 2, -s / 2, s / 2, s / 2);
-        gg.addColorStop(0, '#FEF08A');
-        gg.addColorStop(0.45, '#FACC15');
-        gg.addColorStop(1, '#B45309');
+        gg.addColorStop(0, cTop);
+        gg.addColorStop(0.48, cMid);
+        gg.addColorStop(1, cBot);
         ctx.fillStyle = gg;
         ctx.beginPath(); ctx.roundRect(-s / 2, -s / 2, s, s, 3.5); ctx.fill();
         ctx.fillStyle = 'rgba(255, 255, 255, 0.55)';
         ctx.fillRect(-s / 2 + 2.5, -s / 2 + 2, s - 5, 3.5);
-        ctx.fillStyle = 'rgba(255, 255, 255, 0.45)';
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.42)';
         ctx.beginPath();
         ctx.moveTo(-s / 4, -s / 2 + 2);
         ctx.lineTo(s / 6, -s / 2 + 2);
@@ -4183,8 +4257,8 @@
         ctx.lineTo(-s / 2 + 2, -s / 4);
         ctx.closePath();
         ctx.fill();
-        ctx.strokeStyle = '#78350F';
-        ctx.lineWidth = 1.8;
+        ctx.strokeStyle = cStr;
+        ctx.lineWidth = 1.9;
         ctx.strokeRect(-s / 2 + 0.5, -s / 2 + 0.5, s - 1, s - 1);
       } else if (mode === 'ruby') {
         ctx.fillStyle = '#E11D48';
@@ -4193,14 +4267,18 @@
         ctx.beginPath(); ctx.moveTo(0, -s / 3); ctx.lineTo(s / 3, 0); ctx.lineTo(0, s / 3); ctx.lineTo(-s / 3, 0); ctx.closePath(); ctx.fill();
         ctx.strokeStyle = '#FDE047'; ctx.lineWidth = 1.8; ctx.strokeRect(-s / 2 + 0.5, -s / 2 + 0.5, s - 1, s - 1);
       } else {
-        ctx.fillStyle = theme.fill;
-        ctx.beginPath(); ctx.roundRect(-s / 2, -s / 2, s, s, 3); ctx.fill();
-        ctx.fillStyle = theme.light;
-        ctx.fillRect(-s / 2 + 2, -s / 2 + 2, s - 4, 4);
-        ctx.fillStyle = theme.dark;
-        ctx.fillRect(-s / 2 + 2, s / 2 - 4.5, s - 4, 2.8);
-        ctx.strokeStyle = '#1E1B2E'; ctx.lineWidth = 1.8;
-        ctx.beginPath(); ctx.roundRect(-s / 2, -s / 2, s, s, 3); ctx.stroke();
+        const bg = ctx.createLinearGradient(-s / 2, -s / 2, s / 2, s / 2);
+        bg.addColorStop(0, theme.light);
+        bg.addColorStop(0.28, theme.fill);
+        bg.addColorStop(1, theme.dark);
+        ctx.fillStyle = bg;
+        ctx.beginPath(); ctx.roundRect(-s / 2, -s / 2, s, s, 3.2); ctx.fill();
+        ctx.fillStyle = 'rgba(255,255,255,0.42)';
+        ctx.fillRect(-s / 2 + 2.2, -s / 2 + 2, s - 4.4, 3.6);
+        ctx.fillStyle = 'rgba(0,0,0,0.16)';
+        ctx.fillRect(-s / 2 + 2, s / 2 - 4.2, s - 4, 2.6);
+        ctx.strokeStyle = '#1E1B2E'; ctx.lineWidth = 1.9;
+        ctx.beginPath(); ctx.roundRect(-s / 2, -s / 2, s, s, 3.2); ctx.stroke();
       }
 
       if (hasIvy) {
