@@ -26,6 +26,8 @@
       { id: 'platform', icon: '🏰', name: 'Лакомый кусочек', school: 'Строительство', desc: 'Создаёт в воздухе неподвижную платформу-опору, с которой можно продолжить стройку, если башня зашаталась.', manaCost: 1, unlockPrice: 0, upgradeBase: 140, reqLevel: 1, effect: (l) => l <= 1 ? 'небольшая платформа в воздухе (2 бл.)' : (l === 2 ? 'длинная платформа (в 2.5× длиннее — 5 бл.)' : 'замковая крыша с башенкой (5.5 бл.)') },
       { id: 'lightning', icon: '⚡', name: 'Молния', school: 'Буря', desc: 'Испепеляет неудобный кирпич башни или падающую фигуру. При появлении босса открывается отдельная кнопка молнии по боссу.', manaCost: 1, unlockPrice: 0, upgradeBase: 110, effect: (l) => l <= 1 ? 'базовый удар молнии' : (l === 2 ? 'шанс 25% сохранить ману' : 'шанс 45% сохранить ману') },
       { id: 'cement', icon: '🧱', name: 'Окаменение', school: 'Строительство', desc: 'Превращает падающий блок в неподвижный камень при касании — держит даже выступы на краю крыши.', manaCost: 1, unlockPrice: 0, upgradeBase: 95, reqLevel: 1, effect: (l) => l <= 1 ? 'каменеет падающая фигура' : (l === 2 ? 'она и кладка под ней — до 3 фигур' : 'до 6 фигур вокруг посадки') },
+      { id: 'gold', icon: '🪙', name: 'Золотая фигура', school: 'Алхимия', desc: 'Превращает падающую фигуру в чистое золото (снимает лёд!). При укладке приносит много монет.', manaCost: 1, unlockPrice: 0, upgradeBase: 120, reqLevel: 1, effect: (l) => l <= 1 ? 'золотой блок: +50 🪙 при укладке' : (l === 2 ? 'золотой блок: +85 🪙 при укладке' : 'золотой блок: +125 🪙 и +100 очков') },
+      { id: 'transform', icon: '🔮', name: 'Трансформация', school: 'Оккультизм', desc: 'Меняет форму падающей фигуры и накладывает случайный эффект — от золотой или каменной фигуры до коварного сюрприза.', manaCost: 1, unlockPrice: 0, upgradeBase: 135, reqLevel: 1, effect: (l) => l <= 1 ? 'смена формы • 55% удачного эффекта' : (l === 2 ? 'смена формы • 75% удачного эффекта' : 'смена формы • 90% удачного эффекта') },
       { id: 'vine', icon: '🌿', name: 'Плющ', school: 'Природа', desc: 'Оплетает верхние кирпичи лианами и скрепляет башню.', manaCost: 1, unlockPrice: 0, upgradeBase: 100, effect: (l) => l <= 1 ? '3 связки, дальность 3.4 бл.' : (l === 2 ? '5 связок, дальность 4.0 бл.' : '7 связок, дальность 4.6 бл.') },
       { id: 'balloons', icon: '🎈', name: 'Шары', school: 'Воздух', desc: 'Замедляет падение и стабилизирует укладку блоков.', manaCost: 1, unlockPrice: 90, upgradeBase: 110, effect: (l) => `замедление ${(8 + l * 3).toFixed(0)} с` },
       { id: 'trowel', icon: '🔨', name: 'Мастерок', school: 'Строительство', desc: 'Гасит дрожь верхних блоков и выравнивает шатающуюся башню.', manaCost: 1, unlockPrice: 140, upgradeBase: 120, reqLevel: 2, effect: (l) => `${5 + l * 3} верхних блоков, ${4 + l * 2} с стабилизации` },
@@ -47,6 +49,13 @@
       { id: 'crimson', name: 'Алая пироманта', desc: 'Огненное облачение магистра стихий.', price: 200, primary: '#DC2626', stroke: '#7F1D1D', tunic: '#F59E0B' },
       { id: 'grandmaster', name: 'Обсидиан-Золото', desc: 'Элитная мантия Грандмастера Дуэльного Клуба.', price: 360, primary: '#181825', stroke: '#D4AF37', tunic: '#D4AF37' },
       { id: 'jester', name: 'Мантия Шута', desc: 'Трофей дуэли с Шутом Хаосом.', price: 0, reqTrophy: 'trophy_jester', primary: '#DB2777', stroke: '#831843', tunic: '#FACC15' },
+    ],
+    hats: [
+      { id: 'none', name: 'Без шляпы', desc: 'Классический капюшон мантии.', price: 0, color: '#64748B', band: '#94A3B8', style: 'none' },
+      { id: 'cone', name: 'Колпак ученика', desc: 'Остроконечная шляпа волшебника с золотой лентой.', price: 70, color: '#4338CA', band: '#FACC15', style: 'cone' },
+      { id: 'star', name: 'Звёздный колпак', desc: 'Глубокий синий колпак, усыпанный звёздами.', price: 140, color: '#1E3A8A', band: '#38BDF8', style: 'star' },
+      { id: 'tophat', name: 'Цилиндр фокусника', desc: 'Элегантный тёмный цилиндр с алой лентой.', price: 180, color: '#18181B', band: '#E11D48', style: 'tophat' },
+      { id: 'crown', name: 'Золотая корона', desc: 'Корона мастера небесных башен.', price: 240, color: '#FACC15', band: '#F59E0B', style: 'crown' },
     ],
     foundations: [
       { id: 'stone', name: 'Каменный базовый', desc: 'Стандартная каменная башня (ширина 100%).', price: 0, reqLevel: 1, widthMult: 1.0, friction: 0.98 },
@@ -125,10 +134,119 @@
     { id: 'full99', icon: '🧱', name: 'Мастер кладки', desc: 'Уложить 50 кирпичей за один забег' },
     { id: 'caster', icon: '✨', name: 'Мастер заклинаний', desc: 'Применить 10 заклинаний за один забег' },
     { id: 'treasurer', icon: '🪙', name: 'Казначей', desc: 'Накопить 1000 монет' },
+    { id: 'diploma_1', icon: '🎓', name: 'Магистр Основологии', desc: 'Собрать все 6 звёзд в Уроке 1 «Основология»' },
+    { id: 'diploma_2', icon: '🎓', name: 'Магистр Гравитрюков', desc: 'Собрать все 7 звёзд в Уроке 2 «Гравитрюки»' },
+    { id: 'diploma_3', icon: '🎓', name: 'Магистр Эконометрии', desc: 'Собрать все 9 звёзд в Уроке 3 «Эконометрия»' },
+    { id: 'diploma_4', icon: '🎓', name: 'Магистр Архитектации', desc: 'Собрать все 10 звёзд в Уроке 4 «Архитектация»' },
+    { id: 'diploma_5', icon: '🎓', name: 'Выпускник Академии', desc: 'Собрать все 10 звёзд в Уроке 5 «Оккультизм»' },
+    { id: 'diploma_6', icon: '🏅', name: '5+ Магистр Основологии', desc: 'Собрать все 5 звёзд в Уроке 6 «Магистр — Основология»' },
+    { id: 'diploma_7', icon: '🏅', name: '5+ Магистр Гравитрюков', desc: 'Собрать все 5 звёзд в Уроке 7 «Магистр — Гравитрюки»' },
+    { id: 'grand_master_7', icon: '👑', name: 'Великий Маг-Магистр', desc: 'Пройти все 7 уроков Академии 99 Bricks' },
   ];
 
+  // Кампания Академии: все 7 уроков доступны полностью (1–5 базовый курс + 6–7 Магистр на 5+)
+  const ACADEMY_LESSONS = [
+    { id: 1, name: 'Основология', title: 'Магистр Основологии', ready: true, desc: 'Основы строительства башни, флаги-жизни, мана, заклинание Молния и встреча с Большим Борисом.', rewardCoins: 250, rewardXp: 150, trophy: 'diploma_1' },
+    { id: 2, name: 'Гравитрюки', title: 'Магистр Гравитрюков', ready: true, desc: 'Окаменение через летающие сферы, защита от боссов молнией, башня без вращения и шляпа волшебника.', rewardCoins: 400, rewardXp: 200, trophy: 'diploma_2' },
+    { id: 3, name: 'Эконометрия', title: 'Магистр Эконометрии', ready: true, desc: 'Заклинание «Золотая фигура», превращение льда в золото, заработок монет и испытания на точность.', rewardCoins: 600, rewardXp: 280, trophy: 'diploma_3' },
+    { id: 4, name: 'Архитектация', title: 'Магистр Архитектации', ready: true, desc: 'Заклинание «Лакомый кусочек» (воздушная опора), снимок башни 📷, высота без маны и уровень башни 4.', rewardCoins: 800, rewardXp: 350, trophy: 'diploma_4' },
+    { id: 5, name: 'Оккультизм', title: 'Выпускник Академии', ready: true, desc: 'Заклинание «Трансформация», 4 разных заклинания, сбивание птиц, уровень башни 5 и 1000 м!', rewardCoins: 1000, rewardXp: 450, trophy: 'diploma_5' },
+    { id: 6, name: 'Магистр — Основология (5+)', title: '5+ Магистр Основологии', ready: true, desc: 'Экзамен на 5+: макс. заклинание, 500 м без вращения, 175 фигур и уровень башни 6!', rewardCoins: 5000, rewardXp: 600, trophy: 'diploma_6' },
+    { id: 7, name: 'Магистр — Гравитрюки (5+)', title: '5+ Магистр Гравитрюков', ready: true, desc: 'Экзамен на 5+: 20 фигур Резвого Романа, 1250 м, 5 окаменений, 199 фигур и 300 м без вращения и маны!', rewardCoins: 7500, rewardXp: 900, trophy: 'diploma_7' },
+  ];
+
+  // 6 звёзд диплома Урока 1 «Основология» (одновременно отображаются до 3 активных заданий)
+  const LESSON1_TASKS = [
+    { id: 'l1_towers3', title: 'Построй не менее 3 башен (≥ 5 фигур)', target: 3, rewardCoins: 60, rewardXp: 40 },
+    { id: 'l1_no_drop_lv2', title: 'Достигни уровня башни 2 (300м), не уронив ни одной фигуры', target: 300, rewardCoins: 90, rewardXp: 60 },
+    { id: 'l1_height400', title: 'Достигни высоты в 400 метров', target: 400, rewardCoins: 85, rewardXp: 55 },
+    { id: 'l1_stack15', title: 'Поставь 15 фигур в башню до уровня 2 (до 300м)', target: 15, rewardCoins: 95, rewardXp: 65 },
+    { id: 'l1_max_spell', title: 'Примени заклинание, улучшенное до максимума (Ур. 3)', target: 1, rewardCoins: 110, rewardXp: 70 },
+    { id: 'l1_height600', title: 'Достигни высоты 600м (Уровень башни 3)', target: 600, rewardCoins: 130, rewardXp: 90 },
+  ];
+
+  // 7 звёзд диплома Урока 2 «Гравитрюки» (по прохождению №2)
+  const LESSON2_TASKS = [
+    { id: 'l2_boss1', title: 'Справься с 1 проклятием завистливого колдуна', target: 1, rewardCoins: 75, rewardXp: 50 },
+    { id: 'l2_cement5', title: 'Примени «Окаменение» не менее 5 раз', target: 5, rewardCoins: 90, rewardXp: 60 },
+    { id: 'l2_bricks30', title: 'Построй башню из 30 фигур за один забег', target: 30, rewardCoins: 100, rewardXp: 65 },
+    { id: 'l2_stack8', title: 'Поставь 8 фигур подряд без падений до 300м', target: 8, rewardCoins: 95, rewardXp: 65 },
+    { id: 'l2_norotate250', title: 'Достигни высоты 250м, не вращая фигуры', target: 250, rewardCoins: 120, rewardXp: 80 },
+    { id: 'l2_buy_hat', title: 'Купи в магазине шляпу и надень её', target: 1, rewardCoins: 80, rewardXp: 55 },
+    { id: 'l2_height500', title: 'Достигни высоты 500 метров', target: 500, rewardCoins: 140, rewardXp: 95 },
+  ];
+
+  // 9 звёзд диплома Урока 3 «Эконометрия» (по прохождению №3)
+  const LESSON3_TASKS = [
+    { id: 'l3_upgraded_spell', title: 'Примени заклинание, улучшенное до Ур. 2 или выше', target: 1, rewardCoins: 80, rewardXp: 55 },
+    { id: 'l3_coins3000', title: 'Заработай на этом уроке 3 000 монет', target: 3000, rewardCoins: 180, rewardXp: 110 },
+    { id: 'l3_ice_to_gold', title: 'Преврати 1 ледяную фигуру в золотую', target: 1, rewardCoins: 95, rewardXp: 65 },
+    { id: 'l3_coins250_lv1', title: 'Заработай 250 монет до уровня башни 2 (до 300м)', target: 250, rewardCoins: 100, rewardXp: 70 },
+    { id: 'l3_coins500_run', title: 'Заработай 500 монет на одной башне', target: 500, rewardCoins: 120, rewardXp: 80 },
+    { id: 'l3_nodrop400', title: 'Достигни высоты 400м, не уронив ни одной фигуры', target: 400, rewardCoins: 130, rewardXp: 85 },
+    { id: 'l3_gold2', title: 'Построй башню с помощью 2 золотых фигур', target: 2, rewardCoins: 100, rewardXp: 65 },
+    { id: 'l3_norotate300', title: 'Достигни высоты 300м, не вращая фигуры', target: 300, rewardCoins: 140, rewardXp: 90 },
+    { id: 'l3_gold5', title: 'Построй башню с помощью 5 золотых фигур', target: 5, rewardCoins: 160, rewardXp: 100 },
+  ];
+
+  // 10 звёзд диплома Урока 4 «Архитектация» (по прохождению №4)
+  const LESSON4_TASKS = [
+    { id: 'l4_bricks75', title: 'Построй башню из 75 фигур за один забег', target: 75, rewardCoins: 150, rewardXp: 95 },
+    { id: 'l4_height3000', title: 'Построй башни общей высотой 3 000 м на этом уроке', target: 3000, rewardCoins: 180, rewardXp: 115 },
+    { id: 'l4_photo', title: 'Нажми значок фотоаппарата 📷 и сделай снимок башни', target: 1, rewardCoins: 70, rewardXp: 45 },
+    { id: 'l4_nomana350', title: 'Достигни 350 м, не используя ману', target: 350, rewardCoins: 135, rewardXp: 85 },
+    { id: 'l4_tower_lv4', title: 'Достигни уровня башни 4 (1 000 м)', target: 4, rewardCoins: 190, rewardXp: 120 },
+    { id: 'l4_platform2', title: 'Используй «Лакомый кусочек» 2 раза на одной башне', target: 2, rewardCoins: 110, rewardXp: 70 },
+    { id: 'l4_coins750', title: 'Заработай 750 монет на одной башне', target: 750, rewardCoins: 145, rewardXp: 90 },
+    { id: 'l4_height750', title: 'Достигни высоты 750 метров', target: 750, rewardCoins: 150, rewardXp: 95 },
+    { id: 'l4_bosses4', title: 'Справься с 4 проклятиями колдунов на одной башне', target: 4, rewardCoins: 165, rewardXp: 105 },
+    { id: 'l4_platform5', title: 'Используй «Лакомый кусочек» 5 раз на одной башне', target: 5, rewardCoins: 175, rewardXp: 110 },
+  ];
+
+  // 10 звёзд диплома Урока 5 «Оккультизм» (по прохождению №5)
+  const LESSON5_TASKS = [
+    { id: 'l5_spells4', title: 'Примени 4 различных заклинания на одной башне', target: 4, rewardCoins: 125, rewardXp: 80 },
+    { id: 'l5_stack50', title: 'Поставь 50 фигур друг на друга до уровня 2 (до 300 м)', target: 50, rewardCoins: 165, rewardXp: 105 },
+    { id: 'l5_height4000', title: 'Построй башни общей высотой 4 000 м на этом уроке', target: 4000, rewardCoins: 210, rewardXp: 135 },
+    { id: 'l5_tower_lv5', title: 'Достигни уровня башни 5 (1 250 м)', target: 5, rewardCoins: 240, rewardXp: 150 },
+    { id: 'l5_transform2', title: 'Примени «Трансформацию» к 2 фигурам на одной башне', target: 2, rewardCoins: 120, rewardXp: 80 },
+    { id: 'l5_norotate450', title: 'Достигни 450 м, не вращая фигуры', target: 450, rewardCoins: 190, rewardXp: 120 },
+    { id: 'l5_birds3', title: 'Сбей 3 птиц на одной башне (тап по пролетающим птицам)', target: 3, rewardCoins: 115, rewardXp: 75 },
+    { id: 'l5_nomana500', title: 'Достигни 500 м, не используя ману', target: 500, rewardCoins: 185, rewardXp: 120 },
+    { id: 'l5_nodrop550', title: 'Достигни 550 м, не уронив ни одной фигуры', target: 550, rewardCoins: 200, rewardXp: 130 },
+    { id: 'l5_height1000', title: 'Достигни высоты 1 000 метров за один забег', target: 1000, rewardCoins: 220, rewardXp: 140 },
+  ];
+
+  // 5 звёзд диплома 5+ Урока 6 «Магистр — Основология» (по прохождению №6)
+  const LESSON6_TASKS = [
+    { id: 'l6_max_spell', title: 'Примени заклинание, улучшенное до максимума (Ур. 3)', target: 1, rewardCoins: 180, rewardXp: 110 },
+    { id: 'l6_norotate500', title: 'Достигни 500 м, не вращая фигуры', target: 500, rewardCoins: 300, rewardXp: 180 },
+    { id: 'l6_coins1500', title: 'Заработай 1 500 монет на одной башне', target: 1500, rewardCoins: 320, rewardXp: 190 },
+    { id: 'l6_bricks175', title: 'Построй башню из 175 фигур за один забег', target: 175, rewardCoins: 420, rewardXp: 240 },
+    { id: 'l6_tower_lv6', title: 'Достигни уровня башни 6 (1 500 м)', target: 6, rewardCoins: 480, rewardXp: 280 },
+  ];
+
+  // 5 звёзд диплома 5+ Урока 7 «Магистр — Гравитрюки» (по прохождению №7)
+  const LESSON7_TASKS = [
+    { id: 'l7_roman20', title: 'Справься с 20 скоростными фигурами Резвого Романа на одной башне', target: 20, rewardCoins: 420, rewardXp: 250 },
+    { id: 'l7_height1250', title: 'Достигни высоты в 1 250 метров за один забег', target: 1250, rewardCoins: 400, rewardXp: 240 },
+    { id: 'l7_cement5_run', title: 'Примени «Окаменение» не менее 5 раз на одной башне', target: 5, rewardCoins: 280, rewardXp: 170 },
+    { id: 'l7_lv2_norot_nomana', title: 'Достигни уровня башни 2 (300 м), не вращая фигуры и не используя ману', target: 300, rewardCoins: 360, rewardXp: 210 },
+    { id: 'l7_bricks199', title: 'Построй башню из 199 фигур за один забег', target: 199, rewardCoins: 550, rewardXp: 320 },
+  ];
+
+  function getLessonTasks(lessonId) {
+    if (lessonId === 7) return LESSON7_TASKS;
+    if (lessonId === 6) return LESSON6_TASKS;
+    if (lessonId === 5) return LESSON5_TASKS;
+    if (lessonId === 4) return LESSON4_TASKS;
+    if (lessonId === 3) return LESSON3_TASKS;
+    if (lessonId === 2) return LESSON2_TASKS;
+    return LESSON1_TASKS;
+  }
+
   const MAX_SPELL_LEVEL = 3;
-  const DEFAULT_SPELL_ORDER = ['lightning', 'platform', 'cement', 'vine', 'balloons', 'trowel', 'shield'];
+  const DEFAULT_SPELL_ORDER = ['lightning', 'platform', 'cement', 'gold', 'transform', 'vine', 'balloons', 'trowel', 'shield'];
 
   function defaultAcademy() {
     return {
@@ -137,11 +255,13 @@
       xp: 0,
       bestScore: 0,
       bestHeight: 0,
-      spells: { platform: 1, lightning: 1, cement: 1, vine: 1, balloons: 0, trowel: 0, shield: 0 },
+      spells: { platform: 1, lightning: 1, cement: 1, gold: 1, transform: 1, vine: 1, balloons: 0, trowel: 0, shield: 0 },
       ownedWands: ['apprentice'],
       equippedWand: 'apprentice',
       ownedRobes: ['green'],
       equippedRobe: 'green',
+      ownedHats: ['none'],
+      equippedHat: 'none',
       ownedFoundations: ['stone'],
       equippedFoundation: 'stone',
       upgrades: { hearts: 0, mana: 0, orbLuck: 0 },
@@ -150,6 +270,34 @@
       rivalWins: {},
       selectedRival: 'cloudy',
       stats: { runs: 0, duels: 0, wins: 0, bricks: 0 },
+      campaign: {
+        currentLesson: 1,
+        completedLessons: [],
+        tutorialDone: false,
+        manaIntroDone: false,
+        lesson2IntroDone: false,
+        lesson2BossTipDone: false,
+        lesson1Done: [],
+        lesson1Towers: 0,
+        lesson2Done: [],
+        lesson2Cement: 0,
+        lesson2Bosses: 0,
+        lesson3IntroDone: false,
+        lesson3Done: [],
+        lesson3Coins: 0,
+        lesson3IceToGold: 0,
+        lesson4IntroDone: false,
+        lesson4Done: [],
+        lesson4Height: 0,
+        lesson4Photo: false,
+        lesson5IntroDone: false,
+        lesson5Done: [],
+        lesson5Height: 0,
+        lesson6IntroDone: false,
+        lesson6Done: [],
+        lesson7IntroDone: false,
+        lesson7Done: []
+      },
       missions: [
         { ...ACADEMY_CATALOG.missionPool[0], progress: 0 },
         { ...ACADEMY_CATALOG.missionPool[2], progress: 0 },
@@ -177,10 +325,33 @@
     a.trophies = Array.isArray(a.trophies) ? a.trophies : [];
     a.rivalWins = a.rivalWins && typeof a.rivalWins === 'object' ? a.rivalWins : {};
     a.stats = { ...base.stats, ...(a.stats || {}) };
+    const cp = { ...base.campaign, ...(a.campaign || {}) };
+    cp.completedLessons = Array.isArray(cp.completedLessons) ? cp.completedLessons : [];
+    cp.lesson1Done = Array.isArray(cp.lesson1Done) ? cp.lesson1Done : [];
+    cp.lesson1Towers = Math.max(0, Number(cp.lesson1Towers) || 0);
+    cp.lesson2Done = Array.isArray(cp.lesson2Done) ? cp.lesson2Done : [];
+    cp.lesson2Cement = Math.max(0, Number(cp.lesson2Cement) || 0);
+    cp.lesson2Bosses = Math.max(0, Number(cp.lesson2Bosses) || 0);
+    cp.lesson3Done = Array.isArray(cp.lesson3Done) ? cp.lesson3Done : [];
+    cp.lesson3Coins = Math.max(0, Number(cp.lesson3Coins) || 0);
+    cp.lesson3IceToGold = Math.max(0, Number(cp.lesson3IceToGold) || 0);
+    cp.lesson4Done = Array.isArray(cp.lesson4Done) ? cp.lesson4Done : [];
+    cp.lesson4Height = Math.max(0, Number(cp.lesson4Height) || 0);
+    cp.lesson4Photo = !!cp.lesson4Photo;
+    cp.lesson5Done = Array.isArray(cp.lesson5Done) ? cp.lesson5Done : [];
+    cp.lesson5Height = Math.max(0, Number(cp.lesson5Height) || 0);
+    cp.lesson6Done = Array.isArray(cp.lesson6Done) ? cp.lesson6Done : [];
+    cp.lesson7Done = Array.isArray(cp.lesson7Done) ? cp.lesson7Done : [];
+    cp.currentLesson = Math.max(1, Math.min(7, Number(cp.currentLesson) || 1));
+    if (!a.spells.gold) a.spells.gold = 1;
+    if (!a.spells.transform) a.spells.transform = 1;
+    a.campaign = cp;
     a.selectedRival = a.selectedRival || 'cloudy';
     a.ownedWands = Array.isArray(a.ownedWands) && a.ownedWands.length ? a.ownedWands : ['apprentice'];
     if (!a.ownedWands.includes(a.equippedWand)) a.equippedWand = a.ownedWands[0];
     a.ownedRobes = Array.isArray(a.ownedRobes) && a.ownedRobes.length ? a.ownedRobes : ['green'];
+    a.ownedHats = Array.isArray(a.ownedHats) && a.ownedHats.length ? a.ownedHats : ['none'];
+    if (!a.ownedHats.includes(a.equippedHat)) a.equippedHat = 'none';
     a.ownedFoundations = Array.isArray(a.ownedFoundations) && a.ownedFoundations.length ? a.ownedFoundations : ['stone'];
     if (!Array.isArray(a.missions) || a.missions.length === 0) {
       a.missions = base.missions;
@@ -310,8 +481,8 @@
     const METERS_PER_BLOCK = 20; // 15 блоков = 300 м, как в оригинале 99 Bricks
     const BASE_PEDESTAL_W = BLOCK_SIZE * 7.5;
     const PEDESTAL_H = 80;
-    const AMBIENT_WIND_BASE = 0.0000042; // очень мягкий ветер, заметный только на высоте
-    const CURSE_WIND_BASE = 0.0000078;
+    const AMBIENT_DRIFT_MAX = 0; // в обычном забеге ветер НЕ сдвигает фигуры и НЕ сталкивает башню
+    const CURSE_DRIFT_SPEED = 4.5; // еле заметный снос только падающей фигуры при проклятии «Ветер» в дуэли
 
     const TETROMINOES = {
       I: { cells: [[-1.5, 0], [-0.5, 0], [0.5, 0], [1.5, 0]], fill: '#A855F7', light: '#E9D5FF', dark: '#7E22CE' },
@@ -336,6 +507,9 @@
               <div class="flex items-center gap-2">
                 <button id="wa-pause-btn" type="button" title="Пауза (P / Esc)" class="w-8 h-8 rounded-lg bg-[#7A4B1E] hover:bg-[#5C3614] text-amber-100 flex items-center justify-center font-bold text-sm shadow transition-colors">
                   ⏸
+                </button>
+                <button id="wa-photo-btn" type="button" title="Снимок башни (PNG)" class="w-8 h-8 rounded-lg bg-[#7A4B1E] hover:bg-[#5C3614] text-amber-100 flex items-center justify-center text-sm shadow transition-colors">
+                  📷
                 </button>
                 <div class="leading-tight">
                   <div class="text-[9px] uppercase text-[#78350F] font-bold">Высота / Рубеж</div>
@@ -366,6 +540,22 @@
                 <div id="wa-modifier-banner-inner" class="inline-block px-3 py-1.5 rounded-xl bg-purple-950/92 border border-purple-400/70 text-purple-100 text-xs font-bold shadow-lg"></div>
               </div>
 
+              <!-- Mentor Lesson 1 Tutorial / Tip Overlay (Non-blocking bottom parchment strip) -->
+              <div id="wa-mentor-box" class="hidden absolute bottom-2.5 left-2.5 right-2.5 z-15">
+                <div class="wa-wood-board rounded-xl p-1">
+                  <div class="wa-parchment rounded-lg px-3 py-2 flex items-center justify-between gap-2 text-left">
+                    <div class="flex items-center gap-2 min-w-0">
+                      <span class="text-xl shrink-0">🧙‍♂️</span>
+                      <div class="min-w-0 leading-tight">
+                        <div id="wa-mentor-title" class="text-[10px] font-extrabold uppercase tracking-wider text-[#9F1239]">Урок 1: Основология</div>
+                        <div id="wa-mentor-text" class="text-[11px] font-semibold text-[#3E2209] leading-snug"></div>
+                      </div>
+                    </div>
+                    <button id="wa-mentor-skip" type="button" class="px-2 py-1 rounded-lg bg-[#7A4B1E] text-amber-100 text-[10px] font-bold shrink-0 hover:bg-[#5C3614]">Ок</button>
+                  </div>
+                </div>
+              </div>
+
               <!-- Pause Overlay -->
               <div id="wa-pause-overlay" class="hidden absolute inset-0 bg-obsidian/80 backdrop-blur-sm flex items-center justify-center p-4 text-center z-20">
                 <div class="wa-wood-board rounded-2xl p-2 w-full max-w-[300px]">
@@ -392,7 +582,10 @@
                     <div id="wa-ov-rewards" class="bg-[#4A2A0E]/12 border border-[#7A4B1E]/30 rounded-xl p-2.5 text-xs font-bold text-[#3E2209]"></div>
                     <div class="pt-1 flex flex-col gap-2">
                       <button id="wa-restart-btn" type="button" class="gold-btn w-full py-2.5 rounded-xl text-xs uppercase tracking-wider">Играть снова</button>
-                      <button id="wa-end-shop-btn" type="button" class="w-full py-2 rounded-xl text-xs uppercase tracking-wider font-bold bg-[#7A4B1E] text-amber-100 hover:bg-[#5C3614]">Магазин Академии</button>
+                      <div class="grid grid-cols-2 gap-1.5">
+                        <button id="wa-end-photo-btn" type="button" class="py-2 rounded-xl text-xs font-bold bg-[#4A2A0E]/15 text-[#3E2209] border border-[#7A4B1E]/40 hover:bg-[#4A2A0E]/25">📷 Снимок</button>
+                        <button id="wa-end-shop-btn" type="button" class="py-2 rounded-xl text-xs uppercase tracking-wider font-bold bg-[#7A4B1E] text-amber-100 hover:bg-[#5C3614]">Магазин</button>
+                      </div>
                     </div>
                   </div>
                 </div>
@@ -462,7 +655,7 @@
             <div id="wa-spells-grid" class="grid grid-cols-2 gap-2"></div>
 
             <div class="text-[11px] text-muted leading-snug">
-              Каждое заклинание стоит <strong class="text-purple-300">1 ману</strong> (ромбы на экране или клавиши <strong class="text-ivory">1–5</strong>, молния по боссу — <strong class="text-amber-300">B</strong>). Ловите летающие сферы в небе.
+              Доступно <strong class="text-ivory">1 активное заклинание</strong> (клавиша <strong class="text-ivory">1 / E</strong> или ромб справа). Чтобы <strong class="text-purple-300">сменить заклинание</strong> и пополнить ману — ловите летающие сферы в небе!
             </div>
 
             ${hasRival ? `
@@ -497,12 +690,16 @@
             </div>
 
             <div class="pt-2 border-t border-gold/15 space-y-1.5">
-              <div class="text-[10px] uppercase tracking-[0.18em] text-muted font-semibold">Задания Академии</div>
+              <div class="flex items-center justify-between gap-2">
+                <div id="wa-lesson-heading" class="text-[10px] uppercase tracking-[0.16em] text-gold font-bold">🎓 Урок 1: Основология</div>
+                <button id="wa-open-lessons-btn" type="button" class="text-[10px] text-amber-300 hover:underline font-semibold">Диплом и 7 уроков →</button>
+              </div>
+              <div id="wa-lesson-stars" class="flex items-center justify-between text-[11px] bg-obsidian/70 border border-gold/20 rounded-lg px-2.5 py-1.5"></div>
               <div id="wa-missions-list" class="space-y-1.5"></div>
             </div>
 
             <div class="text-[10px] text-muted pt-1 border-t border-gold/10 leading-relaxed">
-              <strong class="text-gold">Управление:</strong> ←/→ (или свайп) • ↑/R/тап поворот • ↓/Пробел быстрое ускорение • <strong class="text-ivory">1–5</strong> заклинания • <strong class="text-amber-300">B</strong> молния по боссу • <strong class="text-ivory">P / Esc</strong> пауза
+              <strong class="text-gold">Управление:</strong> ←/→ (или свайп) • ↑/R/тап поворот • ↓/Пробел быстрое ускорение • <strong class="text-ivory">1 / E</strong> заклинание • <strong class="text-amber-300">B</strong> молния по боссу • <strong class="text-ivory">P / Esc</strong> пауза
             </div>
           </div>
         </div>
@@ -552,6 +749,7 @@
     let stabilityBonus = 0;
     let mana = 3;
     let freeLightningLeft = 0;
+    let currentSpellId = 'platform';
     let gameStatus = 'playing'; // 'playing' | 'waiting_rival' | 'finished'
     let cameraY = 0;
     let spawnDelayTimer = 0;
@@ -561,7 +759,11 @@
     let lastSyncTime = 0;
     let animClock = 0;
 
-    let runStats = { casts: 0, cement: 0, ruby: 0 };
+    let photoFlashTimer = 0;
+    let runStats = { casts: 0, manaSpent: 0, cement: 0, ruby: 0, drops: 0, bricksBeforeLv2: 0, castMaxSpell: false, castUpgradedSpell: false, reachedLv2NoDrop: false, rotated: false, bossesHandled: 0, romanPieces: 0, goldPlaced: 0, iceToGold: 0, coinsBeforeLv2: 0, platformsUsed: 0, transforms: 0, birdsHit: 0, photoTaken: false, usedSpells: new Set() };
+    let mentorStep = 0; // 0=off, 1..5=L1, 6..7=L2, 8=L3, 9=L4, 10=L5, 11=L6(5+), 12=L7(5+)
+    let mentorAutoTimer = 0;
+    let firstBossOfRun = true;
 
     // Wizards, Wind, Bosses & Orbs
     let wizardState = { mood: 'happy', timer: 0, castGlow: 0, x: 148, y: -115 };
@@ -724,7 +926,7 @@
     }
 
     function getPieceBlockSize(mode) {
-      return mode === 'giant' ? BLOCK_SIZE * 1.35 : BLOCK_SIZE;
+      return (mode === 'giant' || mode === 'giant_cement') ? BLOCK_SIZE * 1.35 : BLOCK_SIZE;
     }
 
     function getPieceWorldBlocks(x, y, shapeKey, angleIndex, mode = 'normal') {
@@ -788,6 +990,16 @@
       score = Math.round(maxHeight * 3) + bricksPlaced * 25 + stabilityBonus + rubyBonus;
     }
 
+    function addRunCoins(amount) {
+      const add = Math.max(0, Math.round(amount || 0));
+      if (!add) return;
+      runCoins += add;
+      if (towerLevel === 1 && currentHeight < 300) runStats.coinsBeforeLv2 += add;
+      if (!hasRival && getActiveLessonId() === 3) {
+        prof.campaign.lesson3Coins = (prof.campaign.lesson3Coins || 0) + add;
+      }
+    }
+
     function spawnNextPiece() {
       if (gameStatus !== 'playing') return;
       if (hasRival && bricksLeft <= 0) {
@@ -813,7 +1025,12 @@
         fogAge: 0,
         rush: false,
         hawked: false,
-        fastDrop: false
+        fastDrop: false,
+        lifting: false,
+        liftTargetY: spawnY,
+        pendingSpell: null,
+        pendingSpellLv: 1,
+        hoverPause: 0
       };
       if (activeBoss.state === 'casting' && bossQueue.length > 0) applyBossToPiece();
     }
@@ -860,18 +1077,20 @@
       );
 
       const isIce = mode === 'ice';
-      const isCement = mode === 'cement';
-      const isGiant = mode === 'giant';
+      const isCement = mode === 'cement' || mode === 'giant_cement';
+      const isGold = mode === 'gold';
+      const isGiant = mode === 'giant' || mode === 'giant_cement';
       const isRuby = mode === 'ruby';
       const cementLv = Math.max(1, prof.spells.cement || 1);
+      const goldLv = Math.min(MAX_SPELL_LEVEL, Math.max(1, activePiece.goldLv || prof.spells.gold || 1));
       const iceResist = !!getWand(prof).iceResist;
 
       const compound = Matter.Body.create({
         parts,
-        friction: isIce ? (iceResist ? 0.55 : 0.16) : (isCement ? 1.15 : 0.94),
-        frictionStatic: isIce ? (iceResist ? 0.72 : 0.22) : (isCement ? 1.6 : 1.4),
+        friction: isIce ? (iceResist ? 0.55 : 0.16) : (isCement ? 1.15 : (isGold ? 1.0 : 0.94)),
+        frictionStatic: isIce ? (iceResist ? 0.72 : 0.22) : (isCement ? 1.6 : (isGold ? 1.45 : 1.4)),
         restitution: activePiece.hawked ? 0.16 : 0.01,
-        density: isCement ? 0.0068 : (isGiant ? 0.0038 : 0.0026),
+        density: isCement ? 0.0068 : (isGold ? 0.0042 : (isGiant ? 0.0038 : 0.0026)),
         frictionAir: isIce ? 0.012 : (balloonsTimer > 0 ? 0.055 : 0.028),
         slop: 0.008
       });
@@ -893,15 +1112,26 @@
 
       bricksLeft = Math.max(0, bricksLeft - 1);
       bricksPlaced += 1;
+      if (activePiece.rush || fastFallTimer > 0) runStats.romanPieces += 1;
+      if (towerLevel === 1 && currentHeight < 300) runStats.bricksBeforeLv2 += 1;
       const coinStep = Math.max(1, Math.round(5 * (getWand(prof).coinMult || 1)));
-      runCoins += coinStep;
+      addRunCoins(coinStep);
 
       if (Math.abs(compound.position.x) < pedestalWidth * 0.35) {
         stabilityBonus += 10;
       }
-      if (isRuby) {
+      if (isGold) {
+        const rawGold = goldLv <= 1 ? 50 : (goldLv === 2 ? 85 : 125);
+        const goldCoins = Math.round(rawGold * (getWand(prof).coinMult || 1));
+        addRunCoins(goldCoins);
+        if (goldLv >= 3) rubyBonus += 100;
+        runStats.goldPlaced += 1;
+        addFloatingText(compound.position.x, compound.position.y - 20, goldLv >= 3 ? `+${goldCoins}🪙 +100 очк.` : `+${goldCoins}🪙 Золото!`, '#FDE047');
+        spawnParticles(compound.position.x, compound.position.y, '#FACC15', 18, 3.4);
+        Sound.win();
+      } else if (isRuby) {
         rubyBonus += 300;
-        runCoins += 25;
+        addRunCoins(25);
         runStats.ruby += 1;
         addFloatingText(compound.position.x, compound.position.y - 20, '+300 очк. +25🪙', '#FDA4AF');
         spawnParticles(compound.position.x, compound.position.y, '#F43F5E', 18, 3.4);
@@ -913,6 +1143,7 @@
         addFloatingText(compound.position.x, compound.position.y - 12, `+${coinStep}🪙`, '#FDE047');
         spawnParticles(compound.position.x, compound.position.y + 8, shape.light, 7, 1.8);
       }
+      checkLesson1ProgressLive();
 
       wizardState.mood = 'cheer';
       wizardState.timer = 0.7;
@@ -932,6 +1163,7 @@
       if (!collidesWithWorld(nextX, activePiece.y, activePiece.shapeKey, activePiece.angleIndex, activePiece.mode)) {
         activePiece.x = nextX;
         Sound.click();
+        if (mentorStep === 1) advanceMentorStep(2);
       }
     }
 
@@ -943,16 +1175,20 @@
         if (!collidesWithWorld(activePiece.x + dx, activePiece.y, activePiece.shapeKey, nextAngle, activePiece.mode)) {
           activePiece.x += dx;
           activePiece.angleIndex = nextAngle;
+          runStats.rotated = true;
           Sound.rotate();
+          if (mentorStep === 2) advanceMentorStep(3);
           return;
         }
       }
     }
 
     function triggerFastFall() {
-      if (!activePiece || gameStatus !== 'playing' || paused) return;
+      if (!activePiece || activePiece.lifting || gameStatus !== 'playing' || paused) return;
       activePiece.fastDrop = true;
+      activePiece.hoverPause = 0;
       Sound.click();
+      if (mentorStep === 3) advanceMentorStep(4);
     }
 
     // =====================================================================
@@ -965,19 +1201,204 @@
       spawnParticles(wizardState.x, wizardState.y - 16, color, 16, 3.2);
     }
 
-    function castSlot(slotIdx) {
+    function getUnlockedSpellPool() {
+      const owned = DEFAULT_SPELL_ORDER.filter((id) => (prof.spells[id] || 0) > 0);
+      return owned.length ? owned : ['platform'];
+    }
+
+    function pickNextRandomSpell(excludeId = null) {
+      const pool = getUnlockedSpellPool();
+      if (pool.length <= 1) return pool[0];
+      const candidates = excludeId ? pool.filter((id) => id !== excludeId) : pool;
+      return candidates[Math.floor(Math.random() * candidates.length)];
+    }
+
+    function castActiveSpell() {
       if (gameStatus !== 'playing' || paused) return;
-      const id = getLoadout(prof)[slotIdx];
-      if (!id) {
-        openAcademyShop('wands');
-        return;
+      if (!currentSpellId || (prof.spells[currentSpellId] || 0) <= 0) {
+        currentSpellId = pickNextRandomSpell(null);
       }
-      castSpell(id);
+      castSpell(currentSpellId);
+    }
+
+    function executeSpellEffect(spellId, lv) {
+      if (spellId === 'cement') {
+        runStats.cement++;
+        if (!hasRival && prof.campaign.currentLesson === 2) {
+          prof.campaign.lesson2Cement = (prof.campaign.lesson2Cement || 0) + 1;
+          saveAcademyProfile();
+        }
+        if (mentorStep === 6) dismissMentor();
+        triggerWizardCast('#CBD5E1');
+        if (activePiece) {
+          activePiece.mode = 'cement';
+          spawnParticles(activePiece.x, activePiece.y, '#CBD5E1', 16, 2.8);
+        } else {
+          nextSpecialMode = 'cement';
+        }
+        Sound.rotate();
+        addFloatingText(0, cameraY - 360, '🧱 Окаменение!', '#E2E8F0');
+      } else if (spellId === 'gold') {
+        if (mentorStep === 8) dismissMentor();
+        triggerWizardCast('#FACC15');
+        if (activePiece) {
+          const wasIce = activePiece.mode === 'ice';
+          activePiece.mode = 'gold';
+          activePiece.goldLv = lv;
+          spawnParticles(activePiece.x, activePiece.y, '#FACC15', 18, 3.0);
+          if (wasIce) {
+            runStats.iceToGold += 1;
+            if (!hasRival && getActiveLessonId() === 3) {
+              prof.campaign.lesson3IceToGold = (prof.campaign.lesson3IceToGold || 0) + 1;
+              saveAcademyProfile();
+            }
+            addFloatingText(activePiece.x, activePiece.y - 16, '🪙 Лёд → Золото!', '#FEF08A');
+            showModifierBanner('🪙 Ледяная фигура превращена в золото!', 'bonus');
+          } else {
+            addFloatingText(0, cameraY - 360, '🪙 Золотая фигура!', '#FDE047');
+          }
+        } else {
+          nextSpecialMode = 'gold';
+          addFloatingText(0, cameraY - 360, '🪙 Следующая — золотая!', '#FDE047');
+        }
+        Sound.win();
+      } else if (spellId === 'vine') {
+        triggerWizardCast('#4ADE80');
+        if (settledBodies.length >= 2) {
+          const topBody = [...settledBodies].sort((a, b) => a.position.y - b.position.y)[0];
+          attachVineToBody(topBody);
+        }
+        if (activePiece) {
+          activePiece.armedVine = true;
+          spawnParticles(activePiece.x, activePiece.y, '#4ADE80', 14, 2.5);
+        } else {
+          nextVineArmed = true;
+        }
+        Sound.win();
+        addFloatingText(0, cameraY - 360, '🌿 Плющ!', '#86EFAC');
+      } else if (spellId === 'transform') {
+        runStats.transforms += 1;
+        if (mentorStep === 10) dismissMentor();
+        triggerWizardCast('#C084FC');
+        if (!activePiece) spawnNextPiece();
+        if (activePiece) {
+          const otherShapes = SHAPE_KEYS.filter((k) => k !== activePiece.shapeKey);
+          const newShape = otherShapes[Math.floor(Math.random() * otherShapes.length)];
+          activePiece.shapeKey = newShape;
+          activePiece.angleIndex = 0;
+          const luckChance = lv <= 1 ? 0.55 : (lv === 2 ? 0.75 : 0.90);
+          const isLucky = Math.random() < luckChance;
+          if (isLucky) {
+            const roll = Math.random();
+            if (roll < 0.30) {
+              activePiece.mode = 'giant_cement';
+              addFloatingText(activePiece.x, activePiece.y - 16, '🔮 Большой камень!', '#E2E8F0');
+              showModifierBanner('🔮 Трансформация: большая окаменевшая фигура!', 'bonus');
+            } else if (roll < 0.58) {
+              activePiece.mode = 'gold';
+              activePiece.goldLv = lv;
+              addFloatingText(activePiece.x, activePiece.y - 16, '🔮 Золотая фигура!', '#FDE047');
+              showModifierBanner('🔮 Трансформация: фигура стала золотой!', 'bonus');
+            } else if (roll < 0.80) {
+              activePiece.mode = 'cement';
+              addFloatingText(activePiece.x, activePiece.y - 16, '🔮 Окаменение!', '#CBD5E1');
+              showModifierBanner('🔮 Трансформация: окаменевшая фигура!', 'bonus');
+            } else {
+              activePiece.shapeKey = 'O';
+              activePiece.mode = 'normal';
+              activePiece.armedVine = true;
+              addFloatingText(activePiece.x, activePiece.y - 16, '🔮 Удобный блок + Плющ!', '#86EFAC');
+              showModifierBanner('🔮 Трансформация: устойчивый квадрат с плющом!', 'bonus');
+            }
+            Sound.win();
+          } else {
+            const badRoll = Math.random();
+            if (badRoll < 0.38) {
+              activePiece.mode = 'ice';
+              snowTimer = Math.max(snowTimer, 5);
+              addFloatingText(activePiece.x, activePiece.y - 16, '🔮 Ой, лёд!', '#BAE6FD');
+              showModifierBanner('🔮 Трансформация: фигура превратилась в лёд!', 'curse');
+            } else if (badRoll < 0.72) {
+              activePiece.mode = 'giant';
+              addFloatingText(activePiece.x, activePiece.y - 16, '🔮 Ой, гигант!', '#FDE68A');
+              showModifierBanner('🔮 Трансформация: фигура стала гигантской!', 'curse');
+            } else {
+              activePiece.mode = 'normal';
+              activePiece.rush = true;
+              addFloatingText(activePiece.x, activePiece.y - 16, '🔮 Ой, ускорение!', '#FDA4AF');
+              showModifierBanner('🔮 Трансформация: фигура ускорилась!', 'curse');
+            }
+            Sound.loseLife();
+          }
+          let guard = 0;
+          while (guard < 12 && collidesWithWorld(activePiece.x, activePiece.y, activePiece.shapeKey, activePiece.angleIndex, activePiece.mode)) {
+            activePiece.y -= BLOCK_SIZE * 0.6;
+            guard++;
+          }
+          spawnParticles(activePiece.x, activePiece.y, '#C084FC', 20, 3.4);
+        }
+      } else if (spellId === 'platform') {
+        runStats.platformsUsed += 1;
+        if (mentorStep === 9) dismissMentor();
+        triggerWizardCast('#4ADE80');
+        spawnFloatingPlatform(lv);
+        Sound.win();
+      } else if (spellId === 'lightning') {
+        triggerWizardCast('#38BDF8');
+        const removable = [...settledBodies].filter((b) => !b.petrifiedTier);
+        if (removable.length > 0) {
+          // Убираем последнюю неудачно поставленную фигуру с башни (падающая уже вверху и даёт время!)
+          const target = removable[removable.length - 1];
+          lightningBolts.push({ x: target.position.x, y: target.position.y, life: 1.0, color: '#E0F2FE' });
+          spawnParticles(target.position.x, target.position.y, '#7DD3FC', 20, 4.0);
+          removeBodyAndConstraints(target);
+          addFloatingText(target.position.x, target.position.y - 20, '⚡ Убрано с башни!', '#7DD3FC');
+        } else if (activePiece) {
+          lightningBolts.push({ x: activePiece.x, y: activePiece.y, life: 1.0, color: '#E0F2FE' });
+          spawnParticles(activePiece.x, activePiece.y, '#7DD3FC', 20, 4.0);
+          activePiece = null;
+          spawnDelayTimer = 0.16;
+          addFloatingText(0, cameraY - 400, '⚡ Новая фигура!', '#7DD3FC');
+        }
+        screenShake = 5;
+        Sound.hit();
+      } else if (spellId === 'balloons') {
+        triggerWizardCast('#F472B6');
+        balloonsTimer = 8 + lv * 3;
+        Sound.rotate();
+        addFloatingText(0, cameraY - 360, `🎈 Замедление ${Math.round(balloonsTimer)}с!`, '#F9A8D4');
+      } else if (spellId === 'trowel') {
+        triggerWizardCast('#FBBF24');
+        const top = [...settledBodies].filter((b) => !b.isStatic).sort((a, b) => a.position.y - b.position.y).slice(0, 5 + lv * 3);
+        top.forEach((b) => {
+          Matter.Body.setVelocity(b, { x: b.velocity.x * 0.12, y: b.velocity.y * 0.12 });
+          Matter.Body.setAngularVelocity(b, b.angularVelocity * 0.08);
+          spawnParticles(b.position.x, b.position.y, '#FDE68A', 4, 1.4);
+        });
+        steadyTimer = 4 + lv * 2;
+        Sound.rotate();
+        addFloatingText(0, cameraY - 360, '🔨 Башня выровнена!', '#FDE68A');
+      } else if (spellId === 'shield') {
+        triggerWizardCast('#7DD3FC');
+        shieldTimer = 7 + lv * 3;
+        windTimer = 0;
+        windWarn = 0;
+        Sound.win();
+        showModifierBanner(`🛡️ Купол на ${Math.round(shieldTimer)} с: ветер и проклятия не пройдут`, 'bonus');
+        addFloatingText(0, cameraY - 360, '🛡️ Купол!', '#7DD3FC');
+      }
+      if (runStats.usedSpells) runStats.usedSpells.add(spellId);
+      if (lv >= 2) runStats.castUpgradedSpell = true;
+      if (lv >= MAX_SPELL_LEVEL) runStats.castMaxSpell = true;
+      if (mentorStep === 5) dismissMentor();
+      checkLesson1ProgressLive();
+      updateBricksHUD();
     }
 
     function castSpell(spellId) {
       if (gameStatus !== 'playing' || paused) return;
-      const lv = prof.spells[spellId] || 0;
+      if (activePiece && activePiece.lifting) return;
+      const lv = Math.min(MAX_SPELL_LEVEL, prof.spells[spellId] || 0);
       if (lv <= 0) {
         openAcademyShop('spells');
         return;
@@ -990,92 +1411,45 @@
         return;
       }
 
-      if (spellId === 'cement') {
-        mana -= cost;
-        runStats.casts++;
-        runStats.cement++;
-        triggerWizardCast('#CBD5E1');
-        if (activePiece) {
-          activePiece.mode = 'cement';
-          spawnParticles(activePiece.x, activePiece.y, '#CBD5E1', 14, 2.6);
-        } else {
-          nextSpecialMode = 'cement';
-        }
-        Sound.rotate();
-        addFloatingText(0, cameraY - 360, '🧱 Окаменение!', '#E2E8F0');
-      } else if (spellId === 'vine') {
-        mana -= cost;
-        runStats.casts++;
-        triggerWizardCast('#4ADE80');
-        if (settledBodies.length >= 2) {
-          const topBody = [...settledBodies].sort((a, b) => a.position.y - b.position.y)[0];
-          attachVineToBody(topBody);
-        }
-        if (activePiece) activePiece.armedVine = true;
-        else nextVineArmed = true;
-        Sound.win();
-        addFloatingText(0, cameraY - 360, '🌿 Плющ!', '#86EFAC');
-      } else if (spellId === 'platform') {
-        mana -= cost;
-        runStats.casts++;
-        triggerWizardCast('#4ADE80');
-        spawnFloatingPlatform(lv);
-        Sound.win();
-      } else if (spellId === 'lightning') {
+      // Списание маны (у Молнии с Ур. 2–3 есть шанс сохранить ману)
+      if (spellId === 'lightning') {
         const keepManaChance = lv <= 1 ? 0 : (lv === 2 ? 0.25 : 0.45);
         if (isFreeLightning) freeLightningLeft--;
         else if (Math.random() >= keepManaChance) mana -= cost;
         else addFloatingText(wizardState.x, wizardState.y - 34, '✦ Мана сохранена!', '#C084FC');
-        runStats.casts++;
-        triggerWizardCast('#38BDF8');
-        if (settledBodies.length > 0 && !activePiece) {
-          const target = [...settledBodies].filter((b) => !b.petrifiedTier).pop() || settledBodies[settledBodies.length - 1];
-          lightningBolts.push({ x: target.position.x, y: target.position.y, life: 1.0, color: '#E0F2FE' });
-          spawnParticles(target.position.x, target.position.y, '#7DD3FC', 20, 4.0);
-          removeBodyAndConstraints(target);
-          addFloatingText(target.position.x, target.position.y - 20, '⚡ Удалено!', '#7DD3FC');
-        } else if (activePiece) {
-          lightningBolts.push({ x: activePiece.x, y: activePiece.y, life: 1.0, color: '#E0F2FE' });
-          spawnParticles(activePiece.x, activePiece.y, '#7DD3FC', 20, 4.0);
-          activePiece = null;
-          spawnDelayTimer = 0.18;
-          addFloatingText(0, cameraY - 400, '⚡ Блок уничтожен!', '#7DD3FC');
+      } else {
+        mana -= cost;
+      }
+      runStats.casts++;
+      runStats.manaSpent++;
+
+      // Сначала фигура взлетает в самый верх, и только там применяется заклинание (чтобы было больше времени среагировать)
+      const topSpawnY = Math.min(cameraY - 465, computeTowerTopY() - 260);
+      softDropHeld = false;
+      if (activePiece) {
+        activePiece.fastDrop = false;
+        activePiece.rush = false;
+        if (activePiece.y > topSpawnY + 12) {
+          activePiece.lifting = true;
+          activePiece.liftTargetY = topSpawnY;
+          activePiece.pendingSpell = spellId;
+          activePiece.pendingSpellLv = lv;
+          wizardState.mood = 'cast';
+          wizardState.timer = 0.9;
+          wizardState.castGlow = 1.0;
+          Sound.rotate();
+          spawnParticles(activePiece.x, activePiece.y, '#E9D5FF', 10, 2.2);
+          updateBricksHUD();
+          return;
         }
-        screenShake = 5;
-        Sound.hit();
-      } else if (spellId === 'balloons') {
-        mana -= cost;
-        runStats.casts++;
-        triggerWizardCast('#F472B6');
-        balloonsTimer = 8 + lv * 3;
-        Sound.rotate();
-        addFloatingText(0, cameraY - 360, `🎈 Замедление ${Math.round(balloonsTimer)}с!`, '#F9A8D4');
-      } else if (spellId === 'trowel') {
-        mana -= cost;
-        runStats.casts++;
-        triggerWizardCast('#FBBF24');
-        const top = [...settledBodies].filter((b) => !b.isStatic).sort((a, b) => a.position.y - b.position.y).slice(0, 5 + lv * 3);
-        top.forEach((b) => {
-          Matter.Body.setVelocity(b, { x: b.velocity.x * 0.12, y: b.velocity.y * 0.12 });
-          Matter.Body.setAngularVelocity(b, b.angularVelocity * 0.08);
-          spawnParticles(b.position.x, b.position.y, '#FDE68A', 4, 1.4);
-        });
-        steadyTimer = 4 + lv * 2;
-        Sound.rotate();
-        addFloatingText(0, cameraY - 360, '🔨 Башня выровнена!', '#FDE68A');
-      } else if (spellId === 'shield') {
-        mana -= cost;
-        runStats.casts++;
-        triggerWizardCast('#7DD3FC');
-        shieldTimer = 7 + lv * 3;
-        windTimer = 0;
-        windWarn = 0;
-        Sound.win();
-        showModifierBanner(`🛡️ Купол на ${Math.round(shieldTimer)} с: ветер и проклятия не пройдут`, 'bonus');
-        addFloatingText(0, cameraY - 360, '🛡️ Купол!', '#7DD3FC');
+        activePiece.y = topSpawnY;
+        activePiece.hoverPause = 0.35;
+      } else {
+        spawnNextPiece();
+        if (activePiece) activePiece.hoverPause = 0.35;
       }
 
-      updateBricksHUD();
+      executeSpellEffect(spellId, lv);
     }
 
     function spawnFloatingPlatform(level) {
@@ -1176,6 +1550,8 @@
       else addFloatingText(wizardState.x, wizardState.y - 34, '✦ Мана сохранена!', '#C084FC');
 
       runStats.casts++;
+      runStats.manaSpent++;
+      if (runStats.usedSpells) runStats.usedSpells.add('boss_zap');
       triggerWizardCast('#FACC15');
 
       const bx = activeBoss.x;
@@ -1201,12 +1577,19 @@
       activeBoss.delayTimer = 0;
       activeBoss.lingerTimer = 0;
 
-      runCoins += 25;
+      runStats.bossesHandled += 1;
+      if (!hasRival && prof.campaign.currentLesson === 2) {
+        prof.campaign.lesson2Bosses = (prof.campaign.lesson2Bosses || 0) + 1;
+        saveAcademyProfile();
+      }
+      if (mentorStep === 7) dismissMentor();
+      addRunCoins(25);
       screenShake = 9;
       Sound.hit();
       Sound.sunk();
       addFloatingText(bx, by - 26, '⚡ Поджарен! +25🪙', '#FDE047');
       showModifierBanner(`⚡ ${meta.name} сбит молнией и улетел в пепле! +25 🪙`, 'bonus');
+      checkLesson1ProgressLive();
       updateBricksHUD();
     }
 
@@ -1215,6 +1598,7 @@
       if (mana < 2) return;
       mana -= 2;
       runStats.casts++;
+      runStats.manaSpent++;
       triggerWizardCast('#C084FC');
       const curses = ['wind', 'ice', 'giant', 'fast'];
       const chosen = curses[Math.floor(Math.random() * curses.length)];
@@ -1326,7 +1710,7 @@
       nextMilestone = milestoneForLevel(towerLevel);
 
       const bonusCoins = Math.round(100 * (getWand(prof).coinMult || 1));
-      runCoins += bonusCoins;
+      addRunCoins(bonusCoins);
 
       const maxL = getMaxLives(prof);
       let restoredFlag = false;
@@ -1344,9 +1728,309 @@
         : `Кладка окаменела • +${bonusCoins}🪙`;
       tierBannerTimer = 3.6;
 
+      if (reachedM >= 300 && runStats.drops === 0) runStats.reachedLv2NoDrop = true;
       showModifierBanner(`🏰 Рубеж ${reachedM}м! Вся башня окаменела${restoredFlag ? ' • +1 флаг!' : ''}`, 'bonus');
       Sound.win();
+      checkLesson1ProgressLive();
       updateBricksHUD();
+    }
+
+    // =====================================================================
+    // CAMPAIGN LESSONS 1–5 («ОСНОВОЛОГИЯ» .. «ОККУЛЬТИЗМ») + СНИМОК БАШНИ
+    // =====================================================================
+    function takeTowerSnapshot() {
+      Sound.click();
+      photoFlashTimer = 0.35;
+      runStats.photoTaken = true;
+      prof.campaign.lesson4Photo = true;
+      saveAcademyProfile();
+      checkLesson1ProgressLive();
+      updateBricksHUD();
+      try {
+        renderBricksCanvas();
+        canvas.toBlob((blob) => {
+          if (!blob) return;
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `99bricks-tower-${Math.round(maxHeight)}m.png`;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 2000);
+        }, 'image/png');
+      } catch (_) {}
+      Sound.win();
+      showToast('📸 Снимок башни сохранён!', 'gold');
+    }
+
+    function getActiveLessonId() {
+      const c = Number(prof.campaign.currentLesson) || 1;
+      return Math.max(1, Math.min(7, c));
+    }
+
+    function getLessonDoneList(lessonId) {
+      if (lessonId === 7) return prof.campaign.lesson7Done;
+      if (lessonId === 6) return prof.campaign.lesson6Done;
+      if (lessonId === 5) return prof.campaign.lesson5Done;
+      if (lessonId === 4) return prof.campaign.lesson4Done;
+      if (lessonId === 3) return prof.campaign.lesson3Done;
+      if (lessonId === 2) return prof.campaign.lesson2Done;
+      return prof.campaign.lesson1Done;
+    }
+
+    function renderMentorBox() {
+      const box = $('wa-mentor-box');
+      const titleEl = $('wa-mentor-title');
+      const textEl = $('wa-mentor-text');
+      const btnEl = $('wa-mentor-skip');
+      if (!box || !titleEl || !textEl) return;
+      if (mentorStep === 0 || hasRival || gameStatus !== 'playing') {
+        box.classList.add('hidden');
+        return;
+      }
+      box.classList.remove('hidden');
+      if (mentorStep === 1) {
+        titleEl.textContent = 'Урок 1: Основология • Шаг 1 из 3';
+        textEl.textContent = 'Двигай фигуру влево и вправо (←/→ или свайпом по экрану).';
+        if (btnEl) btnEl.textContent = 'Пропустить';
+      } else if (mentorStep === 2) {
+        titleEl.textContent = 'Урок 1: Основология • Шаг 2 из 3';
+        textEl.textContent = 'Отлично! Теперь поверни фигуру (↑ / R или тап по экрану).';
+        if (btnEl) btnEl.textContent = 'Пропустить';
+      } else if (mentorStep === 3) {
+        titleEl.textContent = 'Урок 1: Основология • Шаг 3 из 3';
+        textEl.textContent = 'Чудесно! Ускорь падение фигуры (↓ / Пробел или кнопка «Ускорить»).';
+        if (btnEl) btnEl.textContent = 'Пропустить';
+      } else if (mentorStep === 4) {
+        titleEl.textContent = 'Урок 1: Основология • Флаги';
+        textEl.textContent = 'Ставь фигуры выше! У тебя 3 флага — уронишь 3 фигуры, прощайся с башней.';
+        if (btnEl) btnEl.textContent = 'Понятно!';
+      } else if (mentorStep === 5) {
+        titleEl.textContent = 'Урок 1: Мана и Молния';
+        textEl.textContent = 'На старте 3 маны. Жми заклинание (1 / E) или лови сферы в небе, чтобы менять заклинания и пополнять ману!';
+        if (btnEl) btnEl.textContent = 'Понятно!';
+      } else if (mentorStep === 6) {
+        titleEl.textContent = 'Урок 2: Гравитрюки • Окаменение';
+        textEl.textContent = 'Взгляни на волшебную сферу в небе! Поймай её, чтобы получить «Окаменение» — оно намертво закрепляет падающую фигуру!';
+        if (btnEl) btnEl.textContent = 'Понятно!';
+      } else if (mentorStep === 7) {
+        titleEl.textContent = 'Урок 2: Гравитрюки • Защита от босса';
+        textEl.textContent = 'Надоели пакости завистливых магов? Нажми кнопку ⚡ с силуэтом босса (или клавишу B) — за 1 ману он улетит в пепле!';
+        if (btnEl) btnEl.textContent = 'Понятно!';
+      } else if (mentorStep === 8) {
+        titleEl.textContent = 'Урок 3: Эконометрия • Золотая фигура';
+        textEl.textContent = 'Пора добывать золото! Поймай сферу в небе, чтобы получить «Золотую фигуру» — она приносит много монет и снимает лёд!';
+        if (btnEl) btnEl.textContent = 'Понятно!';
+      } else if (mentorStep === 9) {
+        titleEl.textContent = 'Урок 4: Архитектация • Лакомый кусочек';
+        textEl.textContent = 'Подбери волшебную сферу в небе, чтобы получить «Лакомый кусочек» — в воздухе появится опора для продолжения башни!';
+        if (btnEl) btnEl.textContent = 'Понятно!';
+      } else if (mentorStep === 10) {
+        titleEl.textContent = 'Урок 5: Оккультизм • Трансформация';
+        textEl.textContent = 'Последнее заклинание! Поймай сферу в небе и испытай «Трансформацию» — она меняет форму фигуры с непредсказуемым эффектом!';
+        if (btnEl) btnEl.textContent = 'Понятно!';
+      } else if (mentorStep === 11) {
+        titleEl.textContent = 'Урок 6: Магистр — Основология (5+)';
+        textEl.textContent = 'Экзамен на 5+! Прокачай заклинание до Ур. 3 в магазине и испытай себя на высоте до Уровня башни 6 (награда 5 000 🪙)!';
+        if (btnEl) btnEl.textContent = 'Вперёд!';
+      } else if (mentorStep === 12) {
+        titleEl.textContent = 'Урок 7: Магистр — Гравитрюки (5+)';
+        textEl.textContent = 'Финальный экзамен на 5+! Справься с 20 скоростными фигурами Резвого Романа и построй башню из 199 фигур (награда 7 500 🪙)!';
+        if (btnEl) btnEl.textContent = 'Вперёд!';
+      }
+    }
+
+    function advanceMentorStep(nextStep) {
+      mentorStep = nextStep;
+      if (nextStep === 4) {
+        prof.campaign.tutorialDone = true;
+        saveAcademyProfile();
+        mentorAutoTimer = 5.5;
+      } else if (nextStep === 5) {
+        mentorAutoTimer = 7.5;
+      } else if (nextStep === 6) {
+        mentorAutoTimer = 9.0;
+      } else if (nextStep === 7) {
+        mentorAutoTimer = 7.0;
+      } else if (nextStep === 8 || nextStep === 9 || nextStep === 10 || nextStep === 11 || nextStep === 12) {
+        mentorAutoTimer = 10.0;
+      } else {
+        mentorAutoTimer = 0;
+      }
+      renderMentorBox();
+    }
+
+    function dismissMentor() {
+      if (mentorStep >= 1 && mentorStep <= 4) prof.campaign.tutorialDone = true;
+      if (mentorStep === 5) prof.campaign.manaIntroDone = true;
+      if (mentorStep === 6) prof.campaign.lesson2IntroDone = true;
+      if (mentorStep === 7) prof.campaign.lesson2BossTipDone = true;
+      if (mentorStep === 8) prof.campaign.lesson3IntroDone = true;
+      if (mentorStep === 9) prof.campaign.lesson4IntroDone = true;
+      if (mentorStep === 10) prof.campaign.lesson5IntroDone = true;
+      if (mentorStep === 11) prof.campaign.lesson6IntroDone = true;
+      if (mentorStep === 12) prof.campaign.lesson7IntroDone = true;
+      mentorStep = 0;
+      mentorAutoTimer = 0;
+      saveAcademyProfile();
+      renderMentorBox();
+    }
+
+    function getLessonTaskCur(lessonId, taskId) {
+      const cp = prof.campaign;
+      const doneList = getLessonDoneList(lessonId);
+      const tasks = getLessonTasks(lessonId);
+      if (doneList.includes(taskId)) {
+        const t = tasks.find((x) => x.id === taskId);
+        return t ? t.target : 1;
+      }
+      if (lessonId === 1) {
+        if (taskId === 'l1_towers3') return Math.min(3, cp.lesson1Towers + (bricksPlaced >= 5 ? 1 : 0));
+        if (taskId === 'l1_no_drop_lv2') return runStats.reachedLv2NoDrop ? 300 : (runStats.drops === 0 ? Math.min(299, Math.floor(currentHeight)) : 0);
+        if (taskId === 'l1_height400') return Math.floor(maxHeight);
+        if (taskId === 'l1_stack15') return runStats.bricksBeforeLv2;
+        if (taskId === 'l1_max_spell') return runStats.castMaxSpell ? 1 : 0;
+        if (taskId === 'l1_height600') return Math.floor(maxHeight);
+      } else if (lessonId === 2) {
+        if (taskId === 'l2_boss1') return Math.min(1, Math.max(cp.lesson2Bosses || 0, runStats.bossesHandled));
+        if (taskId === 'l2_cement5') return Math.min(5, cp.lesson2Cement || 0);
+        if (taskId === 'l2_bricks30') return Math.min(30, bricksPlaced);
+        if (taskId === 'l2_stack8') return runStats.drops === 0 ? Math.min(8, runStats.bricksBeforeLv2) : 0;
+        if (taskId === 'l2_norotate250') return !runStats.rotated ? Math.min(250, Math.floor(maxHeight)) : 0;
+        if (taskId === 'l2_buy_hat') return (prof.equippedHat && prof.equippedHat !== 'none' && prof.ownedHats.some((h) => h !== 'none')) ? 1 : 0;
+        if (taskId === 'l2_height500') return Math.min(500, Math.floor(maxHeight));
+      } else if (lessonId === 3) {
+        if (taskId === 'l3_upgraded_spell') return runStats.castUpgradedSpell ? 1 : 0;
+        if (taskId === 'l3_coins3000') return Math.min(3000, cp.lesson3Coins || 0);
+        if (taskId === 'l3_ice_to_gold') return Math.min(1, Math.max(cp.lesson3IceToGold || 0, runStats.iceToGold));
+        if (taskId === 'l3_coins250_lv1') return Math.min(250, runStats.coinsBeforeLv2);
+        if (taskId === 'l3_coins500_run') return Math.min(500, runCoins);
+        if (taskId === 'l3_nodrop400') return runStats.drops === 0 ? Math.min(400, Math.floor(maxHeight)) : 0;
+        if (taskId === 'l3_gold2') return Math.min(2, runStats.goldPlaced);
+        if (taskId === 'l3_norotate300') return !runStats.rotated ? Math.min(300, Math.floor(maxHeight)) : 0;
+        if (taskId === 'l3_gold5') return Math.min(5, runStats.goldPlaced);
+      } else if (lessonId === 4) {
+        if (taskId === 'l4_bricks75') return Math.min(75, bricksPlaced);
+        if (taskId === 'l4_height3000') return Math.min(3000, (cp.lesson4Height || 0) + Math.floor(maxHeight));
+        if (taskId === 'l4_photo') return (cp.lesson4Photo || runStats.photoTaken) ? 1 : 0;
+        if (taskId === 'l4_nomana350') return runStats.manaSpent === 0 ? Math.min(350, Math.floor(maxHeight)) : 0;
+        if (taskId === 'l4_tower_lv4') return Math.min(4, towerLevel);
+        if (taskId === 'l4_platform2') return Math.min(2, runStats.platformsUsed);
+        if (taskId === 'l4_coins750') return Math.min(750, runCoins);
+        if (taskId === 'l4_height750') return Math.min(750, Math.floor(maxHeight));
+        if (taskId === 'l4_bosses4') return Math.min(4, runStats.bossesHandled);
+        if (taskId === 'l4_platform5') return Math.min(5, runStats.platformsUsed);
+      } else if (lessonId === 5) {
+        if (taskId === 'l5_spells4') return Math.min(4, runStats.usedSpells ? runStats.usedSpells.size : 0);
+        if (taskId === 'l5_stack50') return Math.min(50, runStats.bricksBeforeLv2);
+        if (taskId === 'l5_height4000') return Math.min(4000, (cp.lesson5Height || 0) + Math.floor(maxHeight));
+        if (taskId === 'l5_tower_lv5') return Math.min(5, towerLevel);
+        if (taskId === 'l5_transform2') return Math.min(2, runStats.transforms);
+        if (taskId === 'l5_norotate450') return !runStats.rotated ? Math.min(450, Math.floor(maxHeight)) : 0;
+        if (taskId === 'l5_birds3') return Math.min(3, runStats.birdsHit);
+        if (taskId === 'l5_nomana500') return runStats.manaSpent === 0 ? Math.min(500, Math.floor(maxHeight)) : 0;
+        if (taskId === 'l5_nodrop550') return runStats.drops === 0 ? Math.min(550, Math.floor(maxHeight)) : 0;
+        if (taskId === 'l5_height1000') return Math.min(1000, Math.floor(maxHeight));
+      } else if (lessonId === 6) {
+        if (taskId === 'l6_max_spell') return runStats.castMaxSpell ? 1 : 0;
+        if (taskId === 'l6_norotate500') return !runStats.rotated ? Math.min(500, Math.floor(maxHeight)) : 0;
+        if (taskId === 'l6_coins1500') return Math.min(1500, runCoins);
+        if (taskId === 'l6_bricks175') return Math.min(175, bricksPlaced);
+        if (taskId === 'l6_tower_lv6') return Math.min(6, towerLevel);
+      } else if (lessonId === 7) {
+        if (taskId === 'l7_roman20') return Math.min(20, runStats.romanPieces);
+        if (taskId === 'l7_height1250') return Math.min(1250, Math.floor(maxHeight));
+        if (taskId === 'l7_cement5_run') return Math.min(5, runStats.cement);
+        if (taskId === 'l7_lv2_norot_nomana') return (!runStats.rotated && runStats.manaSpent === 0) ? (towerLevel >= 2 ? 300 : Math.min(299, Math.floor(maxHeight))) : 0;
+        if (taskId === 'l7_bricks199') return Math.min(199, bricksPlaced);
+      }
+      return 0;
+    }
+
+    function awardLessonStar(lessonId, task) {
+      const cp = prof.campaign;
+      const doneList = getLessonDoneList(lessonId);
+      const tasks = getLessonTasks(lessonId);
+      const meta = ACADEMY_LESSONS.find((l) => l.id === lessonId) || ACADEMY_LESSONS[0];
+      if (doneList.includes(task.id)) return false;
+
+      doneList.push(task.id);
+      addRunCoins(task.rewardCoins);
+      prof.xp += task.rewardXp;
+      Sound.win();
+      addFloatingText(0, cameraY - 380, `⭐ Звезда: +${task.rewardCoins}🪙!`, '#FDE047');
+      showModifierBanner(`⭐ Урок ${lessonId} «${meta.name}»: ${task.title}! (+${task.rewardCoins}🪙)`, 'bonus');
+
+      // Проверяем получение полного диплома за урок
+      if (doneList.length >= tasks.length && !cp.completedLessons.includes(lessonId)) {
+        cp.completedLessons.push(lessonId);
+        runCoins += meta.rewardCoins;
+        prof.xp += meta.rewardXp;
+        if (meta.trophy) grantTrophy(prof, meta.trophy);
+        if (lessonId === 1) {
+          cp.currentLesson = 2;
+          tierBannerText = '🎓 Магистр Основологии!';
+          tierBannerSub = `Все 6 звёзд собраны • +${meta.rewardCoins}🪙 • Открыт Урок 2 «Гравитрюки»!`;
+          showToast('🎓 Урок 1 пройден! Переходим к Уроку 2 «Гравитрюки»!', 'gold');
+        } else if (lessonId === 2) {
+          cp.currentLesson = 3;
+          tierBannerText = '🎓 Магистр Гравитрюков!';
+          tierBannerSub = `Все 7 звёзд собраны • +${meta.rewardCoins}🪙 • Открыт Урок 3 «Эконометрия»!`;
+          showToast('🎓 Урок 2 пройден! Переходим к Уроку 3 «Эконометрия»!', 'gold');
+        } else if (lessonId === 3) {
+          cp.currentLesson = 4;
+          tierBannerText = '🎓 Магистр Эконометрии!';
+          tierBannerSub = `Все 9 звёзд собраны • +${meta.rewardCoins}🪙 • Открыт Урок 4 «Архитектация»!`;
+          showToast('🎓 Урок 3 пройден! Переходим к Уроку 4 «Архитектация»!', 'gold');
+        } else if (lessonId === 4) {
+          cp.currentLesson = 5;
+          tierBannerText = '🎓 Магистр Архитектации!';
+          tierBannerSub = `Все 10 звёзд собраны • +${meta.rewardCoins}🪙 • Открыт Урок 5 «Оккультизм»!`;
+          showToast('🎓 Урок 4 пройден! Переходим к Уроку 5 «Оккультизм»!', 'gold');
+        } else if (lessonId === 5) {
+          cp.currentLesson = 6;
+          tierBannerText = '🎓 Выпускник Академии!';
+          tierBannerSub = `Все 10 звёзд собраны • +${meta.rewardCoins}🪙 • Открыт Урок 6: Магистр — Основология (5+)!`;
+          showToast('🎓 Выпуск из Академии! Открыты экзамены Магистра на оценку 5+!', 'gold');
+        } else if (lessonId === 6) {
+          cp.currentLesson = 7;
+          tierBannerText = '🏅 5+ Магистр Основологии!';
+          tierBannerSub = `Урок полностью усвоен • +${meta.rewardCoins}🪙 • Открыт Урок 7: Магистр — Гравитрюки (5+)!`;
+          showToast('🏅 Оценка 5+! Магистр Основологии получен (+5 000 🪙)!', 'gold');
+        } else if (lessonId === 7) {
+          tierBannerText = '🏅 5+ Магистр Гравитрюков!';
+          tierBannerSub = `Урок полностью усвоен • +${meta.rewardCoins}🪙`;
+          showToast('🏅 Оценка 5+! Магистр Гравитрюков получен (+7 500 🪙)!', 'gold');
+        }
+        if ([1, 2, 3, 4, 5, 6, 7].every((id) => cp.completedLessons.includes(id)) && !prof.trophies.includes('grand_master_7')) {
+          runCoins += 2500;
+          grantTrophy(prof, 'grand_master_7');
+          tierBannerText = '👑 Великий Маг-Магистр!';
+          tierBannerSub = 'Все 7 уроков Академии пройдены на 5+ • Особая награда +2 500 🪙!';
+          showToast('👑 Поздравляем! Все 7 уроков пройдены — особая награда Великого Мага-Магистра!', 'gold');
+        }
+        tierBannerTimer = 4.6;
+      }
+      saveAcademyProfile();
+      lastMissionsHtml = '';
+      return true;
+    }
+
+    function checkLesson1ProgressLive() {
+      if (hasRival) return;
+      const cp = prof.campaign;
+      const lid = getActiveLessonId();
+      if (cp.completedLessons.includes(lid)) return;
+      const tasks = getLessonTasks(lid);
+      const doneList = getLessonDoneList(lid);
+      for (let i = 0; i < tasks.length; i++) {
+        const t = tasks[i];
+        if (t.id === 'l1_towers3' || doneList.includes(t.id)) continue;
+        if (getLessonTaskCur(lid, t.id) >= t.target) {
+          awardLessonStar(lid, t);
+        }
+      }
     }
 
     // =====================================================================
@@ -1367,6 +2051,7 @@
       let activeTab = (initialTab === 'robes' || initialTab === 'foundations') ? 'style' : initialTab;
       let selectedSlot = 0;
       const TABS = [
+        { id: 'lessons', icon: '🎓', label: 'Уроки (7/7)' },
         { id: 'spells', icon: '📖', label: 'Заклинания' },
         { id: 'wands', icon: '🪄', label: 'Посохи' },
         { id: 'upgrades', icon: '⬆️', label: 'Прокачка' },
@@ -1384,10 +2069,80 @@
       const lockedTag = (txt) => `<span class="text-[11px] text-amber-300 shrink-0 text-right max-w-[130px]">🔒 ${escapeHtml(txt)}</span>`;
       const card = (inner, hi = false) => `<div class="bg-obsidian/80 border ${hi ? 'border-gold' : 'border-gold/20'} rounded-xl p-3">${inner}</div>`;
 
+      function tabLessons() {
+        const cp = prof.campaign;
+        const activeId = getActiveLessonId();
+        const activeMeta = ACADEMY_LESSONS.find((l) => l.id === activeId) || ACADEMY_LESSONS[0];
+        const activeTasks = getLessonTasks(activeId);
+        const activeDone = getLessonDoneList(activeId);
+        const stars = activeDone.length;
+        const total = activeTasks.length;
+        const isComp = cp.completedLessons.includes(activeId);
+        const starsStrip = Array.from({ length: total }, (_, i) => i < stars ? '⭐' : '☆').join(' ');
+
+        const tasksHtml = activeTasks.map((t) => {
+          const done = activeDone.includes(t.id);
+          const cur = done ? t.target : getLessonTaskCur(activeId, t.id);
+          const pct = Math.min(100, Math.round((cur / t.target) * 100));
+          return `
+            <div class="bg-obsidian/80 border ${done ? 'border-emerald-400/50' : 'border-gold/20'} rounded-xl px-3 py-2">
+              <div class="flex items-center justify-between gap-2 text-xs">
+                <span class="${done ? 'text-emerald-300 line-through' : 'text-ivory'} font-medium">${done ? '⭐' : '☆'} ${escapeHtml(t.title)}</span>
+                <span class="font-mono text-[10px] ${done ? 'text-emerald-300' : 'text-amber-300'} shrink-0">${done ? 'Готово' : `${cur}/${t.target} • +${t.rewardCoins}🪙`}</span>
+              </div>
+              <div class="h-1 rounded-full bg-slatecard2 mt-1.5 overflow-hidden">
+                <div class="h-full ${done ? 'bg-emerald-400' : 'bg-gold'}" style="width:${pct}%"></div>
+              </div>
+            </div>`;
+        }).join('');
+
+        const lessonsList = ACADEMY_LESSONS.map((les) => {
+          const done = cp.completedLessons.includes(les.id);
+          const isSelected = les.id === activeId;
+          const lTasks = les.ready ? getLessonTasks(les.id) : [];
+          const lDone = les.ready ? getLessonDoneList(les.id).length : 0;
+          let action;
+          if (!les.ready) {
+            action = `<span class="text-[11px] text-muted shrink-0">🔒 Скоро</span>`;
+          } else if (isSelected) {
+            action = `<div class="text-right shrink-0 space-y-0.5">
+              <div class="text-[11px] font-bold ${done ? 'text-emerald-300' : 'text-gold'}">${done ? '🎓 Пройден' : 'Активный'}</div>
+              <div class="text-[10px] text-amber-300 font-mono">${lDone}/${lTasks.length} ⭐</div>
+            </div>`;
+          } else {
+            action = `<div class="flex flex-col items-end gap-1 shrink-0">
+              <button data-act="select-lesson" data-id="${les.id}" class="gold-btn px-3 py-1 rounded-lg text-[11px] font-bold">${done ? 'Повторить' : 'Выбрать'}</button>
+              <span class="text-[10px] text-amber-300 font-mono">${lDone}/${lTasks.length} ⭐</span>
+            </div>`;
+          }
+          return card(`
+            <div class="flex items-start justify-between gap-3">
+              <div class="min-w-0 space-y-0.5">
+                <div class="text-sm font-bold text-ivory">Урок ${les.id}: ${escapeHtml(les.name)}</div>
+                <div class="text-[11px] text-muted leading-snug">${escapeHtml(les.desc)}</div>
+                ${les.ready ? `<div class="text-[11px] text-amber-300 pt-0.5">Диплом «${escapeHtml(les.title)}» • Награда: +${les.rewardCoins} 🪙</div>` : ''}
+              </div>
+              ${action}
+            </div>`, isSelected || done);
+        }).join('');
+
+        return `
+          <div class="bg-obsidian/70 border border-gold/40 rounded-xl p-3.5 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <div class="text-sm font-bold text-gold">🎓 Диплом Урока ${activeId}: «${escapeHtml(activeMeta.name)}»</div>
+              <span class="text-xs font-bold ${isComp ? 'text-emerald-300' : 'text-amber-300'}">${isComp ? escapeHtml(activeMeta.title) + '!' : `${stars} / ${total} звёзд`}</span>
+            </div>
+            <div class="text-base tracking-widest text-amber-300">${starsStrip}</div>
+            <div class="space-y-1.5 pt-1">${tasksHtml}</div>
+          </div>
+          <div class="text-xs uppercase tracking-wider text-gold font-semibold pt-1">Все 7 уроков Академии</div>
+          <div class="space-y-2">${lessonsList}</div>`;
+      }
+
       function tabSpells() {
         const loadout = getLoadout(prof);
         return `
-          <p class="text-[11px] text-muted leading-relaxed">Каждое заклинание тратит 1 заряд маны. Вставьте купленные заклинания в слоты посоха (вкладка «Посохи»).</p>
+          <p class="text-[11px] text-muted leading-relaxed">Каждое заклинание тратит 1 ману. В бою доступно 1 активное заклинание — все открытые здесь заклинания попадают в летающие сферы и меняются при их подборе!</p>
           ${ACADEMY_CATALOG.spells.map((sp) => {
             const lv = prof.spells[sp.id] || 0;
             const isMax = lv >= MAX_SPELL_LEVEL;
@@ -1598,9 +2353,23 @@
               <div class="text-[11px] text-muted">${escapeHtml(f.desc)}</div>
             </div>${action}</div>`, eq);
         }).join('');
-        return `<div class="text-xs uppercase tracking-wider text-gold font-semibold">Мантии</div>${robes}
+        const hats = ACADEMY_CATALOG.hats.map((h) => {
+          const have = prof.ownedHats.includes(h.id);
+          const eq = prof.equippedHat === h.id;
+          let action;
+          if (eq) action = `<span class="text-xs text-gold font-bold shrink-0">Надето</span>`;
+          else if (have) action = `<button data-act="equip-hat" data-id="${h.id}" class="outline-gold-btn px-3 py-1.5 rounded-lg text-xs shrink-0">Надеть</button>`;
+          else action = buyBtn('buy-hat', h.id, h.price, 'Купить');
+          return card(`<div class="flex items-center justify-between gap-3">
+            <div class="min-w-0">
+              <div class="text-sm font-bold text-ivory flex items-center gap-2"><span class="w-3 h-3 rounded-full border border-white/40" style="background:${h.color}"></span>🎩 ${escapeHtml(h.name)}</div>
+              <div class="text-[11px] text-muted">${escapeHtml(h.desc)}</div>
+            </div>${action}</div>`, eq);
+        }).join('');
+        return `<div class="text-xs uppercase tracking-wider text-gold font-semibold">Шляпы волшебника</div>${hats}
+          <div class="text-xs uppercase tracking-wider text-gold font-semibold pt-1">Мантии</div>${robes}
           <div class="text-xs uppercase tracking-wider text-gold font-semibold pt-1">Фундаменты</div>${found}
-          <div class="text-[10px] text-muted text-center">Фундамент применяется со следующего забега, мантии — сразу.</div>`;
+          <div class="text-[10px] text-muted text-center">Шляпы и мантии надеваются сразу, фундамент — со следующего забега.</div>`;
       }
 
       function afterChange(sound = 'win') {
@@ -1683,6 +2452,44 @@
           prof.ownedRobes.push(id);
           prof.equippedRobe = id;
           afterChange();
+        } else if (act === 'select-lesson') {
+          const lid = Number(id);
+          const les = ACADEMY_LESSONS.find((l) => l.id === lid && l.ready);
+          if (!les) return;
+          prof.campaign.currentLesson = lid;
+          lastMissionsHtml = '';
+          if (lid === 2 && !prof.campaign.lesson2IntroDone && gameStatus === 'playing') {
+            orbCool = 0.6;
+            advanceMentorStep(6);
+          } else if (lid === 3 && !prof.campaign.lesson3IntroDone && gameStatus === 'playing') {
+            orbCool = 0.6;
+            advanceMentorStep(8);
+          } else if (lid === 4 && !prof.campaign.lesson4IntroDone && gameStatus === 'playing') {
+            orbCool = 0.6;
+            advanceMentorStep(9);
+          } else if (lid === 5 && !prof.campaign.lesson5IntroDone && gameStatus === 'playing') {
+            orbCool = 0.6;
+            advanceMentorStep(10);
+          } else if (lid === 6 && !prof.campaign.lesson6IntroDone && gameStatus === 'playing') {
+            advanceMentorStep(11);
+          } else if (lid === 7 && !prof.campaign.lesson7IntroDone && gameStatus === 'playing') {
+            advanceMentorStep(12);
+          }
+          showToast(`Выбран Урок ${lid}: «${les.name}»`, 'gold');
+          afterChange('click');
+        } else if (act === 'buy-hat') {
+          const h = ACADEMY_CATALOG.hats.find((x) => x.id === id);
+          if (!h || prof.coins < h.price || prof.ownedHats.includes(id)) return;
+          prof.coins -= h.price;
+          prof.ownedHats.push(id);
+          prof.equippedHat = id;
+          checkLesson1ProgressLive();
+          afterChange();
+        } else if (act === 'equip-hat') {
+          if (!prof.ownedHats.includes(id)) return;
+          prof.equippedHat = id;
+          checkLesson1ProgressLive();
+          afterChange('click');
         } else if (act === 'equip-robe') {
           if (!prof.ownedRobes.includes(id)) return;
           prof.equippedRobe = id;
@@ -1704,7 +2511,7 @@
       }
 
       function renderShopModal() {
-        const bodies = { spells: tabSpells, wands: tabWands, upgrades: tabUpgrades, rivals: tabRivals, trophies: tabTrophies, style: tabStyle };
+        const bodies = { lessons: tabLessons, spells: tabSpells, wands: tabWands, upgrades: tabUpgrades, rivals: tabRivals, trophies: tabTrophies, style: tabStyle };
         const xpNeed = prof.level * 100;
         openModal(`
           <div class="space-y-3">
@@ -1752,69 +2559,114 @@
       const grid = $('wa-spells-grid');
       if (!grid) return;
       const wand = getWand(prof);
-      const loadout = getLoadout(prof);
-      const slotsHtml = loadout.map((id, i) => {
-        if (!id) {
-          return `
-            <button data-cast-slot="${i}" type="button" class="wa-spell-btn rounded-xl p-2 text-left flex items-center gap-2 opacity-80">
-              <span class="w-8 h-8 rounded-lg bg-obsidian/80 border border-dashed border-gold/30 flex items-center justify-center text-base shrink-0 text-muted">＋</span>
-              <div class="min-w-0 leading-tight">
-                <div class="text-[11px] font-bold text-ivory truncate">[${i + 1}] Пустой слот</div>
-                <div class="text-[10px] text-amber-300">Назначить в магазине</div>
-              </div>
-            </button>`;
-        }
-        const sp = ACADEMY_CATALOG.spells.find((s) => s.id === id);
-        const lv = prof.spells[id] || 0;
-        const isFree = id === 'lightning' && freeLightningLeft > 0;
-        const cost = isFree ? 0 : getSpellCost(prof, id);
-        const disabled = gameStatus !== 'playing' || paused || mana < cost;
-        return `
-          <button data-cast-slot="${i}" type="button" ${disabled ? 'disabled' : ''} class="wa-spell-btn rounded-xl p-2 text-left flex items-center gap-2">
-            <span class="w-8 h-8 rounded-lg bg-obsidian/80 border border-gold/30 flex items-center justify-center text-base shrink-0">${sp.icon}</span>
-            <div class="min-w-0 leading-tight">
-              <div class="text-[11px] font-bold text-ivory truncate">[${i + 1}] ${sp.name}</div>
-              <div class="text-[10px] text-muted">${isFree ? 'Бесплатно!' : `Ур.${lv} • ${cost} ✦`}</div>
-            </div>
-          </button>`;
+      const pool = getUnlockedSpellPool();
+      if (!currentSpellId || !pool.includes(currentSpellId)) {
+        currentSpellId = pool[0];
+      }
+      const sp = ACADEMY_CATALOG.spells.find((s) => s.id === currentSpellId) || ACADEMY_CATALOG.spells[0];
+      const lv = Math.min(MAX_SPELL_LEVEL, Math.max(1, prof.spells[sp.id] || 1));
+      const isFree = sp.id === 'lightning' && freeLightningLeft > 0;
+      const cost = isFree ? 0 : getSpellCost(prof, sp.id);
+      const liftingNow = !!(activePiece && activePiece.lifting);
+      const disabled = gameStatus !== 'playing' || paused || liftingNow || mana < cost;
+
+      const othersHtml = pool.filter((id) => id !== sp.id).map((id) => {
+        const o = ACADEMY_CATALOG.spells.find((x) => x.id === id);
+        return o ? `<span class="px-1.5 py-0.5 rounded bg-obsidian/70 border border-gold/15 text-[10px] text-muted">${o.icon} ${escapeHtml(o.name)}</span>` : '';
       }).join('');
+
       const html = `
         <div class="col-span-2 flex items-center justify-between text-[10px] text-muted">
-          <span>🪄 ${escapeHtml(wand.name)}</span><span>${wand.slots} слот.</span>
-        </div>${slotsHtml}`;
+          <span>🪄 ${escapeHtml(wand.name)}</span><span>Сфера меняет заклинание 🔮</span>
+        </div>
+        <button id="btn-active-spell" type="button" ${disabled ? 'disabled' : ''} class="col-span-2 wa-spell-btn rounded-xl p-3 text-left flex items-center justify-between gap-2.5 border-gold/60">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span class="w-10 h-10 rounded-xl bg-obsidian/85 border border-gold/45 flex items-center justify-center text-xl shrink-0">${sp.icon}</span>
+            <div class="min-w-0 leading-tight">
+              <div class="text-xs sm:text-sm font-bold text-ivory truncate">[1 / E] ${escapeHtml(sp.name)}</div>
+              <div class="text-[10px] text-goldlight truncate">${escapeHtml(sp.effect(lv))}</div>
+            </div>
+          </div>
+          <span class="font-mono text-xs font-bold text-purple-300 shrink-0">${isFree ? 'Беспл.' : `Ур.${lv} • ${cost} ✦`}</span>
+        </button>
+        ${othersHtml ? `<div class="col-span-2 flex flex-wrap items-center gap-1 pt-0.5"><span class="text-[10px] text-muted mr-1">В сферах:</span>${othersHtml}</div>` : ''}`;
       if (html === lastSpellsHtml) return;
       lastSpellsHtml = html;
       grid.innerHTML = html;
-      grid.querySelectorAll('[data-cast-slot]').forEach((b) => {
-        b.onclick = () => castSlot(Number(b.dataset.castSlot));
-      });
+      const btn = $('btn-active-spell');
+      if (btn) btn.onclick = () => castActiveSpell();
     }
 
     let lastMissionsHtml = '';
     function renderMissionsPanel() {
       const el = $('wa-missions-list');
+      const starsEl = $('wa-lesson-stars');
+      const headEl = $('wa-lesson-heading');
       if (!el) return;
-      const html = prof.missions.map((m) => {
-        const cur =
-          m.type === 'height' ? Math.floor(maxHeight) :
-          m.type === 'bricks' ? bricksPlaced :
-          m.type === 'score' ? score :
-          m.type === 'casts' ? runStats.casts :
-          m.type === 'cement' ? runStats.cement :
-          m.type === 'ruby' ? runStats.ruby : 0;
-        const done = cur >= m.target;
-        const pct = Math.min(100, Math.round((cur / m.target) * 100));
-        return `
-          <div class="bg-obsidian/70 border ${done ? 'border-emerald-400/50' : 'border-gold/15'} rounded-lg px-2.5 py-1.5">
-            <div class="flex items-center justify-between text-[11px]">
-              <span class="${done ? 'text-emerald-300 line-through' : 'text-ivory'} truncate pr-2">${escapeHtml(m.title)}</span>
-              <span class="font-mono text-[10px] text-amber-300 shrink-0">+${m.rewardCoins}🪙</span>
-            </div>
-            <div class="h-1 rounded-full bg-slatecard2 mt-1 overflow-hidden">
-              <div class="h-full ${done ? 'bg-emerald-400' : 'bg-gold'} transition-all duration-200" style="width:${pct}%"></div>
-            </div>
-          </div>`;
-      }).join('');
+
+      const cp = prof.campaign;
+      const lid = getActiveLessonId();
+      const lMeta = ACADEMY_LESSONS.find((l) => l.id === lid) || ACADEMY_LESSONS[0];
+      const lTasks = getLessonTasks(lid);
+      const lDone = getLessonDoneList(lid);
+      const lComplete = cp.completedLessons.includes(lid);
+      const lStars = lDone.length;
+      const lTotal = lTasks.length;
+
+      if (headEl) {
+        headEl.textContent = lComplete
+          ? `🎓 ${lMeta.title} (${lid}/7)`
+          : `🎓 Урок ${lid}: ${lMeta.name} (${lid}/7)`;
+      }
+      if (starsEl) {
+        const starIcons = Array.from({ length: lTotal }, (_, i) => i < lStars ? '⭐' : '☆').join('');
+        starsEl.innerHTML = lComplete
+          ? `<span class="text-emerald-300 font-semibold">Диплом получен!</span><span class="text-amber-300 tracking-wider">${starIcons}</span>`
+          : `<span class="text-muted">Звёзды урока: <strong class="text-ivory">${lStars}/${lTotal}</strong></span><span class="text-amber-300 tracking-wider">${starIcons}</span>`;
+      }
+
+      let html = '';
+      if (!hasRival && !lComplete) {
+        // Показываем 3 ближайших незавершённых задания текущего урока (как в оригинале!)
+        const activeTasks = lTasks.filter((t) => !lDone.includes(t.id)).slice(0, 3);
+        html = activeTasks.map((t) => {
+          const cur = getLessonTaskCur(lid, t.id);
+          const done = cur >= t.target;
+          const pct = Math.min(100, Math.round((cur / t.target) * 100));
+          return `
+            <div class="bg-obsidian/70 border ${done ? 'border-emerald-400/50' : 'border-gold/15'} rounded-lg px-2.5 py-1.5">
+              <div class="flex items-center justify-between gap-2 text-[11px]">
+                <span class="${done ? 'text-emerald-300 line-through' : 'text-ivory'} leading-tight">${escapeHtml(t.title)}</span>
+                <span class="font-mono text-[10px] text-amber-300 shrink-0">${cur}/${t.target}</span>
+              </div>
+              <div class="h-1 rounded-full bg-slatecard2 mt-1 overflow-hidden">
+                <div class="h-full ${done ? 'bg-emerald-400' : 'bg-gold'} transition-all duration-200" style="width:${pct}%"></div>
+              </div>
+            </div>`;
+        }).join('');
+      } else {
+        html = prof.missions.map((m) => {
+          const cur =
+            m.type === 'height' ? Math.floor(maxHeight) :
+            m.type === 'bricks' ? bricksPlaced :
+            m.type === 'score' ? score :
+            m.type === 'casts' ? runStats.casts :
+            m.type === 'cement' ? runStats.cement :
+            m.type === 'ruby' ? runStats.ruby : 0;
+          const done = cur >= m.target;
+          const pct = Math.min(100, Math.round((cur / m.target) * 100));
+          return `
+            <div class="bg-obsidian/70 border ${done ? 'border-emerald-400/50' : 'border-gold/15'} rounded-lg px-2.5 py-1.5">
+              <div class="flex items-center justify-between text-[11px]">
+                <span class="${done ? 'text-emerald-300 line-through' : 'text-ivory'} truncate pr-2">${escapeHtml(m.title)}</span>
+                <span class="font-mono text-[10px] text-amber-300 shrink-0">+${m.rewardCoins}🪙</span>
+              </div>
+              <div class="h-1 rounded-full bg-slatecard2 mt-1 overflow-hidden">
+                <div class="h-full ${done ? 'bg-emerald-400' : 'bg-gold'} transition-all duration-200" style="width:${pct}%"></div>
+              </div>
+            </div>`;
+        }).join('');
+      }
       if (html === lastMissionsHtml) return;
       lastMissionsHtml = html;
       el.innerHTML = html;
@@ -1868,6 +2720,7 @@
       if (balloonsTimer > 0) fx.push(`<span class="px-2 py-0.5 rounded-md bg-pink-950/90 border border-pink-400/60 text-pink-200 text-[10px] font-bold">🎈 Шары ${balloonsTimer.toFixed(1)}с</span>`);
       if (snowTimer > 0 || activePiece?.mode === 'ice' || nextSpecialMode === 'ice') fx.push(`<span class="px-2 py-0.5 rounded-md bg-sky-950/90 border border-sky-300/60 text-sky-200 text-[10px] font-bold">❄️ Снежный Леонид</span>`);
       if (activePiece?.mode === 'giant' || nextSpecialMode === 'giant') fx.push(`<span class="px-2 py-0.5 rounded-md bg-amber-950/90 border border-amber-400/60 text-amber-200 text-[10px] font-bold">🪨 Гигант</span>`);
+      if (activePiece?.mode === 'gold' || nextSpecialMode === 'gold') fx.push(`<span class="px-2 py-0.5 rounded-md bg-amber-900/90 border border-yellow-300/80 text-yellow-100 text-[10px] font-bold">🪙 Золотая фигура</span>`);
       if (activePiece?.mode === 'ruby' || nextSpecialMode === 'ruby') fx.push(`<span class="px-2 py-0.5 rounded-md bg-rose-900/90 border border-amber-300/80 text-amber-100 text-[10px] font-bold">💎 Рубин</span>`);
       $('wa-active-effects').innerHTML = fx.length ? fx.join('') : `<span class="text-[10px] text-muted">Активных эффектов нет</span>`;
 
@@ -1928,6 +2781,47 @@
       });
 
       const notes = [];
+      if (!hasRival && getActiveLessonId() === 1 && bricksPlaced >= 5 && !prof.campaign.lesson1Done.includes('l1_towers3')) {
+        prof.campaign.lesson1Towers = Math.min(3, (prof.campaign.lesson1Towers || 0) + 1);
+        const tTow = LESSON1_TASKS.find((x) => x.id === 'l1_towers3');
+        if (tTow && prof.campaign.lesson1Towers >= tTow.target) {
+          if (awardLessonStar(1, tTow)) {
+            notes.push(`⭐ Звезда Основологии: ${tTow.title}`);
+          }
+        }
+      }
+      checkLesson1ProgressLive();
+      if (prof.campaign.completedLessons.includes(1) && !prof.trophies.includes('diploma_1')) {
+        grantTrophy(prof, 'diploma_1').forEach((n) => notes.push(n));
+      }
+      if (prof.campaign.completedLessons.includes(2) && !prof.trophies.includes('diploma_2')) {
+        grantTrophy(prof, 'diploma_2').forEach((n) => notes.push(n));
+      }
+      if (!hasRival && getActiveLessonId() === 4 && maxHeight > 0) {
+        prof.campaign.lesson4Height = (prof.campaign.lesson4Height || 0) + Math.floor(maxHeight);
+      }
+      if (!hasRival && getActiveLessonId() === 5 && maxHeight > 0) {
+        prof.campaign.lesson5Height = (prof.campaign.lesson5Height || 0) + Math.floor(maxHeight);
+      }
+      if (prof.campaign.completedLessons.includes(3) && !prof.trophies.includes('diploma_3')) {
+        grantTrophy(prof, 'diploma_3').forEach((n) => notes.push(n));
+      }
+      if (prof.campaign.completedLessons.includes(4) && !prof.trophies.includes('diploma_4')) {
+        grantTrophy(prof, 'diploma_4').forEach((n) => notes.push(n));
+      }
+      if (prof.campaign.completedLessons.includes(5) && !prof.trophies.includes('diploma_5')) {
+        grantTrophy(prof, 'diploma_5').forEach((n) => notes.push(n));
+      }
+      if (prof.campaign.completedLessons.includes(6) && !prof.trophies.includes('diploma_6')) {
+        grantTrophy(prof, 'diploma_6').forEach((n) => notes.push(n));
+      }
+      if (prof.campaign.completedLessons.includes(7) && !prof.trophies.includes('diploma_7')) {
+        grantTrophy(prof, 'diploma_7').forEach((n) => notes.push(n));
+      }
+      if ([1, 2, 3, 4, 5, 6, 7].every((id) => prof.campaign.completedLessons.includes(id)) && !prof.trophies.includes('grand_master_7')) {
+        earnedCoins += 2500;
+        grantTrophy(prof, 'grand_master_7').forEach((n) => notes.push(n));
+      }
       prof.stats.runs += 1;
       prof.stats.bricks += bricksPlaced;
       if (hasRival) prof.stats.duels += 1;
@@ -2093,8 +2987,8 @@
       }
       engine = Matter.Engine.create({
         gravity: { x: 0, y: 0.92 },
-        positionIterations: 12,
-        velocityIterations: 10,
+        positionIterations: 14,
+        velocityIterations: 12,
         constraintIterations: 4
       });
 
@@ -2153,7 +3047,36 @@
       stabilityBonus = 0;
       mana = Math.min(getMaxMana(prof), 3); // На старте всегда 3 маны
       freeLightningLeft = getWand(prof).freeLightning || 0;
-      runStats = { casts: 0, cement: 0, ruby: 0 };
+      runStats = { casts: 0, manaSpent: 0, cement: 0, ruby: 0, drops: 0, bricksBeforeLv2: 0, castMaxSpell: false, castUpgradedSpell: false, reachedLv2NoDrop: false, rotated: false, bossesHandled: 0, romanPieces: 0, goldPlaced: 0, iceToGold: 0, coinsBeforeLv2: 0, platformsUsed: 0, transforms: 0, birdsHit: 0, photoTaken: false, usedSpells: new Set() };
+      firstBossOfRun = true;
+      mentorAutoTimer = 0;
+      const lidNow = getActiveLessonId();
+      if (!hasRival && lidNow === 1 && !prof.campaign.tutorialDone) {
+        mentorStep = 1;
+      } else if (!hasRival && lidNow === 1 && prof.campaign.tutorialDone && !prof.campaign.manaIntroDone) {
+        mentorStep = 5;
+        mentorAutoTimer = 8.0;
+      } else if (!hasRival && lidNow === 2 && !prof.campaign.lesson2IntroDone) {
+        mentorStep = 6;
+        mentorAutoTimer = 10.0;
+      } else if (!hasRival && lidNow === 3 && !prof.campaign.lesson3IntroDone) {
+        mentorStep = 8;
+        mentorAutoTimer = 10.0;
+      } else if (!hasRival && lidNow === 4 && !prof.campaign.lesson4IntroDone) {
+        mentorStep = 9;
+        mentorAutoTimer = 10.0;
+      } else if (!hasRival && lidNow === 5 && !prof.campaign.lesson5IntroDone) {
+        mentorStep = 10;
+        mentorAutoTimer = 10.0;
+      } else if (!hasRival && lidNow === 6 && !prof.campaign.lesson6IntroDone) {
+        mentorStep = 11;
+        mentorAutoTimer = 10.0;
+      } else if (!hasRival && lidNow === 7 && !prof.campaign.lesson7IntroDone) {
+        mentorStep = 12;
+        mentorAutoTimer = 10.0;
+      } else {
+        mentorStep = 0;
+      }
       gameStatus = 'playing';
       paused = false;
       cameraY = 0;
@@ -2171,7 +3094,8 @@
       fastFallTimer = 0;
       snowTimer = 0;
       manaOrbs = [];
-      orbCool = (24 + Math.random() * 14) / getOrbRateMult(prof);
+      currentSpellId = (mentorStep === 5 || mentorStep === 6 || mentorStep === 8 || mentorStep === 9 || mentorStep === 10) ? 'lightning' : pickNextRandomSpell(null);
+      orbCool = (mentorStep === 6 || mentorStep === 8 || mentorStep === 9 || mentorStep === 10) ? 1.2 : ((8 + Math.random() * 5) / getOrbRateMult(prof));
       hawks = [];
       bossQueue = [];
       bossAppearCount = 0;
@@ -2191,6 +3115,8 @@
       $('wa-pause-overlay').classList.add('hidden');
       $('wa-pause-btn').textContent = '⏸';
       $('wa-modifier-banner').classList.add('hidden');
+      renderMentorBox();
+      lastMissionsHtml = '';
       updateBricksHUD();
       syncBricksTelemetry(true);
     }
@@ -2209,21 +3135,16 @@
       if (fastFallTimer > 0) fastFallTimer = Math.max(0, fastFallTimer - clampedDt);
       if (snowTimer > 0) snowTimer = Math.max(0, snowTimer - clampedDt);
 
-      // Еле заметный высотный ветер: внизу до 250м полный штиль, выше усиливается совсем плавно
+      // Автозакрытие поясняющей реплики наставника
+      if (mentorAutoTimer > 0) {
+        mentorAutoTimer -= clampedDt;
+        if (mentorAutoTimer <= 0) dismissMentor();
+      }
+
+      // Ветер полностью безопасен для башни: стоящие блоки НИКОГДА не сдуваются!
+      // В обычном режиме ветра нет вообще; только проклятие «Ветер» в дуэли даёт еле заметный снос падающей фигуры.
       if (windCooldown > 0) windCooldown = Math.max(0, windCooldown - clampedDt);
       if (shieldTimer > 0) shieldTimer = Math.max(0, shieldTimer - clampedDt);
-
-      if (gameStatus === 'playing' && currentHeight >= 250 && windTimer <= 0 && windWarn <= 0 && windCooldown <= 0 && shieldTimer <= 0) {
-        ambientBreezeIn -= clampedDt;
-        if (ambientBreezeIn <= 0) {
-          windDir = Math.random() < 0.5 ? 1 : -1;
-          windDuration = 3.2;
-          windTimer = windDuration;
-          windElapsed = 0;
-          windIsCurse = false;
-          ambientBreezeIn = 15 + Math.random() * 10;
-        }
-      }
 
       if (windWarn > 0) {
         windWarn = Math.max(0, windWarn - clampedDt);
@@ -2232,23 +3153,17 @@
           windElapsed = 0;
         }
       }
+      let activeWindDrift = 0;
       if (windTimer > 0) {
         windElapsed += clampedDt;
         windTimer = Math.max(0, windTimer - clampedDt);
         const env = Math.sin(Math.PI * Math.min(1, windElapsed / windDuration));
-        const resist = 1 - Math.min(0.8, getWand(prof).windResist || 0);
-        const heightScale = Math.min(1, Math.max(0, (currentHeight - 250) / 1400));
-        const baseForce = windIsCurse ? CURSE_WIND_BASE : AMBIENT_WIND_BASE * (0.28 + 0.72 * heightScale);
-        const topLimit = computeTowerTopY() + BLOCK_SIZE * 5;
-        for (let i = 0; i < settledBodies.length; i++) {
-          const b = settledBodies[i];
-          if (!b.isStatic && !b.petrifiedTier && b.position.y < -BLOCK_SIZE && b.position.y < topLimit && !b.hasIvy && b.brickMode !== 'cement') {
-            Matter.Body.applyForce(b, b.position, { x: windDir * baseForce * env * resist * b.mass, y: 0 });
-          }
-        }
+        const resist = 1 - Math.min(0.85, getWand(prof).windResist || 0);
+        const driftMag = windIsCurse ? CURSE_DRIFT_SPEED : AMBIENT_DRIFT_MAX;
+        activeWindDrift = windDir * driftMag * env * resist;
         if (windTimer === 0) {
           windIsCurse = false;
-          windCooldown = 9;
+          windCooldown = 16;
         }
       }
 
@@ -2282,7 +3197,7 @@
             slope: (Math.random() < 0.5 ? 1 : -1) * (16 + Math.random() * 20),
             r: 17
           });
-          orbCool = (28 + Math.random() * 18) / getOrbRateMult(prof);
+          orbCool = (14 + Math.random() * 8) / getOrbRateMult(prof);
         }
         for (let i = 0; i < manaOrbs.length; i++) {
           const o = manaOrbs[i];
@@ -2308,7 +3223,10 @@
       for (let i = 0; i < settledBodies.length; i++) {
         const b = settledBodies[i];
         if (Math.abs(b.angularVelocity) > maxTiltSpeed) maxTiltSpeed = Math.abs(b.angularVelocity);
-        if (!b.isStatic && b.speed < 0.1 && Math.abs(b.angularVelocity) < 0.01) {
+        if (!b.isStatic && b.brickMode !== 'ice' && b.speed < 0.35 && Math.abs(b.angle) < 0.14) {
+          Matter.Body.setVelocity(b, { x: b.velocity.x * 0.72, y: b.velocity.y });
+          Matter.Body.setAngularVelocity(b, b.angularVelocity * 0.7);
+        } else if (!b.isStatic && b.speed < 0.1 && Math.abs(b.angularVelocity) < 0.01) {
           Matter.Body.setAngularVelocity(b, b.angularVelocity * 0.82);
         }
       }
@@ -2324,6 +3242,7 @@
           spawnParticles(b.position.x, 60, '#F43F5E', 14, 3.4);
           removeBodyAndConstraints(b);
           if (gameStatus === 'playing') {
+            runStats.drops += 1;
             lives = Math.max(0, lives - 1);
             screenShake = 8;
             wizardState.mood = 'shock';
@@ -2346,7 +3265,10 @@
         }
       }
       currentHeight = Math.max(0, (-stableTopY / BLOCK_SIZE) * METERS_PER_BLOCK);
-      if (currentHeight > maxHeight) maxHeight = currentHeight;
+      if (currentHeight > maxHeight) {
+        maxHeight = currentHeight;
+        checkLesson1ProgressLive();
+      }
       updateScore();
 
       // Проверка достижения нового рубежа (300, 600, 1000, 1250, 1500...)
@@ -2379,29 +3301,59 @@
         if (spawnDelayTimer <= 0) spawnNextPiece();
       }
 
-      // Плавное падение и отзывчивое ручное ускорение (без мгновенного телепорта)
+      // Плавное падение, подъём фигуры в самый верх при заклинании и отзывчивое ускорение
       if (activePiece && gameStatus === 'playing') {
-        if (activePiece.fog) activePiece.fogAge += clampedDt;
-        stepHawks(clampedDt);
-        let baseSpeed = 52;
-        if (fastFallTimer > 0 || activePiece.rush) baseSpeed = 112; // Резвый Роман ускоряет фигуры
-        if (activePiece.hawked) baseSpeed = 135;
-        if (balloonsTimer > 0 && !activePiece.rush && !activePiece.hawked) baseSpeed = 30;
-        let fallSpeed = baseSpeed;
-        if (softDropHeld || activePiece.fastDrop) {
-          fallSpeed = Math.max(baseSpeed * 2.4, 290); // быстрый плавный спуск (~5.5× от базы)
-        }
-        const dy = fallSpeed * clampedDt;
-        if (collidesWithWorld(activePiece.x, activePiece.y + dy, activePiece.shapeKey, activePiece.angleIndex, activePiece.mode)) {
-          let fineY = activePiece.y;
-          while (fineY < activePiece.y + dy && !collidesWithWorld(activePiece.x, fineY + 1.5, activePiece.shapeKey, activePiece.angleIndex, activePiece.mode)) {
-            fineY += 1.5;
+        if (activePiece.lifting) {
+          // Фигура стремительно взлетает в самый верх и только там применяется заклинание!
+          activePiece.y -= 760 * clampedDt;
+          if (Math.random() < 0.7) {
+            spawnParticles(activePiece.x, activePiece.y + 12, '#E9D5FF', 2, 1.4);
           }
-          activePiece.y = fineY;
-          releaseActiveIntoPhysics();
+          if (activePiece.y <= activePiece.liftTargetY) {
+            activePiece.y = activePiece.liftTargetY;
+            activePiece.lifting = false;
+            activePiece.hoverPause = 0.36;
+            const pendingId = activePiece.pendingSpell;
+            const pendingLv = activePiece.pendingSpellLv || 1;
+            activePiece.pendingSpell = null;
+            if (pendingId) executeSpellEffect(pendingId, pendingLv);
+          }
         } else {
-          activePiece.y += dy;
-          if (activePiece.y > 40) releaseActiveIntoPhysics();
+          if (activePiece.fog) activePiece.fogAge += clampedDt;
+          stepHawks(clampedDt);
+
+          // Еле заметный снос падающей фигуры от ветра на высоте (не двигает стоящие блоки)
+          if (activeWindDrift !== 0 && !activePiece.hoverPause) {
+            const driftX = activePiece.x + activeWindDrift * clampedDt;
+            if (driftX >= -165 && driftX <= 165 && !collidesWithWorld(driftX, activePiece.y, activePiece.shapeKey, activePiece.angleIndex, activePiece.mode)) {
+              activePiece.x = driftX;
+            }
+          }
+
+          if (activePiece.hoverPause > 0) {
+            activePiece.hoverPause = Math.max(0, activePiece.hoverPause - clampedDt);
+          } else {
+            let baseSpeed = 52;
+            if (fastFallTimer > 0 || activePiece.rush) baseSpeed = 112; // Резвый Роман ускоряет фигуры
+            if (activePiece.hawked) baseSpeed = 135;
+            if (balloonsTimer > 0 && !activePiece.rush && !activePiece.hawked) baseSpeed = 30;
+            let fallSpeed = baseSpeed;
+            if (softDropHeld || activePiece.fastDrop) {
+              fallSpeed = Math.max(baseSpeed * 2.4, 290); // быстрый плавный спуск (~5.5× от базы)
+            }
+            const dy = fallSpeed * clampedDt;
+            if (collidesWithWorld(activePiece.x, activePiece.y + dy, activePiece.shapeKey, activePiece.angleIndex, activePiece.mode)) {
+              let fineY = activePiece.y;
+              while (fineY < activePiece.y + dy && !collidesWithWorld(activePiece.x, fineY + 1.5, activePiece.shapeKey, activePiece.angleIndex, activePiece.mode)) {
+                fineY += 1.5;
+              }
+              activePiece.y = fineY;
+              releaseActiveIntoPhysics();
+            } else {
+              activePiece.y += dy;
+              if (activePiece.y > 40) releaseActiveIntoPhysics();
+            }
+          }
         }
       }
 
@@ -2443,7 +3395,15 @@
         activeBoss.y += ((cameraY - 210) - activeBoss.y) * Math.min(1, clampedDt * 3.2);
         if (bossQueue.length === 0) {
           activeBoss.lingerTimer -= clampedDt;
-          if (activeBoss.lingerTimer <= 0) activeBoss.state = 'leaving';
+          if (activeBoss.lingerTimer <= 0) {
+            activeBoss.state = 'leaving';
+            runStats.bossesHandled += 1;
+            if (!hasRival && prof.campaign.currentLesson === 2) {
+              prof.campaign.lesson2Bosses = (prof.campaign.lesson2Bosses || 0) + 1;
+              saveAcademyProfile();
+            }
+            checkLesson1ProgressLive();
+          }
         }
       } else if (activeBoss.state === 'leaving') {
         activeBoss.visible = Math.max(0, activeBoss.visible - clampedDt * 2.4);
@@ -2481,7 +3441,16 @@
       }
 
       clouds.forEach((c) => { c.x += c.speed * clampedDt; if (c.x > 280) c.x = -280; });
-      birds.forEach((b) => { b.x += b.dir * b.speed * clampedDt; b.phase += clampedDt * 9; if (b.x > 250) b.dir = -1; if (b.x < -250) b.dir = 1; });
+      if (photoFlashTimer > 0) photoFlashTimer = Math.max(0, photoFlashTimer - clampedDt);
+      birds.forEach((b) => {
+        b.x += b.dir * b.speed * clampedDt;
+        b.phase += clampedDt * 9;
+        if (b.x > 250) { b.dir = -1; b.y = cameraY - 110 - Math.random() * 320; }
+        if (b.x < -250) { b.dir = 1; b.y = cameraY - 110 - Math.random() * 320; }
+        if (b.y > cameraY + 30 || b.y < cameraY - 520) {
+          b.y = cameraY - 120 - Math.random() * 300;
+        }
+      });
 
       if (snowTimer > 0) {
         snowflakes.forEach((sf) => {
@@ -2490,7 +3459,7 @@
           if (sf.y > CANVAS_H + 8) { sf.y = -8; sf.x = Math.random() * CANVAS_W; }
         });
       }
-      if (currentHeight >= 250 || windTimer > 0) {
+      if (currentHeight >= 350 || windTimer > 0) {
         const wDir = windTimer > 0 ? windDir : 1;
         const wBoost = windTimer > 0 ? 1.8 : 0.7;
         windSpecks.forEach((sp) => {
@@ -2536,15 +3505,20 @@
       if (activeBoss.state !== 'idle' || bossQueue.length > 0) return;
       if (maxHeight < nextBossAt) return;
 
-      // Случайный выбор одного из 3 боссов каждые 200–250м
-      const id = ACTIVE_BOSS_IDS[Math.floor(Math.random() * ACTIVE_BOSS_IDS.length)];
+      // В Уроке 1 первым прилетает Большой Борис, в Уроке 3 — Снежный Леонид, в Уроке 7 (для задания на 20 фигур) чаще прилетает Резвый Роман
+      const curLid = getActiveLessonId();
+      const forceBorisFirst = !hasRival && curLid === 1 && firstBossOfRun && !prof.campaign.completedLessons.includes(1);
+      const forceLeonidFirst = !hasRival && curLid === 3 && firstBossOfRun && !prof.campaign.lesson3Done.includes('l3_ice_to_gold');
+      const preferRomanL7 = !hasRival && curLid === 7 && !prof.campaign.lesson7Done.includes('l7_roman20') && (firstBossOfRun || Math.random() < 0.72);
+      firstBossOfRun = false;
+      const id = forceBorisFirst ? 'boris' : (forceLeonidFirst ? 'leonid' : (preferRomanL7 ? 'roman' : ACTIVE_BOSS_IDS[Math.floor(Math.random() * ACTIVE_BOSS_IDS.length)]));
       lastBossId = id;
       bossAppearCount += 1;
 
-      // Сначала 1–2 пакости, с каждым новым появлением всё больше
-      const minTricks = Math.min(5, bossAppearCount);
-      const maxTricks = Math.min(6, bossAppearCount + 1);
-      const tricksCount = Math.min(maxTricks, minTricks + (Math.random() < 0.5 ? 1 : 0));
+      // Сначала 1–2 пакости, с каждым новым появлением всё больше (в Уроке 7 у Резвого Романа серии по 5–8 ускоренных фигур)
+      const minTricks = (preferRomanL7 && id === 'roman') ? 5 : Math.min(5, bossAppearCount);
+      const maxTricks = (preferRomanL7 && id === 'roman') ? 8 : Math.min(6, bossAppearCount + 1);
+      const tricksCount = Math.min(maxTricks, minTricks + Math.floor(Math.random() * (maxTricks - minTricks + 1)));
       bossLast[id] = tricksCount;
 
       const meta = NAMED_BOSSES[id];
@@ -2562,8 +3536,16 @@
 
       for (let i = 0; i < tricksCount; i++) bossQueue.push({ trick: meta.trick, n: 1 });
       const word = tricksCount === 1 ? 'пакость' : (tricksCount <= 4 ? 'пакости' : 'пакостей');
-      showModifierBanner(`😈 ${meta.name} (${tricksCount} ${word}): ${meta.line}!`, 'curse');
+      const bossIntro = forceBorisFirst
+        ? `😈 Большой Борис: «Думаешь, построишь башню выше моей? Никогда!» (${tricksCount} ${word})`
+        : forceLeonidFirst
+        ? `😈 Снежный Леонид: «Никто не построит высокую башню, если фигуры изо льда!» (${tricksCount} ${word})`
+        : `😈 ${meta.name} (${tricksCount} ${word}): ${meta.line}!`;
+      showModifierBanner(bossIntro, 'curse');
       Sound.loseLife();
+      if (!hasRival && prof.campaign.currentLesson === 2 && !prof.campaign.lesson2BossTipDone && mentorStep === 0) {
+        advanceMentorStep(7);
+      }
 
       nextBossAt = maxHeight + 200 + Math.floor(Math.random() * 51);
     }
@@ -2794,6 +3776,68 @@
         ctx.beginPath(); ctx.arc(2.2, 1.2, 3.8, 0, Math.PI * 2); ctx.fill();
       } else {
         ctx.beginPath(); ctx.arc(2.2, -0.5, 5.5, 0, Math.PI); ctx.fill();
+      }
+
+      // Надетый головной убор (шляпа волшебника из магазина)
+      const hat = ACADEMY_CATALOG.hats.find((h) => h.id === prof.equippedHat);
+      if (hat && hat.style !== 'none') {
+        ctx.save();
+        ctx.translate(0, -17);
+        if (hat.style === 'cone' || hat.style === 'star') {
+          ctx.fillStyle = hat.color;
+          ctx.strokeStyle = '#0F172A';
+          ctx.lineWidth = 1.6;
+          ctx.beginPath();
+          ctx.ellipse(0, 2, 19, 4.5, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.moveTo(-12, 1);
+          ctx.quadraticCurveTo(-2, -16, 4, -25);
+          ctx.quadraticCurveTo(8, -12, 12, 1);
+          ctx.closePath();
+          ctx.fill();
+          ctx.stroke();
+          ctx.fillStyle = hat.band;
+          ctx.fillRect(-10, -3.5, 20, 3.5);
+          if (hat.style === 'star') {
+            ctx.fillStyle = '#FEF08A';
+            ctx.beginPath(); ctx.arc(1, -11, 2, 0, Math.PI * 2); ctx.fill();
+            ctx.beginPath(); ctx.arc(-4, -7, 1.4, 0, Math.PI * 2); ctx.fill();
+          }
+        } else if (hat.style === 'tophat') {
+          ctx.fillStyle = hat.color;
+          ctx.strokeStyle = '#0F172A';
+          ctx.lineWidth = 1.6;
+          ctx.beginPath();
+          ctx.ellipse(0, 2, 18, 4, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.roundRect(-11, -18, 22, 20, 2);
+          ctx.fill();
+          ctx.stroke();
+          ctx.fillStyle = hat.band;
+          ctx.fillRect(-11, -4, 22, 4);
+        } else if (hat.style === 'crown') {
+          ctx.fillStyle = hat.color;
+          ctx.strokeStyle = '#78350F';
+          ctx.lineWidth = 1.6;
+          ctx.beginPath();
+          ctx.moveTo(-12, 2);
+          ctx.lineTo(-14, -12);
+          ctx.lineTo(-5, -5);
+          ctx.lineTo(0, -15);
+          ctx.lineTo(5, -5);
+          ctx.lineTo(14, -12);
+          ctx.lineTo(12, 2);
+          ctx.closePath();
+          ctx.fill();
+          ctx.stroke();
+          ctx.fillStyle = '#E11D48';
+          ctx.beginPath(); ctx.arc(0, -4, 2.2, 0, Math.PI * 2); ctx.fill();
+        }
+        ctx.restore();
       }
       ctx.restore();
     }
@@ -3116,12 +4160,32 @@
         ctx.fillStyle = 'rgba(255, 255, 255, 0.65)';
         ctx.beginPath(); ctx.moveTo(-s / 2 + 3, -s / 2 + 3); ctx.lineTo(s / 2 - 5, -s / 2 + 3); ctx.lineTo(-s / 2 + 3, s / 2 - 5); ctx.closePath(); ctx.fill();
         ctx.strokeStyle = '#0284C7'; ctx.lineWidth = 1.6; ctx.strokeRect(-s / 2 + 0.8, -s / 2 + 0.8, s - 1.6, s - 1.6);
-      } else if (mode === 'cement') {
+      } else if (mode === 'cement' || mode === 'giant_cement') {
         ctx.fillStyle = '#94A3B8';
         ctx.beginPath(); ctx.roundRect(-s / 2, -s / 2, s, s, 2.5); ctx.fill();
         ctx.fillStyle = '#CBD5E1';
         ctx.fillRect(-s / 2 + 2, -s / 2 + 2, s - 4, 4);
         ctx.strokeStyle = '#1E293B'; ctx.lineWidth = 1.8; ctx.strokeRect(-s / 2, -s / 2, s, s);
+      } else if (mode === 'gold') {
+        const gg = ctx.createLinearGradient(-s / 2, -s / 2, s / 2, s / 2);
+        gg.addColorStop(0, '#FEF08A');
+        gg.addColorStop(0.45, '#FACC15');
+        gg.addColorStop(1, '#B45309');
+        ctx.fillStyle = gg;
+        ctx.beginPath(); ctx.roundRect(-s / 2, -s / 2, s, s, 3.5); ctx.fill();
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.55)';
+        ctx.fillRect(-s / 2 + 2.5, -s / 2 + 2, s - 5, 3.5);
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.45)';
+        ctx.beginPath();
+        ctx.moveTo(-s / 4, -s / 2 + 2);
+        ctx.lineTo(s / 6, -s / 2 + 2);
+        ctx.lineTo(-s / 2 + 2, s / 6);
+        ctx.lineTo(-s / 2 + 2, -s / 4);
+        ctx.closePath();
+        ctx.fill();
+        ctx.strokeStyle = '#78350F';
+        ctx.lineWidth = 1.8;
+        ctx.strokeRect(-s / 2 + 0.5, -s / 2 + 0.5, s - 1, s - 1);
       } else if (mode === 'ruby') {
         ctx.fillStyle = '#E11D48';
         ctx.beginPath(); ctx.roundRect(-s / 2, -s / 2, s, s, 4); ctx.fill();
@@ -3218,6 +4282,7 @@
         const fill =
           nextSpecialMode === 'ice' ? '#BAE6FD' :
           nextSpecialMode === 'cement' ? '#94A3B8' :
+          nextSpecialMode === 'gold' ? '#FACC15' :
           nextSpecialMode === 'ruby' ? '#F43F5E' :
           sh.fill;
         sh.cells.forEach(([ox, oy]) => {
@@ -3250,46 +4315,42 @@
       ctx.textBaseline = 'middle';
       ctx.fillText(String(mana), mx, my + 1);
 
-      // 3. Ромбы заклинаний посоха справа под маной (кликабельные прямо на холсте!)
+      // 3. ОДИН ромб активного заклинания справа под маной (меняется при подборе летающей сферы!)
       canvasSpellHits = [];
-      const loadout = getLoadout(prof);
-      loadout.forEach((id, idx) => {
-        if (!id) return;
-        const sp = ACADEMY_CATALOG.spells.find((s) => s.id === id);
-        if (!sp) return;
+      const activeSp = ACADEMY_CATALOG.spells.find((s) => s.id === currentSpellId) || ACADEMY_CATALOG.spells[0];
+      if (activeSp) {
         const sx = CANVAS_W - 36;
-        const sy = 122 + idx * 52;
-        const sr = 18;
-        const isFree = id === 'lightning' && freeLightningLeft > 0;
-        const ready = gameStatus === 'playing' && !paused && (isFree || mana >= getSpellCost(prof, id));
-        canvasSpellHits.push({ idx, x: sx, y: sy, r: 24 });
+        const sy = 126;
+        const sr = 20;
+        const isFree = activeSp.id === 'lightning' && freeLightningLeft > 0;
+        const ready = gameStatus === 'playing' && !paused && !(activePiece && activePiece.lifting) && (isFree || mana >= getSpellCost(prof, activeSp.id));
+        canvasSpellHits.push({ idx: 0, x: sx, y: sy, r: 26 });
 
         ctx.save();
-        ctx.globalAlpha = ready ? 0.96 : 0.42;
+        ctx.globalAlpha = ready ? 0.98 : 0.42;
         ctx.translate(sx, sy);
         ctx.rotate(Math.PI / 4);
         ctx.fillStyle = ready ? '#F8FAFC' : '#334155';
-        ctx.strokeStyle = ready ? '#1E1B2E' : '#475569';
-        ctx.lineWidth = 2.2;
+        ctx.strokeStyle = ready ? '#D97706' : '#475569';
+        ctx.lineWidth = 2.4;
         ctx.fillRect(-sr, -sr, sr * 2, sr * 2);
         ctx.strokeRect(-sr, -sr, sr * 2, sr * 2);
         ctx.restore();
 
         ctx.save();
         ctx.globalAlpha = ready ? 1 : 0.45;
-        ctx.font = '16px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';
+        ctx.font = '18px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
-        ctx.fillText(sp.icon, sx, sy + 1);
+        ctx.fillText(activeSp.icon, sx, sy + 1);
         ctx.restore();
-      });
+      }
 
       // 3B. Кнопка-ромб «Молния по боссу» (силуэт босса + молния) появляется справа, пока на экране босс!
       canvasBossZapHit = null;
       if (isBossZapAvailable()) {
-        const activeSlots = loadout.filter(Boolean).length;
         const zx = CANVAS_W - 36;
-        const zy = 122 + activeSlots * 52;
+        const zy = 184;
         const zr = 19;
         const zapReady = gameStatus === 'playing' && !paused && (freeLightningLeft > 0 || mana >= 1);
         const pulse = zapReady ? 1 + Math.sin(animClock * 7) * 0.06 : 1;
@@ -3628,7 +4689,7 @@
         });
         ctx.restore();
       }
-      if (currentHeight >= 250 || windTimer > 0) {
+      if (currentHeight >= 350 || windTimer > 0) {
         ctx.save();
         ctx.fillStyle = windTimer > 0 ? 'rgba(255,255,255,0.48)' : 'rgba(15,23,42,0.18)';
         windSpecks.forEach((sp) => {
@@ -3640,6 +4701,12 @@
       }
       drawManaOrbs();
       drawOnCanvasHUD();
+      if (photoFlashTimer > 0) {
+        ctx.save();
+        ctx.fillStyle = `rgba(255, 255, 255, ${Math.min(0.85, photoFlashTimer * 2.4)})`;
+        ctx.fillRect(0, 0, CANVAS_W, CANVAS_H);
+        ctx.restore();
+      }
     }
 
     function loop(now) {
@@ -3680,10 +4747,11 @@
         rotateActive();
       } else if (e.key === 'ArrowDown' || e.key === 's' || e.key === 'S' || e.key === 'ы' || e.key === 'Ы') {
         softDropHeld = true;
+        if (mentorStep === 3) advanceMentorStep(4);
       } else if (e.key === ' ' || e.code === 'Space') {
         triggerFastFall();
-      } else if (e.key >= '1' && e.key <= '5') {
-        castSlot(Number(e.key) - 1);
+      } else if (e.key === '1' || e.key === 'e' || e.key === 'E' || e.key === 'у' || e.key === 'У') {
+        castActiveSpell();
       } else if (e.key === 'b' || e.key === 'B' || e.key === 'и' || e.key === 'И') {
         if (isBossZapAvailable()) zapBossWithLightning();
       } else if ((e.key === 'c' || e.key === 'C' || e.key === 'с' || e.key === 'С') && hasRival) {
@@ -3702,6 +4770,10 @@
 
     // Кнопки UI
     $('wa-pause-btn').onclick = () => { Sound.click(); setPaused(!paused); };
+    const photoBtn = $('wa-photo-btn');
+    if (photoBtn) photoBtn.onclick = () => takeTowerSnapshot();
+    const endPhotoBtn = $('wa-end-photo-btn');
+    if (endPhotoBtn) endPhotoBtn.onclick = () => takeTowerSnapshot();
     $('wa-resume-btn').onclick = () => { Sound.click(); setPaused(false); };
     $('wa-pause-shop-btn').onclick = () => { Sound.click(); openAcademyShop('spells'); };
 
@@ -3731,6 +4803,10 @@
     $('wa-pause-restart-btn').onclick = () => requestRematchOrReset();
     $('wa-pause-exit-btn').onclick = async () => { Sound.click(); await leaveCurrentRoom(); switchView('games'); };
     $('wa-open-shop-btn').onclick = () => { Sound.click(); openAcademyShop('spells'); };
+    const lessonsBtn = $('wa-open-lessons-btn');
+    if (lessonsBtn) lessonsBtn.onclick = () => { Sound.click(); openAcademyShop('lessons'); };
+    const mentorSkipBtn = $('wa-mentor-skip');
+    if (mentorSkipBtn) mentorSkipBtn.onclick = () => { Sound.click(); dismissMentor(); };
     $('wa-end-shop-btn').onclick = () => { Sound.click(); openAcademyShop('spells'); };
     $('wa-restart-btn').onclick = () => requestRematchOrReset();
 
@@ -3747,22 +4823,46 @@
       const x = ((ev.clientX - rect.left) / rect.width) * canvas.width;
       const y = ((ev.clientY - rect.top) / rect.height) * canvas.height;
 
-      // 1. Клик по летающей сфере маны (+1 мана или +20 монет при полной мане)
-      const orbIdx = manaOrbs.findIndex((o) => Math.hypot(o.x - x, o.y - y) <= o.r + 22);
+      // 1. Клик по летающей сфере: +1 мана (или +20 монет) И смена доступного заклинания!
+      const orbIdx = manaOrbs.findIndex((o) => Math.hypot(o.x - x, o.y - y) <= o.r + 24);
       if (orbIdx >= 0) {
         ev.preventDefault();
         const o = manaOrbs[orbIdx];
         manaOrbs.splice(orbIdx, 1);
         const maxM = getMaxMana(prof);
+        const prevSpell = currentSpellId;
+        if (mentorStep === 6) {
+          currentSpellId = 'cement';
+          prof.campaign.lesson2IntroDone = true;
+          saveAcademyProfile();
+        } else if (mentorStep === 8) {
+          currentSpellId = 'gold';
+          prof.campaign.lesson3IntroDone = true;
+          saveAcademyProfile();
+        } else if (mentorStep === 9) {
+          currentSpellId = 'platform';
+          prof.campaign.lesson4IntroDone = true;
+          saveAcademyProfile();
+        } else if (mentorStep === 10) {
+          currentSpellId = 'transform';
+          prof.campaign.lesson5IntroDone = true;
+          saveAcademyProfile();
+        } else {
+          currentSpellId = pickNextRandomSpell(prevSpell);
+        }
+        const newSp = ACADEMY_CATALOG.spells.find((s) => s.id === currentSpellId);
+        const spTag = newSp ? `${newSp.icon} ${newSp.name}` : '';
         if (mana < maxM) {
           mana += 1;
-          showModifierBanner('🔮 Сфера маны: +1 ✦!', 'bonus');
-          addFloatingText(o.x - CANVAS_W / 2, cameraY - (GROUND_SCREEN_Y - o.y), '+1 ✦ Мана!', '#E9D5FF');
+          showModifierBanner(`🔮 +1 ✦ мана • Новое заклинание: ${spTag}`, 'bonus');
+          addFloatingText(o.x - CANVAS_W / 2, cameraY - (GROUND_SCREEN_Y - o.y), `+1 ✦ ${newSp ? newSp.icon : ''}`, '#E9D5FF');
         } else {
-          runCoins += 20;
-          showModifierBanner('🔮 Мана полна: +20 🪙!', 'bonus');
-          addFloatingText(o.x - CANVAS_W / 2, cameraY - (GROUND_SCREEN_Y - o.y), '+20 🪙', '#FDE047');
+          addRunCoins(20);
+          checkLesson1ProgressLive();
+          showModifierBanner(`🔮 +20 🪙 • Новое заклинание: ${spTag}`, 'bonus');
+          addFloatingText(o.x - CANVAS_W / 2, cameraY - (GROUND_SCREEN_Y - o.y), `+20 🪙 ${newSp ? newSp.icon : ''}`, '#FDE047');
         }
+        lastSpellsHtml = '';
         Sound.invite();
         updateBricksHUD();
         return;
@@ -3780,12 +4880,35 @@
         return;
       }
 
-      // 3. Клик по ромбу заклинания на правом краю Canvas
+      // 3. Клик по ромбу активного заклинания на правом краю Canvas
       const spHit = canvasSpellHits.find((h) => Math.hypot(h.x - x, h.y - y) <= h.r);
       if (spHit) {
         ev.preventDefault();
-        castSlot(spHit.idx);
+        castActiveSpell();
         return;
+      }
+
+      // 4. Клик по пролетающей в небе птице — сбиваем её (для задания Урока 5 +10 🪙)
+      if (gameStatus === 'playing' && !paused) {
+        const birdHit = birds.find((b) => {
+          const sx = CANVAS_W / 2 + b.x;
+          const sy = GROUND_SCREEN_Y - cameraY + b.y;
+          return Math.hypot(sx - x, sy - y) <= 28;
+        });
+        if (birdHit) {
+          ev.preventDefault();
+          spawnParticles(birdHit.x, birdHit.y, '#38BDF8', 12, 3.2);
+          spawnParticles(birdHit.x, birdHit.y, '#FFFFFF', 8, 2.4);
+          addFloatingText(birdHit.x, birdHit.y - 14, '🐦 Сбита! +10🪙', '#BAE6FD');
+          birdHit.x = birdHit.dir > 0 ? -245 : 245;
+          birdHit.y = cameraY - 120 - Math.random() * 300;
+          runStats.birdsHit += 1;
+          addRunCoins(10);
+          Sound.hit();
+          checkLesson1ProgressLive();
+          updateBricksHUD();
+          return;
+        }
       }
 
       if (gameStatus !== 'playing' || paused) return;
@@ -3839,7 +4962,7 @@
     $('wa-ctrl-rotate').onclick = () => rotateActive();
 
     const downBtn = $('wa-ctrl-down');
-    const startSoft = (e) => { e.preventDefault(); softDropHeld = true; };
+    const startSoft = (e) => { e.preventDefault(); softDropHeld = true; if (mentorStep === 3) advanceMentorStep(4); };
     const stopSoft = () => { softDropHeld = false; };
     downBtn.addEventListener('pointerdown', startSoft);
     downBtn.addEventListener('pointerup', stopSoft);
