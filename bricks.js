@@ -23,20 +23,21 @@
      ===================================================================== */
   const ACADEMY_CATALOG = {
     spells: [
-      { id: 'cement', icon: '🧱', name: 'Окаменение', school: 'Строительство', desc: 'Превращает падающий блок в неподвижный камень при касании — держит даже выступы на краю крыши.', manaCost: 1, unlockPrice: 0, upgradeBase: 75, reqLevel: 1, effect: (l) => l <= 1 ? 'каменеет падающая фигура' : (l === 2 ? 'она и кладка под ней — до 3 фигур' : 'до 6 фигур вокруг посадки') },
-      { id: 'lightning', icon: '⚡', name: 'Молния', school: 'Буря', desc: 'Испепеляет последний неудобный кирпич башни или меняет падающий блок.', manaCost: 1, unlockPrice: 0, upgradeBase: 90, effect: (l) => (l > 1 ? `шанс ${Math.min(60, (l - 1) * 15)}% сохранить ману` : 'базовый удар молнии') },
-      { id: 'vine', icon: '🌿', name: 'Плющ', school: 'Природа', desc: 'Оплетает верхние кирпичи лианами и скрепляет башню.', manaCost: 1, unlockPrice: 0, upgradeBase: 85, effect: (l) => `${2 + l} связок, дальность ${(3 + l * 0.35).toFixed(1)} бл.` },
-      { id: 'balloons', icon: '🎈', name: 'Шары', school: 'Воздух', desc: 'Замедляет падение и стабилизирует укладку блоков.', manaCost: 1, unlockPrice: 90, upgradeBase: 95, effect: (l) => `замедление ${(7 + l * 2.5).toFixed(1)} с` },
-      { id: 'trowel', icon: '🔨', name: 'Мастерок', school: 'Строительство', desc: 'Гасит дрожь верхних блоков и выравнивает шатающуюся башню.', manaCost: 1, unlockPrice: 140, upgradeBase: 100, reqLevel: 2, effect: (l) => `${4 + l * 2} верхних блоков, ${3 + l} с стабилизации` },
-      { id: 'shield', icon: '🛡️', name: 'Купол', school: 'Защита', desc: 'Защитный купол: гасит ветер и отражает проклятия боссов.', manaCost: 1, unlockPrice: 220, upgradeBase: 120, reqTrophy: 'trophy_cloudy', effect: (l) => `купол на ${6 + l * 2} с` },
+      { id: 'platform', icon: '🏰', name: 'Лакомый кусочек', school: 'Строительство', desc: 'Создаёт в воздухе неподвижную платформу-опору, с которой можно продолжить стройку, если башня зашаталась.', manaCost: 1, unlockPrice: 0, upgradeBase: 140, reqLevel: 1, effect: (l) => l <= 1 ? 'небольшая платформа в воздухе (2 бл.)' : (l === 2 ? 'длинная платформа (в 2.5× длиннее — 5 бл.)' : 'замковая крыша с башенкой (5.5 бл.)') },
+      { id: 'lightning', icon: '⚡', name: 'Молния', school: 'Буря', desc: 'Испепеляет неудобный кирпич башни или падающую фигуру. При появлении босса открывается отдельная кнопка молнии по боссу.', manaCost: 1, unlockPrice: 0, upgradeBase: 110, effect: (l) => l <= 1 ? 'базовый удар молнии' : (l === 2 ? 'шанс 25% сохранить ману' : 'шанс 45% сохранить ману') },
+      { id: 'cement', icon: '🧱', name: 'Окаменение', school: 'Строительство', desc: 'Превращает падающий блок в неподвижный камень при касании — держит даже выступы на краю крыши.', manaCost: 1, unlockPrice: 0, upgradeBase: 95, reqLevel: 1, effect: (l) => l <= 1 ? 'каменеет падающая фигура' : (l === 2 ? 'она и кладка под ней — до 3 фигур' : 'до 6 фигур вокруг посадки') },
+      { id: 'vine', icon: '🌿', name: 'Плющ', school: 'Природа', desc: 'Оплетает верхние кирпичи лианами и скрепляет башню.', manaCost: 1, unlockPrice: 0, upgradeBase: 100, effect: (l) => l <= 1 ? '3 связки, дальность 3.4 бл.' : (l === 2 ? '5 связок, дальность 4.0 бл.' : '7 связок, дальность 4.6 бл.') },
+      { id: 'balloons', icon: '🎈', name: 'Шары', school: 'Воздух', desc: 'Замедляет падение и стабилизирует укладку блоков.', manaCost: 1, unlockPrice: 90, upgradeBase: 110, effect: (l) => `замедление ${(8 + l * 3).toFixed(0)} с` },
+      { id: 'trowel', icon: '🔨', name: 'Мастерок', school: 'Строительство', desc: 'Гасит дрожь верхних блоков и выравнивает шатающуюся башню.', manaCost: 1, unlockPrice: 140, upgradeBase: 120, reqLevel: 2, effect: (l) => `${5 + l * 3} верхних блоков, ${4 + l * 2} с стабилизации` },
+      { id: 'shield', icon: '🛡️', name: 'Купол', school: 'Защита', desc: 'Защитный купол: гасит ветер и отражает проклятия боссов.', manaCost: 1, unlockPrice: 220, upgradeBase: 140, reqTrophy: 'trophy_cloudy', effect: (l) => `купол на ${7 + l * 3} с` },
     ],
     wands: [
-      { id: 'apprentice', name: 'Посох ученика', desc: 'Надёжный деревянный посох с голубым кристаллом.', price: 0, color: '#38BDF8', wood: '#78350F', slots: 2, manaBonus: 0, orbRateMult: 1, coinMult: 1, windResist: 0, freeLightning: 0, iceResist: false, perk: '' },
+      { id: 'apprentice', name: 'Посох ученика', desc: 'Надёжный деревянный посох с голубым кристаллом.', price: 0, color: '#38BDF8', wood: '#78350F', slots: 3, manaBonus: 0, orbRateMult: 1, coinMult: 1, windResist: 0, freeLightning: 0, iceResist: false, perk: '' },
       { id: 'emerald', name: 'Изумрудный посох', desc: 'Живой кристалл, притягивающий сферы маны в небе.', price: 140, color: '#34D399', wood: '#065F46', slots: 3, manaBonus: 1, orbRateMult: 1.25, coinMult: 1, windResist: 0, freeLightning: 0, iceResist: false, perk: '+1 к макс. мане, сферы маны чаще на 25%' },
       { id: 'gold', name: 'Золотой скипетр', desc: 'Любимец казначеев Академии.', price: 220, color: '#FACC15', wood: '#92400E', slots: 3, manaBonus: 0, orbRateMult: 1, coinMult: 1.3, windResist: 0, freeLightning: 0, iceResist: false, perk: '+30% монет за забег' },
       { id: 'storm', name: 'Грозовой жезл', desc: 'Заряжен штормом: ветер ему не страшен.', price: 320, color: '#C084FC', wood: '#3B0764', slots: 3, manaBonus: 0, orbRateMult: 1, coinMult: 1, windResist: 0.4, freeLightning: 1, iceResist: false, perk: '+1 бесплатная Молния за забег, ветер слабее на 40%' },
       { id: 'crystal', name: 'Хрустальный жезл', desc: 'Дополнительный запас маны и четыре слота под заклинания.', price: 520, reqLevel: 4, color: '#67E8F9', wood: '#155E75', slots: 4, manaBonus: 2, orbRateMult: 1.15, coinMult: 1, windResist: 0.15, freeLightning: 0, iceResist: false, perk: '+2 к макс. мане, 4 слота' },
-      { id: 'frost', name: 'Ледяной жезл', desc: 'Трофей Снежного Семёна. Лёд под ним почти не скользит.', price: 0, reqTrophy: 'trophy_frost', color: '#BAE6FD', wood: '#0C4A6E', slots: 4, manaBonus: 1, orbRateMult: 1.15, coinMult: 1, windResist: 0, freeLightning: 0, iceResist: true, perk: 'Ледяные блоки почти не скользят, 4 слота' },
+      { id: 'frost', name: 'Ледяной жезл', desc: 'Трофей Снежного Леонида. Лёд под ним почти не скользит.', price: 0, reqTrophy: 'trophy_frost', color: '#BAE6FD', wood: '#0C4A6E', slots: 4, manaBonus: 1, orbRateMult: 1.15, coinMult: 1, windResist: 0, freeLightning: 0, iceResist: true, perk: 'Ледяные блоки почти не скользят, 4 слота' },
       { id: 'titan', name: 'Молот Титана', desc: 'Трофей Гор-Титана. Усиленный запас маны и 4 слота.', price: 0, reqTrophy: 'trophy_titan', color: '#F59E0B', wood: '#7C2D12', slots: 4, manaBonus: 2, orbRateMult: 1.1, coinMult: 1.1, windResist: 0.2, freeLightning: 0, iceResist: false, perk: '+2 к макс. мане, ветер слабее на 20%, 4 слота' },
       { id: 'dark', name: 'Посох Тёмного Архимага', desc: 'Трофей финального босса. Вершина силы Академии.', price: 0, reqTrophy: 'trophy_archdark', color: '#A78BFA', wood: '#1E1B4B', slots: 5, manaBonus: 3, orbRateMult: 1.3, coinMult: 1.15, windResist: 0.5, freeLightning: 1, iceResist: true, perk: '5 слотов, +3 к макс. мане, ветер −50%, защита ото льда' },
     ],
@@ -107,7 +108,7 @@
   // Соперники Академии для режима «Дуэль с ИИ»
   const ACADEMY_RIVALS = [
     { id: 'cloudy', name: 'Барон Грозовой', icon: '⛈️', color: '#64748B', title: 'Повелитель ветров', desc: 'Вызывает лёгкие порывы ветра. Неторопливый и добродушный соперник.', curses: ['wind'], difficulty: 1, lives: 3, aiSec: 6.6, fail: 0.02, score: [45, 75], curseEvery: [26, 36], reqLevel: 1, reqRival: null, reward: { coins: 120, xp: 80 }, trophy: 'trophy_cloudy', unlocks: 'Заклинание «Купол»' },
-    { id: 'frost', name: 'Снежный Семён', icon: '❄️', color: '#38BDF8', title: 'Мастер ледяной кладки', desc: 'Превращает фигуры в ледяные — они слегка скользят, особенно друг по другу.', curses: ['ice'], difficulty: 2, lives: 4, aiSec: 5.9, fail: 0.02, score: [55, 85], curseEvery: [22, 30], reqLevel: 2, reqRival: 'cloudy', reward: { coins: 180, xp: 110 }, trophy: 'trophy_frost', unlocks: 'Ледяной жезл' },
+    { id: 'frost', name: 'Снежный Леонид', icon: '❄️', color: '#38BDF8', title: 'Мастер ледяной кладки', desc: 'Превращает фигуры в ледяные — они слегка скользят, особенно друг по другу.', curses: ['ice'], difficulty: 2, lives: 4, aiSec: 5.9, fail: 0.02, score: [55, 85], curseEvery: [22, 30], reqLevel: 2, reqRival: 'cloudy', reward: { coins: 180, xp: 110 }, trophy: 'trophy_frost', unlocks: 'Ледяной жезл' },
     { id: 'titan', name: 'Гор-Титан', icon: '🪨', color: '#B45309', title: 'Каменный великан', desc: 'Швыряет гигантские блоки и ускоряет падение. Силён и упрям.', curses: ['giant', 'fast'], difficulty: 3, lives: 4, aiSec: 5.3, fail: 0.022, score: [65, 95], curseEvery: [19, 26], reqLevel: 3, reqRival: 'frost', reward: { coins: 260, xp: 150 }, trophy: 'trophy_titan', unlocks: 'Молот Титана' },
     { id: 'jester', name: 'Шут Хаос', icon: '🃏', color: '#F43F5E', title: 'Король беспорядка', desc: 'Колдует всё подряд: ветер, лёд, гиганты, ускорение.', curses: ['wind', 'ice', 'giant', 'fast'], difficulty: 4, lives: 5, aiSec: 4.8, fail: 0.022, score: [75, 110], curseEvery: [14, 21], reqLevel: 4, reqRival: 'titan', reward: { coins: 340, xp: 190 }, trophy: 'trophy_jester', unlocks: 'Мантия Шута' },
     { id: 'archdark', name: 'Тёмный Архимаг', icon: '🧙‍♂️', color: '#7C3AED', title: 'Финальный босс Академии', desc: 'Владеет всеми проклятиями и отнимает вашу ману. Побеждают настоящие мастера.', curses: ['wind', 'ice', 'giant', 'fast', 'drain'], difficulty: 5, lives: 5, aiSec: 4.3, fail: 0.02, score: [85, 125], curseEvery: [11, 17], reqLevel: 6, reqRival: 'jester', reward: { coins: 500, xp: 260 }, trophy: 'trophy_archdark', unlocks: 'Посох Тёмного Архимага' },
@@ -115,7 +116,7 @@
 
   const ACADEMY_TROPHIES = [
     { id: 'trophy_cloudy', icon: '🪁', name: 'Флюгер Барона', desc: 'Победить Барона Грозового' },
-    { id: 'trophy_frost', icon: '❄️', name: 'Ледяная корона', desc: 'Победить Снежного Семёна' },
+    { id: 'trophy_frost', icon: '❄️', name: 'Ледяная корона', desc: 'Победить Снежного Леонида' },
     { id: 'trophy_titan', icon: '🔨', name: 'Кулак Титана', desc: 'Победить Гор-Титана' },
     { id: 'trophy_jester', icon: '🎭', name: 'Колпак Шута', desc: 'Победить Шута Хаос' },
     { id: 'trophy_archdark', icon: '🔮', name: 'Сфера Архимага', desc: 'Победить Тёмного Архимага' },
@@ -126,7 +127,8 @@
     { id: 'treasurer', icon: '🪙', name: 'Казначей', desc: 'Накопить 1000 монет' },
   ];
 
-  const DEFAULT_SPELL_ORDER = ['cement', 'lightning', 'vine', 'balloons', 'trowel', 'shield'];
+  const MAX_SPELL_LEVEL = 3;
+  const DEFAULT_SPELL_ORDER = ['lightning', 'platform', 'cement', 'vine', 'balloons', 'trowel', 'shield'];
 
   function defaultAcademy() {
     return {
@@ -135,7 +137,7 @@
       xp: 0,
       bestScore: 0,
       bestHeight: 0,
-      spells: { cement: 1, vine: 1, lightning: 1, balloons: 0, trowel: 0, shield: 0 },
+      spells: { platform: 1, lightning: 1, cement: 1, vine: 1, balloons: 0, trowel: 0, shield: 0 },
       ownedWands: ['apprentice'],
       equippedWand: 'apprentice',
       ownedRobes: ['green'],
@@ -162,6 +164,9 @@
     const base = defaultAcademy();
     const a = State.user.academy || (State.user.academy = base);
     a.spells = { ...base.spells, ...(a.spells || {}) };
+    Object.keys(a.spells).forEach((k) => {
+      a.spells[k] = Math.min(MAX_SPELL_LEVEL, Math.max(0, a.spells[k] || 0));
+    });
     const up = { ...base.upgrades, ...(a.upgrades || {}) };
     if (up.regen && !up.orbLuck) up.orbLuck = Math.min(5, up.regen);
     up.hearts = Math.min(2, Math.max(0, up.hearts || 0));
@@ -230,6 +235,10 @@
       seen.add(id);
       return id;
     });
+    if ((prof.spells.platform || 0) > 0 && !lo.includes('platform')) {
+      const emptyIdx = lo.indexOf(null);
+      if (emptyIdx >= 0) lo[emptyIdx] = 'platform';
+    }
     prof.loadouts[wand.id] = lo;
     return lo;
   }
@@ -437,11 +446,23 @@
             <!-- Active Modifiers Strip -->
             <div id="wa-active-effects" class="flex flex-wrap gap-1.5 min-h-[22px]"></div>
 
+            <!-- Boss Lightning Banish Button (Appears Only When a Boss Arrives) -->
+            <button id="btn-zap-boss" type="button" class="hidden wa-spell-btn w-full rounded-xl p-2.5 text-left flex items-center justify-between gap-2 border-amber-400/75 bg-gradient-to-r from-amber-950/90 via-slate-900 to-purple-950/90">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="w-8 h-8 rounded-lg bg-amber-400/20 border border-amber-300/70 flex items-center justify-center text-base shrink-0">⚡😈</span>
+                <div class="leading-tight min-w-0">
+                  <div id="btn-zap-boss-title" class="text-xs font-bold text-amber-200 truncate">[B] Молния по боссу!</div>
+                  <div class="text-[10px] text-amber-100/80">Поджарить босса и отменить его пакости</div>
+                </div>
+              </div>
+              <span class="font-mono text-[11px] font-bold text-amber-300 shrink-0">1 ✦</span>
+            </button>
+
             <!-- Equipped Wand Spell Slots -->
             <div id="wa-spells-grid" class="grid grid-cols-2 gap-2"></div>
 
             <div class="text-[11px] text-muted leading-snug">
-              Каждое заклинание стоит <strong class="text-purple-300">1 ману</strong> (можно нажимать ромбы прямо на экране или клавиши <strong class="text-ivory">1–5</strong>). Ловите летающие сферы в небе, чтобы пополнять ману.
+              Каждое заклинание стоит <strong class="text-purple-300">1 ману</strong> (ромбы на экране или клавиши <strong class="text-ivory">1–5</strong>, молния по боссу — <strong class="text-amber-300">B</strong>). Ловите летающие сферы в небе.
             </div>
 
             ${hasRival ? `
@@ -481,7 +502,7 @@
             </div>
 
             <div class="text-[10px] text-muted pt-1 border-t border-gold/10 leading-relaxed">
-              <strong class="text-gold">Управление:</strong> ←/→ (или свайп) • ↑/R/тап поворот • ↓/Пробел ускорение 2.6× • <strong class="text-ivory">1–5</strong> заклинания • <strong class="text-ivory">P / Esc</strong> пауза
+              <strong class="text-gold">Управление:</strong> ←/→ (или свайп) • ↑/R/тап поворот • ↓/Пробел быстрое ускорение • <strong class="text-ivory">1–5</strong> заклинания • <strong class="text-amber-300">B</strong> молния по боссу • <strong class="text-ivory">P / Esc</strong> пауза
             </div>
           </div>
         </div>
@@ -498,6 +519,7 @@
     let pedestal = null;
     let pedestalWidth = BASE_PEDESTAL_W;
     let settledBodies = [];
+    let floatingPlatforms = [];
     let ivyConstraints = [];
     let particles = [];
     let lightningBolts = [];
@@ -543,7 +565,20 @@
 
     // Wizards, Wind, Bosses & Orbs
     let wizardState = { mood: 'happy', timer: 0, castGlow: 0, x: 148, y: -115 };
-    let activeBoss = { id: null, visible: 0, attackTimer: 0, y: -195, castFlash: 0 };
+    let activeBoss = {
+      id: null,
+      state: 'idle', // 'idle' | 'waiting' | 'casting' | 'leaving' | 'charred'
+      visible: 0,
+      delayTimer: 0,
+      lingerTimer: 0,
+      x: -260,
+      y: -195,
+      vx: 0,
+      vy: 0,
+      rot: 0,
+      charTimer: 0,
+      castFlash: 0
+    };
     let windTimer = 0;
     let windDir = 1;
     let windWarn = 0;
@@ -561,9 +596,12 @@
     let orbCool = 26;
     let hawks = [];
     let bossQueue = [];
-    let bossLast = { boris: 0, roman: 0, leonid: 0, jacob: 0, semen: 0 };
+    let bossAppearCount = 0;
+    let bossLast = { boris: 0, roman: 0, leonid: 0 };
     let lastBossId = null;
-    let nextBossAt = 185;
+    let nextBossAt = 215;
+    let canvasBossZapHit = null;
+    let bossScreenBox = null;
     let nextRubyAt = 340;
     let myCurseSeq = 0;
     let lastReceivedCurseSeq = 0;
@@ -700,7 +738,7 @@
 
     function collidesWithWorld(x, y, shapeKey, angleIndex, mode = 'normal') {
       const blocks = getPieceWorldBlocks(x, y, shapeKey, angleIndex, mode);
-      const targets = [pedestal, ...settledBodies];
+      const targets = [pedestal, ...floatingPlatforms.map((fp) => fp.body), ...settledBodies];
       for (let b = 0; b < blocks.length; b++) {
         const blk = blocks[b];
         const probe = Matter.Bodies.rectangle(blk.x, blk.y, blk.size - 0.6, blk.size - 0.6, { isStatic: true });
@@ -777,13 +815,13 @@
         hawked: false,
         fastDrop: false
       };
-      applyBossToPiece();
+      if (activeBoss.state === 'casting' && bossQueue.length > 0) applyBossToPiece();
     }
 
     function attachVineToBody(body) {
-      const vineLv = Math.max(1, prof.spells.vine || 1);
-      const maxLinks = 2 + vineLv;
-      const maxDist = BLOCK_SIZE * (3.0 + vineLv * 0.35);
+      const vineLv = Math.min(MAX_SPELL_LEVEL, Math.max(1, prof.spells.vine || 1));
+      const maxLinks = 1 + vineLv * 2;
+      const maxDist = BLOCK_SIZE * (2.8 + vineLv * 0.6);
       let links = 0;
       const candidates = [...settledBodies]
         .filter((b) => b !== body)
@@ -977,25 +1015,31 @@
         else nextVineArmed = true;
         Sound.win();
         addFloatingText(0, cameraY - 360, '🌿 Плющ!', '#86EFAC');
+      } else if (spellId === 'platform') {
+        mana -= cost;
+        runStats.casts++;
+        triggerWizardCast('#4ADE80');
+        spawnFloatingPlatform(lv);
+        Sound.win();
       } else if (spellId === 'lightning') {
-        const keepManaChance = Math.min(0.6, (lv - 1) * 0.15);
+        const keepManaChance = lv <= 1 ? 0 : (lv === 2 ? 0.25 : 0.45);
         if (isFreeLightning) freeLightningLeft--;
         else if (Math.random() >= keepManaChance) mana -= cost;
         else addFloatingText(wizardState.x, wizardState.y - 34, '✦ Мана сохранена!', '#C084FC');
         runStats.casts++;
         triggerWizardCast('#38BDF8');
-        if (activePiece) {
-          lightningBolts.push({ x: activePiece.x, y: activePiece.y, life: 1.0 });
+        if (settledBodies.length > 0 && !activePiece) {
+          const target = [...settledBodies].filter((b) => !b.petrifiedTier).pop() || settledBodies[settledBodies.length - 1];
+          lightningBolts.push({ x: target.position.x, y: target.position.y, life: 1.0, color: '#E0F2FE' });
+          spawnParticles(target.position.x, target.position.y, '#7DD3FC', 20, 4.0);
+          removeBodyAndConstraints(target);
+          addFloatingText(target.position.x, target.position.y - 20, '⚡ Удалено!', '#7DD3FC');
+        } else if (activePiece) {
+          lightningBolts.push({ x: activePiece.x, y: activePiece.y, life: 1.0, color: '#E0F2FE' });
           spawnParticles(activePiece.x, activePiece.y, '#7DD3FC', 20, 4.0);
           activePiece = null;
           spawnDelayTimer = 0.18;
           addFloatingText(0, cameraY - 400, '⚡ Блок уничтожен!', '#7DD3FC');
-        } else if (settledBodies.length > 0) {
-          const target = [...settledBodies].filter((b) => !b.petrifiedTier).pop() || settledBodies[settledBodies.length - 1];
-          lightningBolts.push({ x: target.position.x, y: target.position.y, life: 1.0 });
-          spawnParticles(target.position.x, target.position.y, '#7DD3FC', 20, 4.0);
-          removeBodyAndConstraints(target);
-          addFloatingText(target.position.x, target.position.y - 20, '⚡ Удалено!', '#7DD3FC');
         }
         screenShake = 5;
         Sound.hit();
@@ -1003,27 +1047,27 @@
         mana -= cost;
         runStats.casts++;
         triggerWizardCast('#F472B6');
-        balloonsTimer = 7 + lv * 2.5;
+        balloonsTimer = 8 + lv * 3;
         Sound.rotate();
         addFloatingText(0, cameraY - 360, `🎈 Замедление ${Math.round(balloonsTimer)}с!`, '#F9A8D4');
       } else if (spellId === 'trowel') {
         mana -= cost;
         runStats.casts++;
         triggerWizardCast('#FBBF24');
-        const top = [...settledBodies].filter((b) => !b.isStatic).sort((a, b) => a.position.y - b.position.y).slice(0, 4 + lv * 2);
+        const top = [...settledBodies].filter((b) => !b.isStatic).sort((a, b) => a.position.y - b.position.y).slice(0, 5 + lv * 3);
         top.forEach((b) => {
           Matter.Body.setVelocity(b, { x: b.velocity.x * 0.12, y: b.velocity.y * 0.12 });
           Matter.Body.setAngularVelocity(b, b.angularVelocity * 0.08);
           spawnParticles(b.position.x, b.position.y, '#FDE68A', 4, 1.4);
         });
-        steadyTimer = 3 + lv;
+        steadyTimer = 4 + lv * 2;
         Sound.rotate();
         addFloatingText(0, cameraY - 360, '🔨 Башня выровнена!', '#FDE68A');
       } else if (spellId === 'shield') {
         mana -= cost;
         runStats.casts++;
         triggerWizardCast('#7DD3FC');
-        shieldTimer = 6 + lv * 2;
+        shieldTimer = 7 + lv * 3;
         windTimer = 0;
         windWarn = 0;
         Sound.win();
@@ -1031,6 +1075,138 @@
         addFloatingText(0, cameraY - 360, '🛡️ Купол!', '#7DD3FC');
       }
 
+      updateBricksHUD();
+    }
+
+    function spawnFloatingPlatform(level) {
+      const lv = Math.min(3, Math.max(1, level || 1));
+      // Ур. 1: 2 блока (48px), Ур. 2: в 2.5 раза длиннее (120px = 5 бл.), Ур. 3: широкая замковая крыша с башенкой (132px)
+      const w = lv === 1 ? BLOCK_SIZE * 2 : (lv === 2 ? BLOCK_SIZE * 5 : Math.round(BLOCK_SIZE * 5.5));
+      const h = 20;
+
+      const topY = computeTowerTopY();
+      const baseY = Math.min(-BLOCK_SIZE * 4.5, topY - BLOCK_SIZE * 1.4);
+      const minX = -176 + w / 2;
+      const maxX = 176 - w / 2;
+
+      let leftWeight = 0;
+      let rightWeight = 0;
+      for (let i = 0; i < settledBodies.length; i++) {
+        const b = settledBodies[i];
+        if (b.position.y < topY + BLOCK_SIZE * 8) {
+          if (b.position.x < 0) leftWeight++;
+          else rightWeight++;
+        }
+      }
+      const preferSide = leftWeight <= rightWeight ? -1 : 1;
+      const xCandidates = [
+        preferSide * Math.min(Math.abs(maxX), lv === 1 ? 82 : 62),
+        -preferSide * Math.min(Math.abs(maxX), lv === 1 ? 82 : 62),
+        0
+      ].map((x) => Math.max(minX, Math.min(maxX, Math.round(x))));
+
+      const overlapsAny = (cx, cy) => {
+        const probe = Matter.Bodies.rectangle(cx, cy, w + 8, h + 12, { isStatic: true });
+        const checkList = [pedestal, ...floatingPlatforms.map((fp) => fp.body), ...settledBodies];
+        for (let i = 0; i < checkList.length; i++) {
+          if (Matter.Bounds.overlaps(probe.bounds, checkList[i].bounds)) return true;
+        }
+        if (activePiece) {
+          const apBlocks = getPieceWorldBlocks(activePiece.x, activePiece.y, activePiece.shapeKey, activePiece.angleIndex, activePiece.mode);
+          for (let i = 0; i < apBlocks.length; i++) {
+            const blk = apBlocks[i];
+            if (Math.abs(blk.x - cx) < (w + blk.size) * 0.55 && Math.abs(blk.y - cy) < (h + blk.size) * 0.65) return true;
+          }
+        }
+        return false;
+      };
+
+      let chosenX = xCandidates[0];
+      let chosenY = baseY;
+      let placed = false;
+      for (let stepY = 0; stepY < 10 && !placed; stepY++) {
+        const cy = baseY - stepY * (BLOCK_SIZE * 1.15);
+        for (let xi = 0; xi < xCandidates.length; xi++) {
+          const cx = xCandidates[xi];
+          if (!overlapsAny(cx, cy)) {
+            chosenX = cx;
+            chosenY = cy;
+            placed = true;
+            break;
+          }
+        }
+      }
+
+      const body = Matter.Bodies.rectangle(chosenX, chosenY, w, h, {
+        isStatic: true,
+        friction: 1.08,
+        frictionStatic: 1.55,
+        restitution: 0.01
+      });
+      Matter.World.add(engine.world, body);
+      const spireSide = chosenX <= 0 ? -1 : 1;
+      floatingPlatforms.push({ body, x: chosenX, y: chosenY, w, h, level: lv, spireSide, pop: 0 });
+
+      spawnParticles(chosenX, chosenY, '#FFFFFF', 14, 2.8);
+      spawnParticles(chosenX, chosenY - 4, '#86EFAC', 10, 2.4);
+      const label = lv === 1 ? '🏰 Лакомый кусочек!' : (lv === 2 ? '🏰 Большая платформа!' : '🏰 Замковая крыша!');
+      addFloatingText(chosenX, chosenY - 22, label, '#86EFAC');
+      showModifierBanner(`${label} Появилась опора в воздухе`, 'bonus');
+    }
+
+    function isBossZapAvailable() {
+      return activeBoss.state === 'waiting' || activeBoss.state === 'casting';
+    }
+
+    function zapBossWithLightning() {
+      if (gameStatus !== 'playing' || paused) return;
+      if (!isBossZapAvailable()) return;
+
+      const isFree = freeLightningLeft > 0;
+      const cost = isFree ? 0 : 1;
+      if (mana < cost) {
+        showToast('Нет маны для удара молнией по боссу!', 'info');
+        return;
+      }
+
+      const lv = Math.min(MAX_SPELL_LEVEL, Math.max(1, prof.spells.lightning || 1));
+      const keepManaChance = lv <= 1 ? 0 : (lv === 2 ? 0.25 : 0.45);
+      if (isFree) freeLightningLeft--;
+      else if (Math.random() >= keepManaChance) mana -= cost;
+      else addFloatingText(wizardState.x, wizardState.y - 34, '✦ Мана сохранена!', '#C084FC');
+
+      runStats.casts++;
+      triggerWizardCast('#FACC15');
+
+      const bx = activeBoss.x;
+      const by = activeBoss.y;
+      lightningBolts.push({ x: bx, y: by, life: 1.0, color: '#FEF08A', thick: true });
+      lightningBolts.push({ x: bx - 10, y: by - 4, life: 0.85, color: '#7DD3FC', thick: false });
+
+      // Облако чёрного пепла, копоти и редких искр от удара молнии
+      spawnParticles(bx, by, '#0F172A', 22, 4.2);
+      spawnParticles(bx, by, '#374151', 14, 3.4);
+      spawnParticles(bx, by, '#F97316', 8, 3.6);
+      spawnParticles(bx, by, '#FEF08A', 8, 4.5);
+
+      const meta = NAMED_BOSSES[activeBoss.id] || NAMED_BOSSES.roman;
+      bossQueue = [];
+      fastFallTimer = 0;
+      snowTimer = 0;
+      activeBoss.state = 'charred';
+      activeBoss.charTimer = 1.45;
+      activeBoss.vx = -165;
+      activeBoss.vy = -85;
+      activeBoss.rot = 0;
+      activeBoss.delayTimer = 0;
+      activeBoss.lingerTimer = 0;
+
+      runCoins += 25;
+      screenShake = 9;
+      Sound.hit();
+      Sound.sunk();
+      addFloatingText(bx, by - 26, '⚡ Поджарен! +25🪙', '#FDE047');
+      showModifierBanner(`⚡ ${meta.name} сбит молнией и улетел в пепле! +25 🪙`, 'bonus');
       updateBricksHUD();
     }
 
@@ -1058,7 +1234,6 @@
     }
 
     function applyIncomingModifier(modType, fromRival = false) {
-      activeBoss.attackTimer = 3.4;
       if (modType === 'ruby') {
         nextSpecialMode = 'ruby';
         showModifierBanner('💎 Рубиновый блок! +300 очков и +25 монет!', 'bonus');
@@ -1080,18 +1255,36 @@
         windIsCurse = true;
         showModifierBanner(`${who}лёгкий порыв ветра ${windDir > 0 ? '→' : '←'}`, 'curse');
       } else if (modType === 'ice') {
-        activeBoss.id = 'semen';
+        if (activeBoss.state === 'idle') {
+          activeBoss.id = 'leonid';
+          activeBoss.state = 'casting';
+          activeBoss.lingerTimer = 3.2;
+          activeBoss.visible = 0.2;
+          activeBoss.x = -142;
+        }
         snowTimer = 9;
         Sound.loseLife();
         nextSpecialMode = 'ice';
-        showModifierBanner(`${who}Снежное проклятие — ледяная фигура!`, 'curse');
+        showModifierBanner(`${who}Снежный Леонид — ледяная фигура!`, 'curse');
       } else if (modType === 'giant') {
-        activeBoss.id = 'boris';
+        if (activeBoss.state === 'idle') {
+          activeBoss.id = 'boris';
+          activeBoss.state = 'casting';
+          activeBoss.lingerTimer = 3.2;
+          activeBoss.visible = 0.2;
+          activeBoss.x = -142;
+        }
         Sound.loseLife();
         nextSpecialMode = 'giant';
-        showModifierBanner(`${who}Гигантский блок!`, 'curse');
+        showModifierBanner(`${who}Большой Борис — гигантский блок!`, 'curse');
       } else if (modType === 'fast') {
-        activeBoss.id = 'roman';
+        if (activeBoss.state === 'idle') {
+          activeBoss.id = 'roman';
+          activeBoss.state = 'casting';
+          activeBoss.lingerTimer = 3.2;
+          activeBoss.visible = 0.2;
+          activeBoss.x = -142;
+        }
         Sound.loseLife();
         fastFallTimer = 6.0;
         showModifierBanner(`${who}Резвый Роман ускоряет фигуры!`, 'curse');
@@ -1197,7 +1390,7 @@
           <p class="text-[11px] text-muted leading-relaxed">Каждое заклинание тратит 1 заряд маны. Вставьте купленные заклинания в слоты посоха (вкладка «Посохи»).</p>
           ${ACADEMY_CATALOG.spells.map((sp) => {
             const lv = prof.spells[sp.id] || 0;
-            const isMax = lv >= 5;
+            const isMax = lv >= MAX_SPELL_LEVEL;
             const lock = lv === 0 ? lockReason(prof, sp) : null;
             const price = lv === 0 ? sp.unlockPrice : sp.upgradeBase * lv;
             const slot = loadout.indexOf(sp.id);
@@ -1213,7 +1406,7 @@
                   <span class="text-2xl shrink-0">${sp.icon}</span>
                   <div class="min-w-0 space-y-1">
                     <div class="text-sm font-bold text-ivory flex flex-wrap items-center gap-2">${escapeHtml(sp.name)}
-                      <span class="flex gap-0.5">${pips(lv, 5)}</span></div>
+                      <span class="flex gap-0.5">${pips(lv, MAX_SPELL_LEVEL)}</span></div>
                     <div class="text-[11px] text-muted leading-snug">${escapeHtml(sp.desc)}</div>
                     <div class="flex flex-wrap gap-1.5">
                       ${chip(`Школа: ${escapeHtml(sp.school)}`)}
@@ -1422,7 +1615,7 @@
           const sp = ACADEMY_CATALOG.spells.find((x) => x.id === id);
           const lv = prof.spells[id] || 0;
           const price = lv === 0 ? sp.unlockPrice : sp.upgradeBase * lv;
-          if (!sp || lv >= 5 || prof.coins < price || (lv === 0 && lockReason(prof, sp))) return;
+          if (!sp || lv >= MAX_SPELL_LEVEL || prof.coins < price || (lv === 0 && lockReason(prof, sp))) return;
           prof.coins -= price;
           prof.spells[id] = lv + 1;
           if (lv === 0) {
@@ -1649,6 +1842,22 @@
 
       renderSpellsButtons();
 
+      const zapBtn = $('btn-zap-boss');
+      if (zapBtn) {
+        const showZap = isBossZapAvailable();
+        zapBtn.classList.toggle('hidden', !showZap);
+        if (showZap) {
+          const meta = NAMED_BOSSES[activeBoss.id] || NAMED_BOSSES.roman;
+          const zTitle = $('btn-zap-boss-title');
+          if (zTitle) {
+            const left = bossQueue.length;
+            const waitTag = activeBoss.state === 'waiting' ? ` • ждёт ${Math.ceil(activeBoss.delayTimer)}с` : (left > 0 ? ` • ост. ${left}` : '');
+            zTitle.textContent = `[B] Молния по боссу: ${meta.name}${waitTag}`;
+          }
+          zapBtn.disabled = gameStatus !== 'playing' || paused || (freeLightningLeft <= 0 && mana < 1);
+        }
+      }
+
       const curseBtn = $('spell-curse');
       if (curseBtn) curseBtn.disabled = gameStatus !== 'playing' || paused || mana < 2;
 
@@ -1657,7 +1866,7 @@
       if (windTimer > 0 && windIsCurse) fx.push(`<span class="px-2 py-0.5 rounded-md bg-purple-950/90 border border-purple-400/60 text-purple-200 text-[10px] font-bold">💨 Ветер ${windDir > 0 ? '→' : '←'}</span>`);
       if (fastFallTimer > 0 || activePiece?.rush) fx.push(`<span class="px-2 py-0.5 rounded-md bg-rose-950/90 border border-rose-400/60 text-rose-200 text-[10px] font-bold">⏩ Резвый Роман</span>`);
       if (balloonsTimer > 0) fx.push(`<span class="px-2 py-0.5 rounded-md bg-pink-950/90 border border-pink-400/60 text-pink-200 text-[10px] font-bold">🎈 Шары ${balloonsTimer.toFixed(1)}с</span>`);
-      if (snowTimer > 0 || activePiece?.mode === 'ice' || nextSpecialMode === 'ice') fx.push(`<span class="px-2 py-0.5 rounded-md bg-sky-950/90 border border-sky-300/60 text-sky-200 text-[10px] font-bold">❄️ Снежный Семён</span>`);
+      if (snowTimer > 0 || activePiece?.mode === 'ice' || nextSpecialMode === 'ice') fx.push(`<span class="px-2 py-0.5 rounded-md bg-sky-950/90 border border-sky-300/60 text-sky-200 text-[10px] font-bold">❄️ Снежный Леонид</span>`);
       if (activePiece?.mode === 'giant' || nextSpecialMode === 'giant') fx.push(`<span class="px-2 py-0.5 rounded-md bg-amber-950/90 border border-amber-400/60 text-amber-200 text-[10px] font-bold">🪨 Гигант</span>`);
       if (activePiece?.mode === 'ruby' || nextSpecialMode === 'ruby') fx.push(`<span class="px-2 py-0.5 rounded-md bg-rose-900/90 border border-amber-300/80 text-amber-100 text-[10px] font-bold">💎 Рубин</span>`);
       $('wa-active-effects').innerHTML = fx.length ? fx.join('') : `<span class="text-[10px] text-muted">Активных эффектов нет</span>`;
@@ -1918,6 +2127,7 @@
       Matter.World.add(engine.world, pedestal);
 
       settledBodies = [];
+      floatingPlatforms = [];
       ivyConstraints = [];
       particles = [];
       lightningBolts = [];
@@ -1964,10 +2174,15 @@
       orbCool = (24 + Math.random() * 14) / getOrbRateMult(prof);
       hawks = [];
       bossQueue = [];
-      nextBossAt = 185;
+      bossAppearCount = 0;
+      bossLast = { boris: 0, roman: 0, leonid: 0 };
+      lastBossId = null;
+      nextBossAt = 200 + Math.floor(Math.random() * 51);
       nextRubyAt = 340;
       wizardState = { mood: 'happy', timer: 0, castGlow: 0, x: 148, y: -115 };
-      activeBoss = { id: null, visible: 0, attackTimer: 0, y: -195, castFlash: 0 };
+      activeBoss = { id: null, state: 'idle', visible: 0, delayTimer: 0, lingerTimer: 0, x: -260, y: -195, vx: 0, vy: 0, rot: 0, charTimer: 0, castFlash: 0 };
+      canvasBossZapHit = null;
+      bossScreenBox = null;
       rivalState = { score: 0, height: 0, maxHeight: 0, bricksLeft: 99, lives: rival ? rival.lives : 3, maxLives: rival ? rival.lives : 3, status: 'playing', finished: false };
       aiTimerAcc = 0;
       aiCurseCooldown = rival ? rival.curseEvery[0] : 16;
@@ -2164,17 +2379,17 @@
         if (spawnDelayTimer <= 0) spawnNextPiece();
       }
 
-      // Плавное падение и ускорение (2–3×, без телепорта!)
+      // Плавное падение и отзывчивое ручное ускорение (без мгновенного телепорта)
       if (activePiece && gameStatus === 'playing') {
         if (activePiece.fog) activePiece.fogAge += clampedDt;
         stepHawks(clampedDt);
         let baseSpeed = 52;
-        if (fastFallTimer > 0 || activePiece.rush) baseSpeed = 104; // Резвый Роман: 2×
-        if (activePiece.hawked) baseSpeed = 128;
+        if (fastFallTimer > 0 || activePiece.rush) baseSpeed = 112; // Резвый Роман ускоряет фигуры
+        if (activePiece.hawked) baseSpeed = 135;
         if (balloonsTimer > 0 && !activePiece.rush && !activePiece.hawked) baseSpeed = 30;
         let fallSpeed = baseSpeed;
         if (softDropHeld || activePiece.fastDrop) {
-          fallSpeed = Math.max(baseSpeed * 1.45, Math.min(155, 52 * 2.7)); // ровно ~2.5–2.8×
+          fallSpeed = Math.max(baseSpeed * 2.4, 290); // быстрый плавный спуск (~5.5× от базы)
         }
         const dy = fallSpeed * clampedDt;
         if (collidesWithWorld(activePiece.x, activePiece.y + dy, activePiece.shapeKey, activePiece.angleIndex, activePiece.mode)) {
@@ -2204,11 +2419,66 @@
       }
       if (wizardState.castGlow > 0) wizardState.castGlow = Math.max(0, wizardState.castGlow - clampedDt * 1.4);
 
-      activeBoss.y += ((cameraY - 210) - activeBoss.y) * Math.min(1, clampedDt * 3.0);
-      if (activeBoss.attackTimer > 0) activeBoss.attackTimer -= clampedDt;
+      for (let i = 0; i < floatingPlatforms.length; i++) {
+        if (floatingPlatforms[i].pop < 1) {
+          floatingPlatforms[i].pop = Math.min(1, floatingPlatforms[i].pop + clampedDt * 4.5);
+        }
+      }
+
       if (activeBoss.castFlash > 0) activeBoss.castFlash = Math.max(0, activeBoss.castFlash - clampedDt * 2.2);
-      const targetVis = (activeBoss.attackTimer > 0 || bossQueue.length > 0) ? 1 : 0;
-      activeBoss.visible += (targetVis - activeBoss.visible) * Math.min(1, clampedDt * 3.4);
+      if (activeBoss.state === 'waiting') {
+        activeBoss.visible = Math.min(1, activeBoss.visible + clampedDt * 2.8);
+        activeBoss.x = -142 - (1 - activeBoss.visible) * 120;
+        activeBoss.y += ((cameraY - 210) - activeBoss.y) * Math.min(1, clampedDt * 3.2);
+        activeBoss.delayTimer -= clampedDt;
+        if (activeBoss.delayTimer <= 0) {
+          activeBoss.state = 'casting';
+          if (activePiece && !activePiece.bossHit && activePiece.y < computeTowerTopY() - BLOCK_SIZE * 2) {
+            applyBossToPiece();
+          }
+        }
+      } else if (activeBoss.state === 'casting') {
+        activeBoss.visible = Math.min(1, activeBoss.visible + clampedDt * 3.2);
+        activeBoss.x = -142 - (1 - activeBoss.visible) * 120;
+        activeBoss.y += ((cameraY - 210) - activeBoss.y) * Math.min(1, clampedDt * 3.2);
+        if (bossQueue.length === 0) {
+          activeBoss.lingerTimer -= clampedDt;
+          if (activeBoss.lingerTimer <= 0) activeBoss.state = 'leaving';
+        }
+      } else if (activeBoss.state === 'leaving') {
+        activeBoss.visible = Math.max(0, activeBoss.visible - clampedDt * 2.4);
+        activeBoss.x = -142 - (1 - activeBoss.visible) * 130;
+        activeBoss.y += ((cameraY - 220) - activeBoss.y) * Math.min(1, clampedDt * 2.5);
+        if (activeBoss.visible <= 0.01) {
+          activeBoss.state = 'idle';
+          activeBoss.id = null;
+        }
+      } else if (activeBoss.state === 'charred') {
+        // Обгоревший в пепле босс улетает, крутясь, и оставляет чёрный шлейф пепла и дыма
+        activeBoss.charTimer -= clampedDt;
+        activeBoss.x += activeBoss.vx * clampedDt;
+        activeBoss.y += activeBoss.vy * clampedDt;
+        activeBoss.vy += 170 * clampedDt;
+        activeBoss.rot -= 6.5 * clampedDt;
+        if (Math.random() < 0.75) {
+          particles.push({
+            x: activeBoss.x + (Math.random() - 0.5) * 18,
+            y: activeBoss.y + (Math.random() - 0.5) * 18,
+            vx: (Math.random() - 0.5) * 1.4,
+            vy: -0.6 - Math.random() * 1.2,
+            life: 0.9,
+            size: 3 + Math.random() * 4.5,
+            color: Math.random() < 0.18 ? '#F97316' : (Math.random() < 0.5 ? '#111827' : '#374151')
+          });
+        }
+        if (activeBoss.charTimer <= 0 || activeBoss.x < -290) {
+          activeBoss.state = 'idle';
+          activeBoss.visible = 0;
+          activeBoss.id = null;
+        }
+      } else {
+        activeBoss.visible = 0;
+      }
 
       clouds.forEach((c) => { c.x += c.speed * clampedDt; if (c.x > 280) c.x = -280; });
       birds.forEach((b) => { b.x += b.dir * b.speed * clampedDt; b.phase += clampedDt * 9; if (b.x > 250) b.dir = -1; if (b.x < -250) b.dir = 1; });
@@ -2252,72 +2522,81 @@
     }
 
     // =====================================================================
-    // BOSSES (РОМАН, СНЕЖНЫЙ СЕМЁН, БОЛЬШОЙ БОРИС, ЛЕОНИД, ЯКОБ)
+    // BOSSES (АКТИВНЫ 3 БОССА: РЕЗВЫЙ РОМАН, БОЛЬШОЙ БОРИС, СНЕЖНЫЙ ЛЕОНИД)
+    // Невидимый Сергей и Ястреб Яков будут добавлены в следующем обновлении
     // =====================================================================
+    const ACTIVE_BOSS_IDS = ['roman', 'boris', 'leonid'];
     const NAMED_BOSSES = {
-      roman: { name: 'Резвый Роман', line: 'ускоряет движение фигур в 2×', trick: 'fast', hood: '#65A30D', robe: '#3F6212', staff: 'wood' },
-      semen: { name: 'Снежный Семён', line: 'делает фигуры ледяными — они слегка скользят', trick: 'ice', hood: '#3B82F6', robe: '#1D4ED8', staff: 'candy' },
-      boris: { name: 'Большой Борис', line: 'увеличивает падающие фигуры', trick: 'giant', hood: '#D97706', robe: '#92400E', staff: 'wood' },
-      leonid: { name: 'Скрытный Леонид', line: 'гасит фигуру в тумане', trick: 'fog', hood: '#6366F1', robe: '#312E81', staff: 'wood' },
-      jacob: { name: 'Ястреб Якоб', line: 'выпускает птиц навстречу фигуре', trick: 'birds', hood: '#DC2626', robe: '#7F1D1D', staff: 'wood' }
+      roman: { name: 'Резвый Роман', line: 'ускоряет движение фигур', trick: 'fast', hood: '#65A30D', robe: '#3F6212', staff: 'wood', badge: '⏩' },
+      boris: { name: 'Большой Борис', line: 'увеличивает падающие фигуры', trick: 'giant', hood: '#16A34A', robe: '#14532D', staff: 'fork', badge: '🪨' },
+      leonid: { name: 'Снежный Леонид', line: 'делает фигуры ледяными', trick: 'ice', hood: '#3B82F6', robe: '#1D4ED8', staff: 'candy', badge: '❄️' }
     };
 
     function maybeNamedBoss() {
-      if (bossQueue.length || hawks.length) return;
+      if (activeBoss.state !== 'idle' || bossQueue.length > 0) return;
       if (maxHeight < nextBossAt) return;
-      const ids = ['roman', 'semen', 'boris', 'leonid', 'jacob'].filter((id) => id !== lastBossId);
-      const id = ids[Math.floor(Math.random() * ids.length)];
+
+      // Случайный выбор одного из 3 боссов каждые 200–250м
+      const id = ACTIVE_BOSS_IDS[Math.floor(Math.random() * ACTIVE_BOSS_IDS.length)];
       lastBossId = id;
-      const prev = bossLast[id] || 0;
-      let n = prev === 0 ? 2 : Math.min(4, prev + (Math.random() < 0.5 ? 1 : 0));
-      bossLast[id] = n;
+      bossAppearCount += 1;
+
+      // Сначала 1–2 пакости, с каждым новым появлением всё больше
+      const minTricks = Math.min(5, bossAppearCount);
+      const maxTricks = Math.min(6, bossAppearCount + 1);
+      const tricksCount = Math.min(maxTricks, minTricks + (Math.random() < 0.5 ? 1 : 0));
+      bossLast[id] = tricksCount;
+
       const meta = NAMED_BOSSES[id];
       activeBoss.id = id;
-      activeBoss.attackTimer = 4.2;
-      if (id === 'semen') snowTimer = 11;
-      if (id === 'jacob') bossQueue.push({ trick: 'birds', n });
-      else for (let i = 0; i < n; i++) bossQueue.push({ trick: meta.trick, n: 1 });
-      showModifierBanner(`😈 ${meta.name} · ${n}: ${meta.line}`, 'curse');
-      const gap = Math.max(150, 260 - Math.min(90, maxHeight * 0.08));
-      nextBossAt = maxHeight + gap;
-      if (activePiece) applyBossToPiece();
+      activeBoss.state = 'waiting';
+      activeBoss.visible = 0.05;
+      activeBoss.delayTimer = 3.2; // Босс сначала вылетает и чуть ждёт (~3.2с), давая шанс сбить его молнией
+      activeBoss.lingerTimer = 2.0;
+      activeBoss.x = -260;
+      activeBoss.y = cameraY - 210;
+      activeBoss.vx = 0;
+      activeBoss.vy = 0;
+      activeBoss.rot = 0;
+      activeBoss.castFlash = 0;
+
+      for (let i = 0; i < tricksCount; i++) bossQueue.push({ trick: meta.trick, n: 1 });
+      const word = tricksCount === 1 ? 'пакость' : (tricksCount <= 4 ? 'пакости' : 'пакостей');
+      showModifierBanner(`😈 ${meta.name} (${tricksCount} ${word}): ${meta.line}!`, 'curse');
+      Sound.loseLife();
+
+      nextBossAt = maxHeight + 200 + Math.floor(Math.random() * 51);
     }
 
     function applyBossToPiece() {
-      if (!activePiece || !bossQueue.length) return;
+      if (!activePiece || !bossQueue.length || activeBoss.state !== 'casting') return;
       const job = bossQueue.shift();
       if (!job) return;
-      activeBoss.attackTimer = 3.2;
+      activePiece.bossHit = true;
+      activeBoss.lingerTimer = 2.2;
       activeBoss.castFlash = 1.0;
+
       if (shieldTimer > 0) {
         showModifierBanner('🛡️ Купол отразил атаку босса!', 'bonus');
         return;
       }
-      if (job.trick === 'birds') {
-        launchHawks(job.n || 2);
-        return;
-      }
       if (job.trick === 'giant') {
         activePiece.mode = 'giant';
-        lightningBolts.push({ x: activePiece.x, y: activePiece.y, life: 1.0 });
+        lightningBolts.push({ x: activePiece.x, y: activePiece.y, life: 0.9, color: '#FEF08A' });
         activePiece.y = Math.min(activePiece.y, cameraY - 470);
         let guard = 0;
         while (guard < 12 && collidesWithWorld(activePiece.x, activePiece.y, activePiece.shapeKey, activePiece.angleIndex, activePiece.mode)) {
           activePiece.y -= BLOCK_SIZE * 0.6;
           guard++;
         }
-        addFloatingText(activePiece.x, activePiece.y, '🪨 Глыба!', '#FDE68A');
+        addFloatingText(activePiece.x, activePiece.y, '🪨 Большой Борис!', '#FDE68A');
       } else if (job.trick === 'fast') {
         activePiece.rush = true;
-        addFloatingText(activePiece.x, activePiece.y, '⏩ Быстрее!', '#FDBA74');
-      } else if (job.trick === 'fog') {
-        activePiece.fog = true;
-        activePiece.fogAge = 0;
-        addFloatingText(activePiece.x, activePiece.y, '🌫️ Туман', '#E2E8F0');
+        addFloatingText(activePiece.x, activePiece.y, '⏩ Резвый Роман!', '#FDBA74');
       } else if (job.trick === 'ice') {
         activePiece.mode = 'ice';
-        snowTimer = Math.max(snowTimer, 8);
-        addFloatingText(activePiece.x, activePiece.y, '❄️ Лёд!', '#BAE6FD');
+        snowTimer = Math.max(snowTimer, 9);
+        addFloatingText(activePiece.x, activePiece.y, '❄️ Снежный Леонид!', '#BAE6FD');
       }
     }
 
@@ -2520,23 +2799,36 @@
     }
 
     function drawBossWizard() {
-      if (activeBoss.visible < 0.02) return;
+      bossScreenBox = null;
+      if (activeBoss.state === 'idle' || (activeBoss.state !== 'charred' && activeBoss.visible < 0.02)) return;
       const meta = NAMED_BOSSES[activeBoss.id] || NAMED_BOSSES.roman;
-      const bob = Math.sin(animClock * 4.0) * 5;
-      // Как в эталонных видео — босс вылетает на тёмной туче слева
-      const bx = -142 - (1 - activeBoss.visible) * 120;
+      const isCharred = activeBoss.state === 'charred';
+      const bob = isCharred ? 0 : Math.sin(animClock * 4.0) * 5;
+      const bx = activeBoss.x;
       const by = activeBoss.y + bob;
+
+      if (isBossZapAvailable()) {
+        bossScreenBox = { x: CANVAS_W / 2 + bx, y: GROUND_SCREEN_Y - cameraY + by, r: 34 };
+      }
 
       ctx.save();
       ctx.translate(bx, by);
-      ctx.scale(0.84, 0.84);
-      drawFluffyCloud(0, 22, 0.92, true);
+      if (isCharred) ctx.rotate(activeBoss.rot);
+      const scale = meta.trick === 'giant' ? 0.94 : 0.84;
+      ctx.scale(scale, scale);
 
-      // Посох босса (у Снежного Семёна — полосатая леденцовая трость, как в video_2.mp4!)
+      drawFluffyCloud(0, 22, 0.94, true);
+
+      // Посох босса (у Леонида — полосатая трость, у Большого Бориса — вилка/трезубец)
       ctx.save();
-      ctx.translate(16, 2);
-      ctx.rotate(activeBoss.castFlash > 0.1 ? 0.25 : 0.08);
-      if (meta.staff === 'candy') {
+      ctx.translate(17, 2);
+      ctx.rotate(activeBoss.castFlash > 0.1 ? 0.28 : 0.08);
+      if (isCharred) {
+        ctx.strokeStyle = '#111827';
+        ctx.lineWidth = 4;
+        ctx.lineCap = 'round';
+        ctx.beginPath(); ctx.moveTo(0, 14); ctx.lineTo(2, -22); ctx.stroke();
+      } else if (meta.staff === 'candy') {
         ctx.strokeStyle = '#FFFFFF';
         ctx.lineWidth = 4.6;
         ctx.lineCap = 'round';
@@ -2554,6 +2846,17 @@
         ctx.arc(5, -18, 5, Math.PI, 0);
         ctx.stroke();
         ctx.setLineDash([]);
+      } else if (meta.staff === 'fork') {
+        ctx.strokeStyle = '#94A3B8';
+        ctx.lineWidth = 3.8;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(0, 14); ctx.lineTo(0, -18);
+        ctx.moveTo(-6, -18); ctx.lineTo(6, -18);
+        ctx.moveTo(-6, -18); ctx.lineTo(-6, -27);
+        ctx.moveTo(0, -18); ctx.lineTo(0, -28);
+        ctx.moveTo(6, -18); ctx.lineTo(6, -27);
+        ctx.stroke();
       } else {
         ctx.strokeStyle = '#92400E';
         ctx.lineWidth = 4;
@@ -2569,31 +2872,164 @@
       }
       ctx.restore();
 
-      ctx.fillStyle = meta.hood;
-      ctx.strokeStyle = meta.robe;
+      // Капюшон / тело (после удара молнией — обугленный чёрный в пепле!)
+      ctx.fillStyle = isCharred ? '#111827' : meta.hood;
+      ctx.strokeStyle = isCharred ? '#030712' : meta.robe;
       ctx.lineWidth = 2.2;
       ctx.beginPath();
-      ctx.arc(0, -3, 17, 0, Math.PI * 2);
+      ctx.arc(0, -3, 18, 0, Math.PI * 2);
       ctx.fill();
       ctx.stroke();
 
-      ctx.fillStyle = '#FDBA8C';
+      if (isCharred) {
+        ctx.fillStyle = '#374151';
+        ctx.beginPath();
+        ctx.arc(-6, -9, 4, 0, Math.PI * 2);
+        ctx.arc(8, 3, 3.2, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      ctx.fillStyle = isCharred ? '#1F2937' : '#FDBA8C';
       ctx.beginPath();
       ctx.ellipse(3, -4, 10, 8.5, 0, 0, Math.PI * 2);
       ctx.fill();
-      ctx.fillStyle = '#1E1B2E';
-      ctx.beginPath();
-      ctx.arc(0, -6, 1.8, 0, Math.PI * 2);
-      ctx.arc(6.5, -6, 1.8, 0, Math.PI * 2);
-      ctx.fill();
-      // Хитрые брови
-      ctx.strokeStyle = '#1E1B2E';
-      ctx.lineWidth = 1.6;
-      ctx.beginPath();
-      ctx.moveTo(-2, -10); ctx.lineTo(2.5, -8.5);
-      ctx.moveTo(8.5, -10); ctx.lineTo(4.5, -8.5);
-      ctx.stroke();
+
+      if (isCharred) {
+        ctx.strokeStyle = '#F8FAFC';
+        ctx.lineWidth = 1.8;
+        ctx.beginPath();
+        ctx.moveTo(-2, -8); ctx.lineTo(2, -4); ctx.moveTo(2, -8); ctx.lineTo(-2, -4);
+        ctx.moveTo(5, -8); ctx.lineTo(9, -4); ctx.moveTo(9, -8); ctx.lineTo(5, -4);
+        ctx.stroke();
+        ctx.fillStyle = '#F8FAFC';
+        ctx.beginPath(); ctx.arc(3.5, 1.5, 2.6, 0, Math.PI * 2); ctx.fill();
+      } else {
+        ctx.fillStyle = '#1E1B2E';
+        ctx.beginPath();
+        ctx.arc(0, -6, 1.8, 0, Math.PI * 2);
+        ctx.arc(6.5, -6, 1.8, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = '#1E1B2E';
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.moveTo(-2, -10); ctx.lineTo(2.5, -8.5);
+        ctx.moveTo(8.5, -10); ctx.lineTo(4.5, -8.5);
+        ctx.stroke();
+      }
+
+      if (!isCharred && (activeBoss.state === 'waiting' || bossQueue.length > 0)) {
+        ctx.save();
+        ctx.translate(0, -30);
+        ctx.fillStyle = activeBoss.state === 'waiting' ? 'rgba(250, 204, 21, 0.94)' : 'rgba(15, 23, 42, 0.85)';
+        ctx.strokeStyle = activeBoss.state === 'waiting' ? '#78350F' : '#F43F5E';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.roundRect(-20, -9, 40, 17, 8);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = activeBoss.state === 'waiting' ? '#1E1B2E' : '#FDE047';
+        ctx.font = 'bold 10px Inter, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(activeBoss.state === 'waiting' ? '⚡...' : `×${bossQueue.length}`, 0, -0.5);
+        ctx.restore();
+      }
+
       ctx.restore();
+    }
+
+    // Отрисовка парящих платформ заклинания «Лакомый кусочек» (Ур. 1, Ур. 2, Ур. 3 крыша)
+    function drawFloatingPlatforms() {
+      for (let i = 0; i < floatingPlatforms.length; i++) {
+        const fp = floatingPlatforms[i];
+        const s = 0.25 + 0.75 * fp.pop;
+        ctx.save();
+        ctx.translate(fp.x, fp.y);
+        ctx.scale(s, s);
+
+        const hw = fp.w / 2;
+        const hh = fp.h / 2;
+
+        if (fp.level === 3) {
+          // Уровень 3: Замковая крыша-терраса с башенкой и шпилем с наружного края
+          const side = fp.spireSide || -1;
+          const tx = side * (hw + 12);
+          ctx.fillStyle = '#9A8892';
+          ctx.strokeStyle = '#1E1B2E';
+          ctx.lineWidth = 1.8;
+          ctx.beginPath();
+          ctx.roundRect(tx - 11, -24, 22, 34, 3);
+          ctx.fill();
+          ctx.stroke();
+          ctx.fillStyle = '#38BDF8';
+          ctx.fillRect(tx - 4, -14, 8, 10);
+          ctx.strokeStyle = '#E2E8F0';
+          ctx.lineWidth = 1;
+          ctx.strokeRect(tx - 4, -14, 8, 10);
+          ctx.fillStyle = '#B91C1C';
+          ctx.strokeStyle = '#450A0A';
+          ctx.lineWidth = 1.8;
+          ctx.beginPath();
+          ctx.moveTo(tx - 15, -24);
+          ctx.lineTo(tx, -46);
+          ctx.lineTo(tx + 15, -24);
+          ctx.closePath();
+          ctx.fill();
+          ctx.stroke();
+          ctx.strokeStyle = '#78350F';
+          ctx.lineWidth = 1.6;
+          ctx.beginPath(); ctx.moveTo(tx, -46); ctx.lineTo(tx, -56); ctx.stroke();
+          ctx.fillStyle = '#FACC15';
+          ctx.beginPath(); ctx.moveTo(tx, -56); ctx.lineTo(tx + 9, -52.5); ctx.lineTo(tx, -49); ctx.closePath(); ctx.fill();
+
+          ctx.fillStyle = '#574B56';
+          ctx.strokeStyle = '#1E1B2E';
+          ctx.lineWidth = 1.8;
+          ctx.beginPath();
+          ctx.moveTo(-hw + 8, hh);
+          ctx.lineTo(hw - 8, hh);
+          ctx.lineTo(hw - 20, hh + 12);
+          ctx.lineTo(-hw + 20, hh + 12);
+          ctx.closePath();
+          ctx.fill();
+          ctx.stroke();
+        } else if (fp.level === 2) {
+          ctx.fillStyle = '#78350F';
+          ctx.strokeStyle = '#27170A';
+          ctx.lineWidth = 1.5;
+          ctx.fillRect(-hw + 12, hh, 12, 7);
+          ctx.strokeRect(-hw + 12, hh, 12, 7);
+          ctx.fillRect(hw - 24, hh, 12, 7);
+          ctx.strokeRect(hw - 24, hh, 12, 7);
+        }
+
+        const g = ctx.createLinearGradient(0, -hh, 0, hh);
+        g.addColorStop(0, '#B09FA8');
+        g.addColorStop(1, '#5F515E');
+        ctx.fillStyle = g;
+        ctx.strokeStyle = '#1E1B2E';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.roundRect(-hw, -hh, fp.w, fp.h, [4, 4, 3, 3]);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.strokeStyle = 'rgba(15, 23, 42, 0.35)';
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.moveTo(-hw + 2, 2); ctx.lineTo(hw - 2, 2);
+        for (let sx = -hw + 24; sx < hw - 8; sx += 24) {
+          ctx.moveTo(sx, -hh + 6); ctx.lineTo(sx, hh);
+        }
+        ctx.stroke();
+
+        ctx.fillStyle = '#22C55E';
+        ctx.fillRect(-hw + 1.5, -hh + 1, fp.w - 3, 5.5);
+        ctx.fillStyle = '#86EFAC';
+        ctx.fillRect(-hw + 4, -hh + 1.5, fp.w - 8, 2);
+
+        ctx.restore();
+      }
     }
 
     function drawStonePedestal() {
@@ -2848,15 +3284,72 @@
         ctx.restore();
       });
 
-      // 4. Значок тёмной магии слева, пока активен босс (как на видео!)
-      if (activeBoss.visible > 0.2) {
+      // 3B. Кнопка-ромб «Молния по боссу» (силуэт босса + молния) появляется справа, пока на экране босс!
+      canvasBossZapHit = null;
+      if (isBossZapAvailable()) {
+        const activeSlots = loadout.filter(Boolean).length;
+        const zx = CANVAS_W - 36;
+        const zy = 122 + activeSlots * 52;
+        const zr = 19;
+        const zapReady = gameStatus === 'playing' && !paused && (freeLightningLeft > 0 || mana >= 1);
+        const pulse = zapReady ? 1 + Math.sin(animClock * 7) * 0.06 : 1;
+        canvasBossZapHit = { x: zx, y: zy, r: 26 };
+
+        ctx.save();
+        ctx.translate(zx, zy);
+        ctx.scale(pulse, pulse);
+        ctx.globalAlpha = zapReady ? 0.98 : 0.45;
+        ctx.rotate(Math.PI / 4);
+        const zg = ctx.createLinearGradient(-zr, -zr, zr, zr);
+        zg.addColorStop(0, zapReady ? '#FEF3C7' : '#334155');
+        zg.addColorStop(1, zapReady ? '#F59E0B' : '#1E293B');
+        ctx.fillStyle = zg;
+        ctx.strokeStyle = zapReady ? '#7C2D12' : '#475569';
+        ctx.lineWidth = 2.4;
+        ctx.fillRect(-zr, -zr, zr * 2, zr * 2);
+        ctx.strokeRect(-zr, -zr, zr * 2, zr * 2);
+        ctx.restore();
+
+        // Векторный силуэт человечка-босса + молния поверх
+        ctx.save();
+        ctx.translate(zx, zy);
+        ctx.globalAlpha = zapReady ? 1 : 0.5;
+        ctx.fillStyle = '#111827';
+        ctx.beginPath();
+        ctx.arc(-4, -3, 5.2, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.beginPath();
+        ctx.moveTo(-11, 10);
+        ctx.quadraticCurveTo(-4, 1, 3, 10);
+        ctx.closePath();
+        ctx.fill();
+        ctx.fillStyle = '#38BDF8';
+        ctx.strokeStyle = '#0F172A';
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.moveTo(7, -12);
+        ctx.lineTo(1, -2);
+        ctx.lineTo(6, -2);
+        ctx.lineTo(0, 10);
+        ctx.lineTo(11, -3);
+        ctx.lineTo(6, -3);
+        ctx.lineTo(11, -12);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      // 4. Значок тёмной магии слева, пока активен босс
+      if (activeBoss.state !== 'idle' && activeBoss.state !== 'charred' && activeBoss.visible > 0.2) {
+        const meta = NAMED_BOSSES[activeBoss.id] || NAMED_BOSSES.roman;
         const dx = 36, dy = 126, dr = 17;
         ctx.save();
         ctx.globalAlpha = activeBoss.visible * 0.95;
         ctx.translate(dx, dy);
         ctx.rotate(Math.PI / 4);
         ctx.fillStyle = '#0F172A';
-        ctx.strokeStyle = '#38BDF8';
+        ctx.strokeStyle = activeBoss.state === 'waiting' ? '#FACC15' : '#38BDF8';
         ctx.lineWidth = 2;
         ctx.fillRect(-dr, -dr, dr * 2, dr * 2);
         ctx.strokeRect(-dr, -dr, dr * 2, dr * 2);
@@ -2866,7 +3359,7 @@
         ctx.font = '15px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
-        ctx.fillText(activeBoss.id === 'semen' ? '❄️' : '💀', dx, dy + 1);
+        ctx.fillText(meta.badge || '💀', dx, dy + 1);
         ctx.restore();
       }
 
@@ -3008,8 +3501,9 @@
       ctx.fillText(`Рубеж ${nextMilestone}м`, -190, mileY - 9);
       ctx.restore();
 
-      // 6. Домик-фундамент
+      // 6. Домик-фундамент и парящие платформы («Лакомый кусочек»)
       drawStonePedestal();
+      drawFloatingPlatforms();
 
       // 7. Лианы плюща
       if (ivyConstraints.length > 0) {
@@ -3089,14 +3583,19 @@
 
       // 12. Молнии, частицы, всплывающий текст, птицы
       lightningBolts.forEach((bolt) => {
-        ctx.strokeStyle = `rgba(224, 242, 254, ${bolt.life})`;
-        ctx.lineWidth = 3.5;
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, bolt.life);
+        ctx.strokeStyle = bolt.color || '#E0F2FE';
+        ctx.lineWidth = bolt.thick ? 5.5 : 3.5;
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
         ctx.beginPath();
-        ctx.moveTo(bolt.x + 12, bolt.y - 240);
-        ctx.lineTo(bolt.x - 14, bolt.y - 140);
-        ctx.lineTo(bolt.x + 10, bolt.y - 70);
+        ctx.moveTo(bolt.x + 16, bolt.y - 250);
+        ctx.lineTo(bolt.x - 16, bolt.y - 150);
+        ctx.lineTo(bolt.x + 12, bolt.y - 75);
         ctx.lineTo(bolt.x, bolt.y);
         ctx.stroke();
+        ctx.restore();
       });
       particles.forEach((p) => {
         ctx.fillStyle = p.color;
@@ -3118,7 +3617,7 @@
       drawHawks();
       ctx.restore();
 
-      // Экранные слои: снег (Снежный Семён), лёгкие пылинки ветра, сферы маны и HUD
+      // Экранные слои: снег (Снежный Леонид), лёгкие пылинки ветра, сферы маны и HUD
       if (snowTimer > 0) {
         ctx.save();
         ctx.fillStyle = 'rgba(255, 255, 255, 0.85)';
@@ -3185,6 +3684,8 @@
         triggerFastFall();
       } else if (e.key >= '1' && e.key <= '5') {
         castSlot(Number(e.key) - 1);
+      } else if (e.key === 'b' || e.key === 'B' || e.key === 'и' || e.key === 'И') {
+        if (isBossZapAvailable()) zapBossWithLightning();
       } else if ((e.key === 'c' || e.key === 'C' || e.key === 'с' || e.key === 'С') && hasRival) {
         castDarkCurse();
       }
@@ -3233,6 +3734,8 @@
     $('wa-end-shop-btn').onclick = () => { Sound.click(); openAcademyShop('spells'); };
     $('wa-restart-btn').onclick = () => requestRematchOrReset();
 
+    const zapBossBtn = $('btn-zap-boss');
+    if (zapBossBtn) zapBossBtn.onclick = zapBossWithLightning;
     const curseBtn = $('spell-curse');
     if (curseBtn) curseBtn.onclick = castDarkCurse;
 
@@ -3265,7 +3768,19 @@
         return;
       }
 
-      // 2. Клик по ромбу заклинания на правом краю Canvas
+      // 2. Клик по кнопке «Молния по боссу» (или прямо по самому боссу)
+      if (canvasBossZapHit && Math.hypot(canvasBossZapHit.x - x, canvasBossZapHit.y - y) <= canvasBossZapHit.r) {
+        ev.preventDefault();
+        zapBossWithLightning();
+        return;
+      }
+      if (bossScreenBox && Math.hypot(bossScreenBox.x - x, bossScreenBox.y - y) <= bossScreenBox.r) {
+        ev.preventDefault();
+        zapBossWithLightning();
+        return;
+      }
+
+      // 3. Клик по ромбу заклинания на правом краю Canvas
       const spHit = canvasSpellHits.find((h) => Math.hypot(h.x - x, h.y - y) <= h.r);
       if (spHit) {
         ev.preventDefault();
